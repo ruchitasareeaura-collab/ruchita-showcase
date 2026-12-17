@@ -25,15 +25,17 @@
     gtag('js', new Date());
     gtag('config', 'G-1DH2P0SDLK');
   </script>
-<!-- Metricool Tracker -->
-<script>
-  function loadScript(a){
-    var b=document.getElementsByTagName("head")[0],c=document.createElement("script");
-    c.type="text/javascript";c.src="https://tracker.metricool.com/resources/be.js";
-    c.onreadystatechange=a;c.onload=a;b.appendChild(c);
-  }
-  loadScript(function(){ beTracker.t({hash:"4e0f5eea1b7da9d9edb6a9d080896c35"}); });
-</script>
+
+  <!-- Metricool Tracker -->
+  <script>
+    function loadScript(a){
+      var b=document.getElementsByTagName("head")[0],c=document.createElement("script");
+      c.type="text/javascript";c.src="https://tracker.metricool.com/resources/be.js";
+      c.onreadystatechange=a;c.onload=a;b.appendChild(c);
+    }
+    loadScript(function(){ beTracker.t({hash:"4e0f5eea1b7da9d9edb6a9d080896c35"}); });
+  </script>
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
@@ -58,7 +60,6 @@
 
     .footer-gradient{background:linear-gradient(180deg,#1a1510 0%,#2c2416 50%,#3d3220 100%)}
 
-    /* Product card: overflow visible so right-fanned stack isn't clipped */
     .product-card{animation:fadeInUp 0.5s ease forwards;overflow:visible}
     @keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 
@@ -67,13 +68,11 @@
     .stacked-card{position:absolute;inset:0;border-radius:1.5rem;overflow:hidden;transition:all 0.4s ease;box-shadow:0 10px 24px -8px rgba(0,0,0,0.22);background:#fff;will-change:transform}
     .stacked-card img{width:100%;height:100%;object-fit:cover;display:block}
 
-    /* Stack positions via classes */
     .stacked-card.pos-0{z-index:4;transform:rotate(0deg) translateX(0) scale(1);opacity:1}
     .stacked-card.pos-1{z-index:3;transform:rotate(3.2deg) translateX(6%) translateY(0.8%) scale(0.96);opacity:0.95}
     .stacked-card.pos-2{z-index:2;transform:rotate(6.4deg) translateX(12%) translateY(-0.5%) scale(0.92);opacity:0.88}
     .stacked-card.pos-3{z-index:1;transform:rotate(9.6deg) translateX(18%) translateY(-1.4%) scale(0.88);opacity:0.78}
 
-    /* Hover / Touch fan out more */
     .stacked-card-group:hover .stacked-card.pos-0,
     .stacked-card-group:active .stacked-card.pos-0{transform:rotate(-1.5deg) translateX(-2%) scale(1.02)}
     .stacked-card-group:hover .stacked-card.pos-1,
@@ -86,7 +85,6 @@
     .image-count-badge{position:absolute;top:10px;right:10px;z-index:22;background:rgba(0,0,0,0.58);color:#fff;font-size:0.65rem;font-weight:600;padding:3px 10px;border-radius:20px;font-family:'Inter',sans-serif}
     .slot-caption{position:absolute;bottom:10px;left:10px;z-index:22;background:rgba(0,0,0,0.62);backdrop-filter:blur(4px);color:#fff;font-size:0.68rem;font-weight:600;padding:3px 10px;border-radius:20px;font-family:'Inter',sans-serif;border:1px solid rgba(255,255,255,0.18)}
 
-    /* Dots only (no < > buttons) */
     .card-dots{position:absolute;bottom:36px;left:0;right:0;z-index:30;display:flex;justify-content:center;gap:6px;pointer-events:auto}
     .card-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.65);border:none;cursor:pointer;padding:0;transition:all 0.3s ease;box-shadow:0 1px 3px rgba(0,0,0,0.3)}
     .card-dot.active{background:#e7c17a;width:16px;border-radius:10px}
@@ -97,7 +95,7 @@
     .msg-btn{background:linear-gradient(135deg,#0aa5ff,#0066d1)}
     .brown-btn{background:#7b4f2c}
 
-    /* HERO BANNER — Compact, matching screenshot */
+    /* HERO BANNER — Compact */
     .hero-wrap{padding:0.75rem 0.85rem 0.35rem;background:#fbf7f2}
     .hero-frame{position:relative;max-width:1060px;margin:0 auto;border-radius:1.8rem;padding:6px;background:#fff;box-shadow:0 10px 30px rgba(139,94,60,0.12),0 0 0 1px rgba(214,200,184,0.5)}
     .hero-inner{position:relative;border-radius:1.35rem;overflow:hidden;height:430px;display:flex;align-items:center;justify-content:center;background:#d9c8b8}
@@ -261,49 +259,61 @@
     </div>
   </section>
 
-  <!-- CUSTOMER REVIEWS -->
+  <!-- CUSTOMER REVIEWS (Genuine Facebook Recommendations) -->
   <section id="reviews" class="bg-[#f7f1e9] py-12 px-4 border-t border-stone-200/60">
     <div class="max-w-6xl mx-auto">
       <div class="text-center mb-8">
         <h2 class="text-2xl sm:text-3xl font-bold text-stone-800 font-bn mb-1">ক্রেতাদের মতামত</h2>
-        <p class="text-xs text-stone-500 font-en tracking-[0.2em] uppercase">Customer Reviews</p>
+        <p class="text-xs text-stone-500 font-en tracking-[0.2em] uppercase">100% Recommend • Based on 6 Facebook Reviews</p>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+        <!-- Review 1 -->
         <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-sm">
           <div class="text-amber-400 text-sm mb-2">★★★★★</div>
-          <p class="text-xs sm:text-sm text-stone-700 font-bn leading-relaxed">"টাঙ্গাইল মনিপুরী শাড়িটির কাপড় ও কাজ অসাধারণ। প্যাকেজিং খুব সুন্দর ছিল, ঠিক সময়ে ডেলিভারি পেয়েছি।"</p>
+          <p class="text-xs sm:text-sm text-stone-700 font-bn leading-relaxed">"খুবই সুন্দর শাড়ির কোয়ালিটি, সার্ভিস ও খুব ভালো, শুভ কামনা"</p>
           <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between">
-            <span class="text-xs font-semibold text-stone-800">নুসরাত জাহান</span>
-            <span class="text-[10px] font-en bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full font-semibold">Verified Buyer</span>
+            <div>
+              <span class="text-xs font-semibold text-stone-800 block">Tonuja Akbar</span>
+              <span class="text-[10px] text-stone-400 font-en">17 Nov</span>
+            </div>
+            <span class="text-[10px] font-en bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full font-semibold">Facebook Review</span>
           </div>
         </div>
 
+        <!-- Review 2 -->
         <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-sm">
           <div class="text-amber-400 text-sm mb-2">★★★★★</div>
-          <p class="text-xs sm:text-sm text-stone-700 font-bn leading-relaxed">"ঢাকাই জামদানির কালার ছবির মতোই সুন্দর। WhatsApp-এ অর্ডার করে খুব সহজেই হাতে পেয়েছি।"</p>
+          <p class="text-xs sm:text-sm text-stone-700 font-bn leading-relaxed">"কালেকশন খুব সুন্দর, প্রোডাক্ট কোয়ালিটি খুব ভালো, আর সুন্দর সুন্দর কালেকশন এর অপেক্ষায় আছি"</p>
           <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between">
-            <span class="text-xs font-semibold text-stone-800">তানজিলা আক্তার</span>
-            <span class="text-[10px] font-en bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full font-semibold">Verified Buyer</span>
+            <div>
+              <span class="text-xs font-semibold text-stone-800 block">Anonna Rahman</span>
+              <span class="text-[10px] text-stone-400 font-en">27 Oct</span>
+            </div>
+            <span class="text-[10px] font-en bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full font-semibold">Facebook Review</span>
           </div>
         </div>
 
+        <!-- Review 3 -->
         <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-sm">
           <div class="text-amber-400 text-sm mb-2">★★★★★</div>
-          <p class="text-xs sm:text-sm text-stone-700 font-bn leading-relaxed">"কাশ্মীরী কাতান শাড়ির ফিনিশিং দুর্দান্ত। দাম অনুযায়ী কোয়ালিটি সেরা। আবারও অর্ডার করব।"</p>
+          <p class="text-xs sm:text-sm text-stone-700 font-bn leading-relaxed">"MashaAllah, Very trusted page. Quality and service — 10/10"</p>
           <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between">
-            <span class="text-xs font-semibold text-stone-800">সাদিয়া ইসলাম</span>
-            <span class="text-[10px] font-en bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full font-semibold">Verified Buyer</span>
+            <div>
+              <span class="text-xs font-semibold text-stone-800 block">Fahima Riza</span>
+              <span class="text-[10px] text-stone-400 font-en">27 Oct</span>
+            </div>
+            <span class="text-[10px] font-en bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full font-semibold">Facebook Review</span>
           </div>
         </div>
       </div>
 
       <div class="text-center mt-7 flex flex-wrap justify-center gap-3">
         <a href="review.html" class="inline-flex items-center gap-2 text-xs font-en font-semibold text-[#8b5e3c] border border-[#8b5e3c]/40 bg-white px-5 py-2.5 rounded-full hover:bg-[#8b5e3c] hover:text-white transition">
-          View All Reviews <i class="fas fa-arrow-right text-[10px]"></i>
+          View All 6 Reviews <i class="fas fa-arrow-right text-[10px]"></i>
         </a>
-        <a href="#" onclick="openWA('Review / Feedback'); return false;" class="inline-flex items-center gap-2 text-xs font-en font-semibold text-white bg-[#25D366] px-5 py-2.5 rounded-full hover:bg-[#128C7E] transition">
-          <i class="fab fa-whatsapp"></i> Share Your Review
+        <a href="https://www.facebook.com/share/1ZyJMqjUBj/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-en font-semibold text-white bg-[#1877F2] px-5 py-2.5 rounded-full hover:bg-[#0e5fc0] transition">
+          <i class="fab fa-facebook-f"></i> See on Facebook
         </a>
       </div>
     </div>
@@ -330,15 +340,15 @@
         <h4 class="text-amber-300 font-bold text-sm mb-2 font-bn">📍 ঠিকানা</h4>
         <p class="text-xs text-stone-300">রুচিতা™ Ruchita Saree Aura<br>Shekhertek 10, Adabar<br>Dhaka 1207, Bangladesh</p>
         <div class="flex gap-2.5 mt-3 flex-wrap">
-          <a href="https://www.facebook.com/share/1ZyJMqjUBj/" target="_blank" class="social-icon-circle" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-          <a href="https://www.facebook.com/share/g/18VQsJhz7M/" target="_blank" class="social-icon-circle" title="Facebook Group"><span class="font-en font-bold text-xs">G</span></a>
-          <a href="https://www.instagram.com/ruchitasareeaura/" target="_blank" class="social-icon-circle" title="Instagram"><i class="fab fa-instagram"></i></a>
-          <a href="https://surl.li/ljtecz" target="_blank" class="social-icon-circle" title="WhatsApp Channel"><i class="fab fa-whatsapp"></i></a>
-          <a href="https://x.com/RuchitaSaree01" target="_blank" class="social-icon-circle" title="X"><i class="fab fa-x-twitter"></i></a>
-          <a href="https://www.threads.com/@ruchitasareeaura" target="_blank" class="social-icon-circle" title="Threads"><i class="fab fa-threads"></i></a>
-          <a href="https://youtube.com/@ruchitasaree_aura" target="_blank" class="social-icon-circle" title="YouTube"><i class="fab fa-youtube"></i></a>
-          <a href="https://pin.it/35IkUnGUO" target="_blank" class="social-icon-circle" title="Pinterest"><i class="fab fa-pinterest"></i></a>
-          <a href="https://www.daraz.com.bd/shop/rg8uz6ji/" target="_blank" class="social-icon-circle" title="Daraz"><i class="fas fa-shopping-bag"></i></a>
+          <a href="https://www.facebook.com/share/1ZyJMqjUBj/" target="_blank" rel="noopener noreferrer" class="social-icon-circle" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.facebook.com/share/g/18VQsJhz7M/" target="_blank" rel="noopener noreferrer" class="social-icon-circle" title="Facebook Group"><span class="font-en font-bold text-xs">G</span></a>
+          <a href="https://www.instagram.com/ruchitasareeaura/" target="_blank" rel="noopener noreferrer" class="social-icon-circle" title="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://surl.li/ljtecz" target="_blank" rel="noopener noreferrer" class="social-icon-circle" title="WhatsApp Channel"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://x.com/RuchitaSaree01" target="_blank" rel="noopener noreferrer" class="social-icon-circle" title="X"><i class="fab fa-x-twitter"></i></a>
+          <a href="https://www.threads.com/@ruchitasareeaura" target="_blank" rel="noopener noreferrer" class="social-icon-circle" title="Threads"><i class="fab fa-threads"></i></a>
+          <a href="https://youtube.com/@ruchitasaree_aura" target="_blank" rel="noopener noreferrer" class="social-icon-circle" title="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="https://pin.it/35IkUnGUO" target="_blank" rel="noopener noreferrer" class="social-icon-circle" title="Pinterest"><i class="fab fa-pinterest"></i></a>
+          <a href="https://www.daraz.com.bd/shop/rg8uz6ji/" target="_blank" rel="noopener noreferrer" class="social-icon-circle" title="Daraz"><i class="fas fa-shopping-bag"></i></a>
         </div>
       </div>
       <div>
@@ -457,7 +467,7 @@
               <a href="#" onclick="event.preventDefault();openWA('${p.nameBn}')" class="jelly-btn wa-btn text-white py-3 px-4 text-sm font-semibold flex-1">
                 <i class="fab fa-whatsapp"></i> Order Now
               </a>
-              <a href="https://m.me/ruchitasareeaura" target="_blank" class="jelly-btn msg-btn text-white py-3 px-4 text-sm font-semibold flex-1">
+              <a href="https://m.me/ruchitasareeaura" target="_blank" rel="noopener noreferrer" class="jelly-btn msg-btn text-white py-3 px-4 text-sm font-semibold flex-1">
                 <i class="fab fa-facebook-messenger"></i> Messenger
               </a>
             </div>
