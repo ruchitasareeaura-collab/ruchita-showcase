@@ -3,37 +3,37 @@
 
   <url>
     <loc>https://ruchitasaree.com/</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
     <loc>https://ruchitasaree.com/blog.html</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://ruchitasaree.com/review.html</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://ruchitasaree.com/privacy.html</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
 
   <url>
     <loc>https://ruchitasaree.com/terms.html</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <priority>0.4</priority>
   </url>
 
 </urlset>
