@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ruchita Saree Aura — Premium Handloom Sarees in Bangladesh. Order via WhatsApp.">
+  <meta name="theme-color" content="#fbf7f2">
+  <meta name="robots" content="index, follow">
+  <title>Product — রুচিতা™ | Ruchita Saree Aura</title>
+
+  <!-- GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1DH2P0SDLK"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-1DH2P0SDLK');
+  </script>
+
+  <!-- Metricool -->
+  <script>
+    function loadScript(a){
+      var b=document.getElementsByTagName("head")[0],c=document.createElement("script");
+      c.type="text/javascript";c.src="https://tracker.metricool.com/resources/be.js";
+      c.onreadystatechange=a;c.onload=a;b.appendChild(c);
+    }
+    loadScript(function(){ beTracker.t({hash:"4e0f5eea1b7da9d9edb6a9d080896c35"}); });
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Hind Siliguri','Noto Serif Bengali',sans-serif;background:#fbf7f2;color:#2c2416;overflow-x:hidden}
+    .font-en{font-family:'Inter',sans-serif}
+    .font-bn{font-family:'Noto Serif Bengali','Hind Siliguri',serif;font-weight:600}
+    .font-serif{font-family:'Playfair Display','Cormorant Garamond',serif}
+
+    /* Header (same as index) */
+    .pdp-header{position:sticky;top:0;z-index:50;background:rgba(251,247,242,0.95);backdrop-filter:blur(10px);border-bottom:1px solid #e5e0d6}
+    .pdp-header-inner{max-width:1280px;margin:0 auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between;height:56px}
+    .brand-link{display:flex;align-items:center;gap:10px;text-decoration:none}
+    .brand-link img{width:36px;height:36px;border-radius:50%;object-fit:contain;background:#fff;padding:2px;box-shadow:0 2px 6px rgba(0,0,0,0.06)}
+    .brand-link .bn{font-family:'Noto Serif Bengali',serif;font-weight:700;color:#8b5e3c;font-size:1.05rem;line-height:1.1}
+    .brand-link .en{font-family:'Inter',sans-serif;font-size:10px;color:#8b8377;display:block}
+
+    /* Main container */
+    .pdp-wrap{max-width:1180px;margin:0 auto;padding:14px 16px 60px}
+
+    /* Breadcrumb */
+    .breadcrumb{font-family:'Inter',sans-serif;font-size:12px;color:#8c8275;padding:10px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+    .breadcrumb a{color:#8b5e3c;text-decoration:none}
+    .breadcrumb a:hover{text-decoration:underline}
+    .breadcrumb .sep{color:#c9bfae}
+    .breadcrumb .current{color:#2c2416;font-weight:600}
+
+    /* Layout: 2 columns on desktop */
+    .pdp-layout{display:grid;grid-template-columns:1fr;gap:22px}
+    @media(min-width:880px){
+      .pdp-layout{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:36px;align-items:start}
+    }
+
+    /* Gallery */
+    .gallery-col{position:relative}
+    .gallery-main{position:relative;width:100%;aspect-ratio:4/5;background:#fff;overflow:hidden;box-shadow:0 10px 30px rgba(44,36,22,0.12);border:1px solid #e9e0d2}
+    .gallery-main img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity 0.3s ease}
+    .gallery-main .img-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#f3ede6;color:#8c8275;font-family:'Inter',sans-serif;font-size:12px}
+    .gallery-main .badge{position:absolute;top:12px;left:12px;z-index:5;background:rgba(255,255,255,0.95);color:#8b5e3c;font-family:'Inter',sans-serif;font-size:11px;font-weight:700;padding:5px 12px;border-radius:20px;letter-spacing:0.05em;text-transform:uppercase;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+    .gallery-main .discount-badge{position:absolute;top:12px;right:12px;z-index:5;background:#c94c8f;color:#fff;font-family:'Inter',sans-serif;font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px}
+    .gallery-main .watermark{position:absolute;bottom:10px;right:10px;width:40px;height:40px;opacity:0.15;filter:brightness(0) invert(1);pointer-events:none}
+
+    .gallery-thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+    .gallery-thumbs::-webkit-scrollbar{display:none}
+    .gallery-thumb{flex:0 0 auto;width:70px;height:88px;background:#fff;border:2px solid transparent;cursor:pointer;overflow:hidden;transition:all 0.25s ease;padding:0;position:relative}
+    .gallery-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .gallery-thumb.active{border-color:#8b5e3c;box-shadow:0 4px 12px rgba(139,94,60,0.25)}
+    .gallery-thumb:hover{transform:translateY(-2px)}
+
+    /* Details column */
+    .details-col{padding-top:4px}
+    .cat-label{display:inline-block;background:#fdf1e3;color:#8b5e3c;font-family:'Inter',sans-serif;font-size:11px;font-weight:600;padding:4px 12px;border-radius:20px;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:10px}
+    .pdp-title-bn{font-family:'Noto Serif Bengali',serif;font-size:1.6rem;font-weight:700;color:#2c2416;line-height:1.3;margin-bottom:4px}
+    .pdp-title-en{font-family:'Playfair Display',serif;font-style:italic;font-size:0.92rem;color:#8c8275;margin-bottom:12px}
+
+    .meta-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid #ede3d3}
+    .sku-pill{font-family:'Inter',sans-serif;font-size:11px;font-weight:600;background:#f4ede1;color:#5c4a3a;padding:4px 10px;border-radius:20px}
+    .stock-pill{font-family:'Inter',sans-serif;font-size:11px;font-weight:600;padding:4px 12px;border-radius:20px}
+    .stock-pill.avail{background:#d1fae5;color:#047857}
+    .stock-pill.sold{background:#fee2e2;color:#b91c1c}
+
+    .price-row{display:flex;align-items:baseline;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+    .price-now{font-family:'Inter',sans-serif;font-size:1.75rem;font-weight:700;color:#8b5e3c}
+    .price-was{font-family:'Inter',sans-serif;font-size:1rem;color:#a8a196;text-decoration:line-through}
+    .price-save{font-family:'Inter',sans-serif;font-size:12px;font-weight:700;color:#c94c8f;background:#fef0f5;padding:3px 10px;border-radius:20px}
+
+    .desc-bn{font-size:0.95rem;line-height:1.75;color:#3f352a;margin-bottom:6px}
+    .desc-en{font-family:'Playfair Display',serif;font-style:italic;font-size:0.86rem;color:#8c8275;line-height:1.6;margin-bottom:16px}
+
+    /* CTA buttons */
+    .cta-row{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+    .cta-btn{flex:1;min-width:150px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 18px;border-radius:50px;font-family:'Inter',sans-serif;font-weight:700;font-size:0.92rem;cursor:pointer;border:none;text-decoration:none;transition:all 0.25s ease;box-shadow:0 6px 18px rgba(0,0,0,0.12)}
+    .cta-btn:active{transform:scale(0.97)}
+    .cta-btn.wa{background:linear-gradient(135deg,#1fd86a,#0e9a4e);color:#fff}
+    .cta-btn.msg{background:linear-gradient(135deg,#0aa5ff,#0066d1);color:#fff}
+    .cta-btn.wa:hover{box-shadow:0 8px 24px rgba(37,211,102,0.35)}
+    .cta-btn.msg:hover{box-shadow:0 8px 24px rgba(10,165,255,0.35)}
+
+    /* Trust strip */
+    .trust-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#fdf9f3;border:1px solid #ede3d3;border-radius:12px;padding:12px;margin-bottom:20px}
+    .trust-item{text-align:center;font-family:'Inter',sans-serif;font-size:10px;color:#5c4a3a;line-height:1.4}
+    .trust-item i{display:block;color:#cda34f;font-size:1.05rem;margin-bottom:4px}
+
+    /* Specs */
+    .spec-box{margin-bottom:20px}
+    .spec-title{font-family:'Inter',sans-serif;font-size:11px;font-weight:700;color:#8b5e3c;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+    .spec-title::after{content:'';flex:1;height:1px;background:#e7dcc9}
+    .spec-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #ede3d3;border-radius:10px;overflow:hidden}
+    .spec-table tr:not(:last-child) td{border-bottom:1px solid #f4ede1}
+    .spec-table td{padding:10px 14px;font-size:0.86rem;line-height:1.5;vertical-align:top}
+    .spec-table td:first-child{font-family:'Inter',sans-serif;font-weight:600;color:#8c8275;width:42%;font-size:0.78rem;text-transform:uppercase;letter-spacing:0.04em;background:#fdfaf5}
+    .spec-table td:last-child{color:#2c2416;font-family:'Hind Siliguri',sans-serif;font-weight:500}
+
+    /* Info blocks */
+    .info-block{background:#fff;border:1px solid #ede3d3;border-radius:10px;padding:14px 16px;margin-bottom:12px}
+    .info-block h3{font-family:'Noto Serif Bengali',serif;font-size:0.94rem;font-weight:700;color:#2c2416;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+    .info-block h3 i{color:#cda34f;font-size:0.88rem}
+    .info-block p{font-size:0.88rem;color:#4a3f33;line-height:1.7}
+
+    /* Related */
+    .related-section{margin-top:40px;padding-top:26px;border-top:1px solid #ede3d3}
+    .related-title{font-family:'Noto Serif Bengali',serif;font-size:1.3rem;font-weight:700;color:#2c2416;text-align:center;margin-bottom:20px}
+    .related-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    @media(min-width:640px){.related-grid{grid-template-columns:repeat(3,1fr);gap:18px}}
+    .related-card{text-decoration:none;color:inherit;background:#fff;border:1px solid #ede3d3;overflow:hidden;transition:all 0.3s ease;display:block}
+    .related-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(44,36,22,0.1)}
+    .related-card .rc-img{width:100%;aspect-ratio:4/5;background:#f4ede1;overflow:hidden;position:relative}
+    .related-card .rc-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease}
+    .related-card:hover .rc-img img{transform:scale(1.05)}
+    .related-card .rc-body{padding:10px 12px 14px}
+    .related-card .rc-bn{font-family:'Noto Serif Bengali',serif;font-size:0.86rem;font-weight:700;color:#2c2416;line-height:1.3;margin-bottom:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .related-card .rc-en{font-family:'Playfair Display',serif;font-style:italic;font-size:0.72rem;color:#8c8275;margin-bottom:8px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+    .related-card .rc-price{font-family:'Inter',sans-serif;font-size:0.92rem;font-weight:700;color:#8b5e3c}
+
+    /* Not found */
+    .not-found{text-align:center;padding:80px 20px}
+    .not-found i{font-size:3rem;color:#d6c8b8;margin-bottom:16px;display:block}
+    .not-found h1{font-family:'Noto Serif Bengali',serif;font-size:1.4rem;color:#2c2416;margin-bottom:10px}
+    .not-found p{color:#8c8275;font-size:0.92rem;margin-bottom:20px}
+    .not-found a{display:inline-flex;align-items:center;gap:8px;background:#8b5e3c;color:#fff;padding:12px 24px;border-radius:50px;text-decoration:none;font-family:'Inter',sans-serif;font-weight:600;font-size:0.88rem}
+
+    /* Footer (simplified) */
+    .pdp-footer{background:linear-gradient(180deg,#1a1510 0%,#2c2416 50%,#3d3220 100%);color:#d1ccc5;padding:30px 20px 20px;text-align:center;font-size:12px;margin-top:40px}
+    .pdp-footer a{color:#fcd34d;text-decoration:none;margin:0 8px}
+    .pdp-footer .copy{font-family:'Playfair Display',serif;font-size:11px;color:#8c8275;margin-top:12px;opacity:0.75}
+
+    /* Back link */
+    .back-nav{display:inline-flex;align-items:center;gap:6px;color:#8b5e3c;font-family:'Inter',sans-serif;font-weight:600;font-size:0.85rem;text-decoration:none;margin-bottom:8px;transition:all 0.25s}
+    .back-nav:hover{transform:translateX(-3px)}
+
+    /* Loading skeleton */
+    .skeleton{background:linear-gradient(120deg,#f5ede4 0%,#e8d7c3 50%,#f5ede4 100%);background-size:200% 100%;animation:shimmer 2s infinite}
+    @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+    @media(max-width:480px){
+      .pdp-title-bn{font-size:1.28rem}
+      .pdp-title-en{font-size:0.82rem}
+      .price-now{font-size:1.45rem}
+      .cta-btn{padding:12px 14px;font-size:0.84rem;min-width:120px}
+      .trust-item{font-size:9px}
+      .gallery-thumb{width:58px;height:74px}
+      .spec-table td{padding:8px 12px;font-size:0.82rem}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="pdp-header">
+    <div class="pdp-header-inner">
+      <a href="index.html" class="brand-link">
+        <img src="logo.png" alt="রুচিতা™" onerror="this.style.display='none'">
+        <div>
+          <span class="bn">রুচিতা™</span>
+          <span class="en">Ruchita Saree Aura</span>
+        </div>
+      </a>
+      <a href="index.html#collection" class="back-nav">
+        <i class="fas fa-arrow-left"></i> Back to Collection
+      </a>
+    </div>
+  </header>
+
+  <main class="pdp-wrap">
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="sep">/</span>
+      <a href="index.html#collection" id="crumbCat">Collection</a>
+      <span class="sep">/</span>
+      <span class="current" id="crumbName">Loading…</span>
+    </nav>
+
+    <!-- Not found -->
+    <div id="notFound" class="not-found" style="display:none">
+      <i class="fas fa-box-open"></i>
+      <h1>প্রোডাক্ট খুঁজে পাওয়া যায়নি</h1>
+      <p>দুঃখিত, এই প্রোডাক্টটি আমাদের সংগ্রহে নেই বা সরিয়ে ফেলা হয়েছে।</p>
+      <a href="index.html#collection"><i class="fas fa-arrow-left"></i> Collection দেখুন</a>
+    </div>
+
+    <!-- Product content -->
+    <div id="pdpContent" class="pdp-layout" style="display:none">
+
+      <!-- Gallery -->
+      <div class="gallery-col">
+        <div class="gallery-main" id="galleryMain">
+          <span class="badge" id="mainBadge">Model Cover</span>
+          <span class="discount-badge" id="mainDiscount" style="display:none"></span>
+          <img id="mainImg" alt="" loading="eager">
+          <img src="watermark.png" class="watermark" alt="" onerror="this.style.display='none'">
+        </div>
+        <div class="gallery-thumbs" id="galleryThumbs"></div>
+      </div>
+
+      <!-- Details -->
+      <div class="details-col">
+        <span class="cat-label" id="pdpCat"></span>
+        <h1 class="pdp-title-bn" id="pdpTitleBn"></h1>
+        <p class="pdp-title-en" id="pdpTitleEn"></p>
+
+        <div class="meta-row">
+          <span class="sku-pill">SKU: <strong id="pdpSku"></strong></span>
+          <span id="pdpStock" class="stock-pill avail">Available</span>
+        </div>
+
+        <div class="price-row" id="pdpPrice"></div>
+
+        <p class="desc-bn" id="pdpDescBn"></p>
+        <p class="desc-en" id="pdpDescEn"></p>
+
+        <div class="cta-row">
+          <button type="button" class="cta-btn wa" id="btnWA">
+            <i class="fab fa-whatsapp"></i> Order via WhatsApp
+          </button>
+          <button type="button" class="cta-btn msg" id="btnMsg">
+            <i class="fab fa-facebook-messenger"></i> Messenger
+          </button>
+        </div>
+
+        <div class="trust-strip">
+          <div class="trust-item"><i class="fas fa-truck"></i>Dhaka 24–48h<br>৳80</div>
+          <div class="trust-item"><i class="fas fa-truck-fast"></i>Outside 2–3 days<br>৳130</div>
+          <div class="trust-item"><i class="fas fa-rotate-left"></i>7-Day<br>Return</div>
+        </div>
+
+        <div class="spec-box">
+          <h2 class="spec-title"><i class="fas fa-list"></i> Specifications</h2>
+          <table class="spec-table">
+            <tr><td>Fabric</td><td id="spFabric"></td></tr>
+            <tr><td>Weave / Work</td><td id="spWeave"></td></tr>
+            <tr><td>Blouse Piece</td><td id="spBlouse"></td></tr>
+            <tr><td>Length</td><td id="spLength"></td></tr>
+            <tr><td>Color</td><td id="spColor"></td></tr>
+          </table>
+        </div>
+
+        <div class="info-block">
+          <h3><i class="fas fa-star"></i> Usage / স্টাইলিং</h3>
+          <p id="pdpUsage"></p>
+        </div>
+
+        <div class="info-block">
+          <h3><i class="fas fa-hand-sparkles"></i> Care / যত্ন</h3>
+          <p id="pdpCare"></p>
+        </div>
+
+        <div class="info-block">
+          <h3><i class="fas fa-credit-card"></i> Payment &amp; Delivery</h3>
+          <p>✓ Cash on Delivery / bKash / Nagad<br>✓ ঢাকার ভেতরে ২৪–৪৮ ঘণ্টা, বাইরে ২–৩ দিন<br>✓ ৭ দিনের রিটার্ন/এক্সচেঞ্জ (শর্ত প্রযোজ্য)</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related -->
+    <section class="related-section" id="relatedSection" style="display:none">
+      <h2 class="related-title">আরও দেখুন</h2>
+      <div class="related-grid" id="relatedGrid"></div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="pdp-footer">
+    <div>
+      <a href="index.html">Home</a> ·
+      <a href="index.html#collection">Collection</a> ·
+      <a href="blog.html">Blog</a> ·
+      <a href="review.html">Reviews</a> ·
+      <a href="privacy.html">Privacy</a> ·
+      <a href="terms.html">Terms</a>
+    </div>
+    <p class="copy">© 2026 Ruchita Saree Aura. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Load products database -->
+  <script src="products.js"></script>
+
+  <script>
+    const WHATSAPP_NUMBER = "8801885092595";
+    const MESSENGER_URL = "https://m.me/ruchitasareeaura";
+    const SITE_URL = "https://ruchitasaree.com/";
+
+    const SLOT_LABELS = ["Model Cover", "Anchal", "Paar / Border", "Fabric Close-up"];
+
+    function formatPrice(n) {
+      return "৳ " + Number(n || 0).toLocaleString("en-IN");
+    }
+    function escapeHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+    function trackEvent(name, params) {
+      try {
+        if (typeof gtag === "function") gtag("event", name, params || {});
+        if (typeof fbq === "function") fbq("trackCustom", name, params || {});
+        if (window.dataLayer) window.dataLayer.push(Object.assign({ event: name }, params || {}));
+      } catch (e) {}
+    }
+
+    function getProduct() {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("id");
+      if (!id) return null;
+      if (typeof getProductByIdFromDB === "function") return getProductByIdFromDB(id);
+      return null;
+    }
+
+    function renderPDP(p) {
+      // Meta / title
+      document.title = `${p.nameBn} | ${p.nameEn} — রুচিতা™`;
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute("content", p.descEn || "");
+      const canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      canonical.href = 'https://ruchitasaree.com/product.html?id=' + p.id;
+      document.head.appendChild(canonical);
+
+      // OG / Twitter
+      const ogImg = document.createElement('meta');
+      ogImg.setAttribute('property', 'og:image');
+      ogImg.setAttribute('content', p.images && p.images[0] ? p.images[0] : 'https://ruchitasaree.com/logo.png');
+      document.head.appendChild(ogImg);
+
+      const ogTitle = document.createElement('meta');
+      ogTitle.setAttribute('property', 'og:title');
+      ogTitle.setAttribute('content', p.nameEn + ' — Ruchita Saree Aura');
+      document.head.appendChild(ogTitle);
+
+      const ogDesc = document.createElement('meta');
+      ogDesc.setAttribute('property', 'og:description');
+      ogDesc.setAttribute('content', p.descEn || '');
+      document.head.appendChild(ogDesc);
+
+      // JSON-LD Product
+      const ld = {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": p.nameEn,
+        "alternateName": p.nameBn,
+        "sku": p.sku || "",
+        "image": p.images || [],
+        "description": p.descEn || p.descBn || "",
+        "brand": { "@type": "Brand", "name": "Ruchita" },
+        "offers": {
+          "@type": "Offer",
+          "url": "https://ruchitasaree.com/product.html?id=" + p.id,
+          "priceCurrency": "BDT",
+          "price": String(p.offerPrice && p.offerPrice < p.regPrice ? p.offerPrice : p.regPrice),
+          "availability": p.stock === "Sold Out" ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
+          "itemCondition": "https://schema.org/NewCondition"
+        }
+      };
+      const ldScript = document.createElement('script');
+      ldScript.type = 'application/ld+json';
+      ldScript.textContent = JSON.stringify(ld);
+      document.head.appendChild(ldScript);
+
+      // Breadcrumb name
+      const crumbName = document.getElementById('crumbName');
+      const crumbCat = document.getElementById('crumbCat');
+      if (crumbName) crumbName.textContent = p.nameEn;
+      if (crumbCat) crumbCat.textContent = p.category;
+
+      // Gallery
+      const imgs = (p.images || []).filter(Boolean);
+      const mainImg = document.getElementById('mainImg');
+      const mainBadge = document.getElementById('mainBadge');
+      const mainDiscount = document.getElementById('mainDiscount');
+      const thumbsWrap = document.getElementById('galleryThumbs');
+
+      if (imgs.length === 0) {
+        mainImg.src = 'https://placehold.co/600x800/f7efe4/8b5e3c?text=Ruchita';
+      } else {
+        mainImg.src = imgs[0];
+      }
+      mainImg.alt = `${p.nameBn} (${p.nameEn}) — ${SLOT_LABELS[0]} — Ruchita Saree Aura`;
+
+      if (mainDiscount) {
+        if (p.offerPrice && p.offerPrice < p.regPrice) {
+          const percent = Math.round(((p.regPrice - p.offerPrice) / p.regPrice) * 100);
+          mainDiscount.textContent = '-' + percent + '%';
+          mainDiscount.style.display = 'block';
+        } else {
+          mainDiscount.style.display = 'none';
+        }
+      }
+
+      if (imgs.length > 1) {
+        thumbsWrap.innerHTML = imgs.map((src, i) => {
+          const label = SLOT_LABELS[i] || 'Photo';
+          return `<button type="button" class="gallery-thumb ${i === 0 ? 'active' : ''}" data-thumb-idx="${i}" aria-label="View ${label}">
+            <img src="${escapeHtml(src)}" alt="${escapeHtml(p.nameEn)} ${label}" loading="lazy">
+          </button>`;
+        }).join('');
+        thumbsWrap.addEventListener('click', (e) => {
+          const btn = e.target.closest('.gallery-thumb');
+          if (!btn) return;
+          const idx = parseInt(btn.dataset.thumbIdx, 10);
+          if (isNaN(idx) || !imgs[idx]) return;
+          mainImg.src = imgs[idx];
+          mainBadge.textContent = SLOT_LABELS[idx] || 'Photo';
+          mainImg.alt = `${p.nameBn} (${p.nameEn}) — ${SLOT_LABELS[idx] || 'Photo'} — Ruchita Saree Aura`;
+          thumbsWrap.querySelectorAll('.gallery-thumb').forEach((b, k) => b.classList.toggle('active', k === idx));
+          trackEvent('product_image_view', { product_id: p.id, slot: SLOT_LABELS[idx] });
+        });
+      } else {
+        thumbsWrap.style.display = 'none';
+      }
+
+      // Details
+      document.getElementById('pdpCat').textContent = p.category || 'Saree';
+      document.getElementById('pdpTitleBn').textContent = p.nameBn || '';
+      document.getElementById('pdpTitleEn').textContent = p.nameEn || '';
+      document.getElementById('pdpSku').textContent = p.sku || ('RUC-' + String(p.id).padStart(3, '0'));
+
+      const stockEl = document.getElementById('pdpStock');
+      if (p.stock === 'Sold Out') {
+        stockEl.textContent = 'Sold Out';
+        stockEl.classList.remove('avail');
+        stockEl.classList.add('sold');
+      } else {
+        stockEl.textContent = 'Available';
+        stockEl.classList.remove('sold');
+        stockEl.classList.add('avail');
+      }
+
+      const priceEl = document.getElementById('pdpPrice');
+      if (p.offerPrice && p.offerPrice < p.regPrice) {
+        priceEl.innerHTML = `
+          <span class="price-now">${formatPrice(p.offerPrice)}</span>
+          <span class="price-was">${formatPrice(p.regPrice)}</span>
+          <span class="price-save">Save ${formatPrice(p.regPrice - p.offerPrice)}</span>
+        `;
+      } else {
+        priceEl.innerHTML = `<span class="price-now">${formatPrice(p.regPrice)}</span>`;
+      }
+
+      document.getElementById('pdpDescBn').textContent = p.descBn || '';
+      document.getElementById('pdpDescEn').textContent = p.descEn || '';
+
+      // Specs
+      document.getElementById('spFabric').textContent = p.fabric || '—';
+      document.getElementById('spWeave').textContent = p.weave || '—';
+      document.getElementById('spBlouse').textContent = p.blousePiece || '—';
+      document.getElementById('spLength').textContent = p.length || '—';
+      document.getElementById('spColor').textContent = p.color || '—';
+
+      // Usage + Care
+      document.getElementById('pdpUsage').textContent = p.usageBn || 'সব অনুষ্ঠানে মানানসই।';
+      document.getElementById('pdpCare').textContent = p.careBn || 'ড্রাই ক্লিন বা ঠান্ডা পানিতে নরম হাতে ধুয়ে ছায়ায় শুকান।';
+
+      // CTA handlers
+      document.getElementById('btnWA').addEventListener('click', () => {
+        const price = p.offerPrice && p.offerPrice < p.regPrice ? p.offerPrice : p.regPrice;
+        const url = 'https://ruchitasaree.com/product.html?id=' + p.id;
+        const msg = `আসসালামু আলাইকুম,\n\nআমি এই শাড়িটি অর্ডার করতে আগ্রহী:\n\n📿 পণ্য: ${p.nameBn}\n🔖 SKU: ${p.sku || ('RUC-' + String(p.id).padStart(3, '0'))}\n💰 দাম: ${formatPrice(price)}\n🔗 ${url}\n\nঅনুগ্রহ করে জানাবেন:\n• Available colors\n• Delivery details\n\nধন্যবাদ।`;
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+        trackEvent('whatsapp_order_click', { product_id: p.id, product_name: p.nameBn, value: price, currency: 'BDT' });
+      });
+
+      document.getElementById('btnMsg').addEventListener('click', () => {
+        const price = p.offerPrice && p.offerPrice < p.regPrice ? p.offerPrice : p.regPrice;
+        window.open(MESSENGER_URL, '_blank', 'noopener');
+        trackEvent('messenger_order_click', { product_id: p.id, product_name: p.nameBn, value: price, currency: 'BDT' });
+      });
+
+      // Related products
+      renderRelated(p);
+
+      // Track view
+      trackEvent('product_view', { product_id: p.id, product_name: p.nameBn, category: p.category });
+    }
+
+    function renderRelated(p) {
+      if (typeof PRODUCTS === 'undefined') return;
+      const sameCat = PRODUCTS.filter(x => x.category === p.category && x.id !== p.id).slice(0, 3);
+      let pool = sameCat;
+      if (pool.length < 3) {
+        const others = PRODUCTS.filter(x => x.id !== p.id && !sameCat.find(s => s.id === x.id)).slice(0, 3 - pool.length);
+        pool = pool.concat(others);
+      }
+      if (!pool.length) return;
+
+      const grid = document.getElementById('relatedGrid');
+      const section = document.getElementById('relatedSection');
+      grid.innerHTML = pool.map(x => {
+        const img = (x.images && x.images[0]) || 'https://placehold.co/600x800/f7efe4/8b5e3c?text=Ruchita';
+        const price = x.offerPrice && x.offerPrice < x.regPrice ? x.offerPrice : x.regPrice;
+        return `<a class="related-card" href="product.html?id=${x.id}">
+          <div class="rc-img"><img src="${escapeHtml(img)}" alt="${escapeHtml(x.nameEn)}" loading="lazy"></div>
+          <div class="rc-body">
+            <div class="rc-bn">${escapeHtml(x.nameBn)}</div>
+            <div class="rc-en">${escapeHtml(x.nameEn)}</div>
+            <div class="rc-price">${formatPrice(price)}</div>
+          </div>
+        </a>`;
+      }).join('');
+      section.style.display = 'block';
+    }
+
+    // INIT
+    const product = getProduct();
+    if (!product) {
+      document.getElementById('notFound').style.display = 'block';
+      document.getElementById('pdpContent').style.display = 'none';
+      document.getElementById('crumbName').textContent = 'Not Found';
+    } else {
+      document.getElementById('pdpContent').style.display = 'grid';
+      renderPDP(product);
+    }
+  </script>
+</body>
+</html>
