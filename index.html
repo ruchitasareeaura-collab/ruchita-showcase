@@ -16,6 +16,12 @@
   <meta property="og:image" content="https://ruchitasaree.com/logo.png">
   <meta property="og:url" content="https://ruchitasaree.com/">
 
+  <!-- ============ TRACKING HEAD START ============ -->
+
+  <!-- Google Tag Manager (paste your container ID) -->
+  <!-- <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-XXXXXXX');</script> -->
+
+  <!-- Google Analytics 4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-1DH2P0SDLK"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -24,6 +30,20 @@
     gtag('config', 'G-1DH2P0SDLK');
   </script>
 
+  <!-- Meta (Facebook) Pixel — replace YOUR_META_PIXEL_ID before enabling -->
+  <!--
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', 'YOUR_META_PIXEL_ID');
+    fbq('track', 'PageView');
+  </script>
+  -->
+
+  <!-- Metricool Tracker -->
   <script>
     function loadScript(a){
       var b=document.getElementsByTagName("head")[0],c=document.createElement("script");
@@ -32,6 +52,8 @@
     }
     loadScript(function(){ beTracker.t({hash:"4e0f5eea1b7da9d9edb6a9d080896c35"}); });
   </script>
+
+  <!-- ============ TRACKING HEAD END ============ -->
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -48,22 +70,11 @@
     .social-icon-circle{display:inline-flex;align-items:center;justify-content:center;width:2.5rem;height:2.5rem;border-radius:50%;background:rgba(255,255,255,0.85);box-shadow:0 2px 12px rgba(0,0,0,0.08),inset 0 1px 0 rgba(255,255,255,0.9);color:#5c4a3a;transition:all 0.3s ease;font-size:1.1rem}
     .social-icon-circle:hover{background:#fff;transform:translateY(-3px);color:#8b5e3c}
 
-    /* Watermark: pure white, 10% fade, uniform size & shape */
     .watermark-logo{
-      position:absolute;
-      bottom:10px;
-      right:10px;
-      width:40px;
-      height:40px;
-      opacity:0.10;
-      filter:brightness(0) invert(1);
-      z-index:25;
-      pointer-events:none;
-      object-fit:contain;
+      position:absolute;bottom:10px;right:10px;width:40px;height:40px;
+      opacity:0.10;filter:brightness(0) invert(1);z-index:25;pointer-events:none;object-fit:contain;
     }
-    @media(min-width:640px){
-      .watermark-logo{width:48px;height:48px}
-    }
+    @media(min-width:640px){.watermark-logo{width:48px;height:48px}}
 
     .category-pill{transition:all 0.25s ease;cursor:pointer;white-space:nowrap;padding:0.45rem 1.1rem;border-radius:2rem;border:1px solid #d6c8b8;background:#fff;color:#5c4a3a;font-weight:600;font-size:0.85rem;box-shadow:0 1px 4px rgba(0,0,0,0.03)}
     .category-pill.active{background:#7b4f2c!important;color:#fff!important;border-color:#7b4f2c!important}
@@ -99,7 +110,7 @@
     .card-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.65);border:none;cursor:pointer;padding:0;transition:all 0.3s ease;box-shadow:0 1px 3px rgba(0,0,0,0.3)}
     .card-dot.active{background:#e7c17a;width:16px;border-radius:10px}
 
-    .jelly-btn{position:relative;overflow:hidden;border-radius:3rem;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.15),inset 0 1px 0 rgba(255,255,255,.4);transition:all 0.25s ease;display:inline-flex;align-items:center;justify-content:center;gap:0.4rem;font-size:0.86rem}
+    .jelly-btn{position:relative;overflow:hidden;border-radius:3rem;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.15),inset 0 1px 0 rgba(255,255,255,.4);transition:all 0.25s ease;display:inline-flex;align-items:center;justify-content:center;gap:0.4rem;font-size:0.86rem;cursor:pointer}
     .jelly-btn:active{transform:scale(.97)}
     .wa-btn{background:linear-gradient(135deg,#1fd86a,#0e9a4e)}
     .msg-btn{background:linear-gradient(135deg,#0aa5ff,#0066d1)}
@@ -146,7 +157,7 @@
 <body class="antialiased">
 
   <script>
-    // HIGH-RES URLs (width=1200 added)
+    // Products sorted HIGH -> LOW by regPrice (all Shopify CDN URLs with width=1200 for high-res)
     const products = [
       { id:5, nameBn:"তানাবানা সফট সিল্ক কাতান শাড়ি", nameEn:"Tanabana Soft Silk Katan Saree", regPrice:3250, offerPrice:2925,
         images:[
@@ -178,7 +189,7 @@
         stock:"Available", category:"Soft Silk & Katan",
         descBn:"পিওর কাতান ম্যাটেরিয়ালের শাড়ি, মিনাকারী কাজ করা। (Magenta/Deep Purple)", descEn:"Pure katan saree with meenakari work and contrast blouse piece." },
 
-      { id:10, nameBn:"মাসরু সাটিন সিল্ক – ফিরোজা", nameEn:"Masru Satin Silk – Firoja", regPrice:2150, offerPrice:2150,
+      { id:10, nameBn:"মাসরু সাটিন সিল্ক – ফিরোজা", nameEn:"Masru Satin Silk – Firoja", regPrice:2150, offerPrice:null,
         images:[
           "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/generated-image_5a2da4e5-7201-4712-9319-09812558a033.png?v=1794479664&width=1200"
         ],
@@ -245,8 +256,11 @@
         descBn:"হাফ সিল্কের টাঙ্গাইল মনিপুরী শাড়ি, চমৎকার নকশাসহ।", descEn:"Tangail Monipuri half-silk saree with a distinctive design." }
     ];
     const WHATSAPP_NUMBER = "8801885092595";
+    const MESSENGER_URL = "https://m.me/ruchitasareeaura";
+    const SITE_URL = "https://ruchitasaree.com/";
   </script>
 
+  <!-- HEADER -->
   <header class="sticky top-0 z-50 bg-[#fbf7f2]/95 backdrop-blur-md border-b border-stone-200/70">
     <div class="max-w-7xl mx-auto px-4 flex items-center justify-between h-14">
       <a href="#" class="flex items-center gap-2.5 no-underline">
@@ -264,6 +278,7 @@
     </div>
   </header>
 
+  <!-- HERO -->
   <section class="hero-wrap">
     <div class="hero-frame">
       <div class="hero-inner">
@@ -279,29 +294,31 @@
             <a href="#collection" class="jelly-btn brown-btn text-white px-5 py-2.5">
               <i class="fas fa-gem text-xs"></i> সংগ্রহ
             </a>
-            <a href="#" onclick="openWA('General Inquiry / Order'); return false;" class="jelly-btn wa-btn text-white px-5 py-2.5">
+            <button type="button" data-action="general-wa" class="jelly-btn wa-btn text-white px-5 py-2.5">
               <i class="fab fa-whatsapp text-base"></i> অর্ডার করুন
-            </a>
+            </button>
           </div>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- CATEGORIES -->
   <section class="sticky top-14 z-40 bg-[#fbf7f2]/95 backdrop-blur-sm border-b border-stone-200/50 py-2.5">
-    <div class="max-w-7xl mx-auto px-4 flex gap-2 overflow-x-auto" style="scrollbar-width:none;">
-      <button class="category-pill active" data-category="all">সব</button>
-      <button class="category-pill puja" data-category="Puja Collection">🪔 পূজা কালেকশন</button>
-      <button class="category-pill" data-category="Original Tangail Monipuri">টাঙ্গাইল মনিপুরী</button>
-      <button class="category-pill" data-category="Tangail Half Silk Buti">হাফ সিল্ক বুট্টি</button>
-      <button class="category-pill" data-category="Dhakai Jamdani">ঢাকাই জামদানি</button>
-      <button class="category-pill" data-category="Half Silk Jamdani">হাফ সিল্ক জামদানি</button>
-      <button class="category-pill" data-category="Soft Silk & Katan">সফট সিল্ক ও কাতান</button>
-      <button class="category-pill" data-category="Masru Satin Silk">মাসরু সাটিন সিল্ক</button>
-      <button class="category-pill" data-category="Assam Silk">আসাম সিল্ক</button>
+    <div class="max-w-7xl mx-auto px-4 flex gap-2 overflow-x-auto" style="scrollbar-width:none;" id="categoryBar">
+      <button type="button" class="category-pill active" data-category="all">সব</button>
+      <button type="button" class="category-pill puja" data-category="Puja Collection">🪔 পূজা কালেকশন</button>
+      <button type="button" class="category-pill" data-category="Original Tangail Monipuri">টাঙ্গাইল মনিপুরী</button>
+      <button type="button" class="category-pill" data-category="Tangail Half Silk Buti">হাফ সিল্ক বুট্টি</button>
+      <button type="button" class="category-pill" data-category="Dhakai Jamdani">ঢাকাই জামদানি</button>
+      <button type="button" class="category-pill" data-category="Half Silk Jamdani">হাফ সিল্ক জামদানি</button>
+      <button type="button" class="category-pill" data-category="Soft Silk & Katan">সফট সিল্ক ও কাতান</button>
+      <button type="button" class="category-pill" data-category="Masru Satin Silk">মাসরু সাটিন সিল্ক</button>
+      <button type="button" class="category-pill" data-category="Assam Silk">আসাম সিল্ক</button>
     </div>
   </section>
 
+  <!-- PRODUCT GRID -->
   <section id="collection" class="max-w-7xl mx-auto px-4 py-7 sm:py-9">
     <h2 class="text-2xl sm:text-3xl font-bold text-center font-bn mb-1">আমাদের সংগ্রহ</h2>
     <p class="text-xs text-center text-stone-400 font-serif tracking-[0.2em] uppercase mb-7">Our Collection • Price: High → Low</p>
@@ -310,10 +327,14 @@
 
     <div id="noProducts" class="hidden text-center py-16 text-stone-400">
       <i class="fas fa-box-open text-3xl mb-2"></i>
-      <p class="text-sm font-en">No products found in this category.</p>
+      <p class="text-sm font-en mb-4">No products found in this category.</p>
+      <button type="button" data-action="show-all" class="inline-flex items-center gap-2 text-xs font-en font-semibold text-[#8b5e3c] border border-[#8b5e3c]/40 bg-white px-5 py-2.5 rounded-full hover:bg-[#8b5e3c] hover:text-white transition">
+        <i class="fas fa-th-large"></i> Show All Products
+      </button>
     </div>
   </section>
 
+  <!-- CUSTOMER REVIEWS -->
   <section id="reviews" class="bg-[#f7f1e9] py-12 px-4 border-t border-stone-200/60">
     <div class="max-w-6xl mx-auto">
       <div class="text-center mb-8">
@@ -370,12 +391,14 @@
     </div>
   </section>
 
+  <!-- ABOUT -->
   <section class="bg-[#fbf7f2] py-8 px-4 text-center">
     <h2 class="text-xl font-bold font-bn mb-2">আমাদের সম্পর্কে</h2>
     <p class="text-xs text-stone-500 font-serif mb-3">About Us</p>
     <p class="text-sm text-stone-700 max-w-2xl mx-auto font-bn">রুচিতা শাড়ি অরা বাংলার নিরবধি ঐতিহ্য ও রুচিশীলতাকে উদযাপন করে।</p>
   </section>
 
+  <!-- FOOTER -->
   <footer class="footer-gradient text-stone-200 py-8 px-4 sm:px-8">
     <div class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6 mb-6">
       <div>
@@ -401,13 +424,14 @@
         </div>
       </div>
       <div>
-        <h4 class="text-amber-300 font-bold text-sm mb-2 font-bn">🚚 শিপিং ও রিটার্ন</h4>
+        <h4 class="text-amber-300 font-bold text-sm mb-2 font-bn">🚚 শিপিং ও ডেলিভারি</h4>
         <ul class="space-y-1.5 text-xs text-stone-300">
-          <li>✓ Inside Dhaka: ৳80 (per saree)</li>
-          <li>✓ Outside Dhaka: ৳130 (per saree)</li>
+          <li>✓ Inside Dhaka: ৳80 (per saree) — 24-48 hours</li>
+          <li>✓ Outside Dhaka: ৳130 (per saree) — 2-3 days</li>
           <li>✓ 7-Day Return & Exchange</li>
+          <li>✓ Cash on Delivery / bKash / Nagad</li>
         </ul>
-        <p class="text-[10px] text-stone-400 mt-2 leading-relaxed">উল্লেখ্য: এর বেশি হলে চার্জ ওজনের উপর নির্ভর করবে।</p>
+        <p class="text-[10px] text-stone-400 mt-2 leading-relaxed">উল্লেখ্য: এর বেশি ওজন হলে চার্জ ওজনের উপর নির্ভর করবে।</p>
       </div>
     </div>
 
@@ -423,6 +447,7 @@
     </div>
   </footer>
 
+  <!-- LIGHTBOX -->
   <div id="lightbox" class="fixed inset-0 z-[100] bg-black/95 hidden items-center justify-center p-3" onclick="closeLightbox()">
     <button class="absolute top-3 right-3 text-white/80 hover:text-white text-3xl z-10" aria-label="Close">&times;</button>
     <div class="max-w-5xl w-full max-h-[92vh] overflow-y-auto" onclick="event.stopPropagation()">
@@ -433,178 +458,198 @@
   </div>
 
   <script>
-    const pg = document.getElementById('productShowcase');
-    const np = document.getElementById('noProducts');
-
+    // ========= SAFE HELPERS =========
     const SLOT_LABELS = [
       { en: "Model Cover" },
       { en: "Anchal" },
       { en: "Paar / Border" },
       { en: "Fabric Close-up" }
     ];
-
     const activeSlotMap = {};
 
+    function normalize(s) {
+      return String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
+    }
+    function matchesCategory(p, filter) {
+      if (normalize(filter) === "all") return true;
+      return normalize(p.category) === normalize(filter);
+    }
+    function escapeHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+    function getProductById(id) {
+      return products.find(p => String(p.id) === String(id));
+    }
     function getSlots(p) {
       const arr = p.images || [];
-      return SLOT_LABELS.map((label, i) => ({
-        en: label.en,
-        img: arr[i] || null
-      }));
+      return SLOT_LABELS.map((label, i) => ({ en: label.en, img: arr[i] || null }));
+    }
+    function formatPrice(n) {
+      return "৳ " + Number(n || 0).toLocaleString("en-IN");
     }
 
-    function renderShowcase(filter = 'all') {
-      const fd = filter === 'all' ? products : products.filter(p => p.category === filter);
-      pg.innerHTML = '';
+    // ========= TRACKING HELPER =========
+    function trackEvent(name, params) {
+      try {
+        if (typeof gtag === "function") gtag("event", name, params || {});
+        if (typeof fbq === "function") fbq("trackCustom", name, params || {});
+        if (window.dataLayer) window.dataLayer.push(Object.assign({ event: name }, params || {}));
+      } catch (e) { /* silent */ }
+    }
+
+    // ========= WHATSAPP / MESSENGER =========
+    function openWA(productIdOrName) {
+      let msg, productName = "", price = 0, url = SITE_URL;
+      if (productIdOrName && typeof productIdOrName === "object") {
+        const p = productIdOrName;
+        productName = p.nameBn || p.nameEn || "";
+        price = p.offerPrice && p.offerPrice < p.regPrice ? p.offerPrice : p.regPrice;
+      } else if (productIdOrName && productIdOrName !== "general") {
+        const p = products.find(x => x.nameBn === productIdOrName);
+        if (p) { productName = p.nameBn; price = p.offerPrice && p.offerPrice < p.regPrice ? p.offerPrice : p.regPrice; }
+      }
+      if (productName) {
+        msg = `আসসালামু আলাইকুম,\n\nআমি এই শাড়িটি অর্ডার করতে আগ্রহী:\n\n📿 পণ্য: ${productName}\n💰 দাম: ${formatPrice(price)}\n🔗 ${url}\n\nঅনুগ্রহ করে জানাবেন:\n• Available colors\n• Delivery details\n\nধন্যবাদ।`;
+        trackEvent("whatsapp_order_click", { product_name: productName, value: price, currency: "BDT" });
+      } else {
+        msg = `আসসালামু আলাইকুম,\n\nআমি রুচিতা শাড়ি অরা থেকে অর্ডার / বিস্তারিত জানতে চাই।\n\n🔗 ${url}`;
+        trackEvent("whatsapp_general_click", {});
+      }
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    }
+
+    function openMessenger(productName, price) {
+      trackEvent("messenger_order_click", { product_name: productName || "general", value: price || 0, currency: "BDT" });
+      window.open(MESSENGER_URL, "_blank", "noopener");
+    }
+
+    // ========= RENDER PRODUCTS =========
+    function renderShowcase(filter = "all") {
+      const pg = document.getElementById("productShowcase");
+      const np = document.getElementById("noProducts");
+      if (!pg || !np) return;
+
+      pg.innerHTML = "";
+      let fd;
+      try {
+        fd = (normalize(filter) === "all") ? products.slice() : products.filter(p => matchesCategory(p, filter));
+      } catch (err) {
+        fd = [];
+        console.error("[Ruchita] Filter error:", err);
+      }
+
       if (!fd.length) {
-        np.classList.remove('hidden');
-        pg.classList.add('hidden');
+        np.classList.remove("hidden");
+        pg.classList.add("hidden");
         return;
       }
-      np.classList.add('hidden');
-      pg.classList.remove('hidden');
+      np.classList.add("hidden");
+      pg.classList.remove("hidden");
 
       fd.forEach(p => {
-        const imgs = p.images || [];
+        const imgs = (p.images || []).filter(Boolean);
         const totalPhotos = Math.min(imgs.length, 4);
         activeSlotMap[p.id] = 0;
 
-        const c = document.createElement('div');
-        c.className = 'product-card bg-white/80 backdrop-blur-sm rounded-none border border-stone-200/60 shadow-xl flex flex-col';
+        const c = document.createElement("div");
+        c.className = "product-card bg-white/80 backdrop-blur-sm rounded-none border border-stone-200/60 shadow-xl flex flex-col";
 
-        let stackHTML = '';
+        let stackHTML = "";
         for (let i = 0; i < totalPhotos; i++) {
           const slotLabel = SLOT_LABELS[i].en;
-          const uniqueAlt = `${p.nameEn} - ${slotLabel} (${p.nameBn})`;
+          const uniqueAlt = `${escapeHtml(p.nameEn)} - ${slotLabel} (${escapeHtml(p.nameBn)})`;
           stackHTML += `<div class="stacked-card pos-${i}" data-layer="${i}">
-            <img src="${imgs[i]}" alt="${uniqueAlt}" loading="lazy">
+            <img src="${escapeHtml(imgs[i])}" alt="${uniqueAlt}" loading="lazy">
           </div>`;
         }
 
-        let dotsHTML = '';
+        let dotsHTML = "";
         for (let i = 0; i < totalPhotos; i++) {
-          dotsHTML += `<button type="button" class="card-dot ${i === 0 ? 'active' : ''}" data-dot="${i}" aria-label="Photo ${i + 1}" onclick="setSlot(${p.id}, ${i})"></button>`;
+          dotsHTML += `<button type="button" class="card-dot ${i === 0 ? "active" : ""}" data-dot="${i}" aria-label="Photo ${i + 1}" data-action="set-slot" data-product="${p.id}" data-slot="${i}"></button>`;
         }
 
-        const badgeText = totalPhotos === 1 ? '1 Photo' : `${totalPhotos} Photos`;
+        const badgeText = totalPhotos === 1 ? "1 Photo" : `${totalPhotos} Photos`;
+        const stock = p.stock === "Sold Out"
+          ? '<span class="bg-red-100 text-red-700 text-[10px] font-en px-3 py-1 rounded-full font-semibold shadow-sm">Sold Out</span>'
+          : '<span class="bg-emerald-100 text-emerald-700 text-[10px] font-en px-3 py-1 rounded-full font-semibold shadow-sm">Available</span>';
+
+        const priceHTML = (p.offerPrice && p.offerPrice < p.regPrice)
+          ? `<span class="text-xl font-bold text-[#8b5e3c]">${formatPrice(p.offerPrice)}</span> <span class="text-sm text-stone-400 line-through ml-2">${formatPrice(p.regPrice)}</span>`
+          : `<span class="text-xl font-bold text-[#8b5e3c]">${formatPrice(p.regPrice)}</span>`;
 
         c.innerHTML = `
-          <div class="stacked-card-group" id="stack-${p.id}" data-pid="${p.id}">
+          <div class="stacked-card-group" id="stack-${p.id}" data-pid="${p.id}" data-action="open-lightbox" data-product="${p.id}">
             ${stackHTML}
-
-            <div class="absolute top-3 left-3 z-30">
-              ${p.stock === 'Sold Out'
-                ? '<span class="bg-red-100 text-red-700 text-[10px] font-en px-3 py-1 rounded-full font-semibold shadow-sm">Sold Out</span>'
-                : '<span class="bg-emerald-100 text-emerald-700 text-[10px] font-en px-3 py-1 rounded-full font-semibold shadow-sm">Available</span>'}
-            </div>
-
+            <div class="absolute top-3 left-3 z-30">${stock}</div>
             <div class="image-count-badge"><i class="fas fa-images"></i> ${badgeText}</div>
             <div class="slot-caption" id="caption-${p.id}">1. ${SLOT_LABELS[0].en}</div>
-
-            <div class="card-dots" onclick="event.stopPropagation()">
-              ${dotsHTML}
-            </div>
-
+            <div class="card-dots">${dotsHTML}</div>
             <img src="watermark.png" class="watermark-logo" alt="Ruchita Watermark" onerror="this.style.display='none'">
           </div>
 
           <div class="p-4 sm:p-5 flex flex-col flex-grow">
-            <h3 class="text-lg sm:text-xl font-bold text-stone-800 font-bn leading-tight">${p.nameBn}</h3>
-            <p class="text-[11px] sm:text-xs text-stone-400 font-serif tracking-wide mt-0.5">${p.nameEn}</p>
-            <p class="text-xs sm:text-sm text-stone-600 mt-2 font-bn">${p.descBn}</p>
+            <h3 class="text-lg sm:text-xl font-bold text-stone-800 font-bn leading-tight">${escapeHtml(p.nameBn)}</h3>
+            <p class="text-[11px] sm:text-xs text-stone-400 font-serif tracking-wide mt-0.5">${escapeHtml(p.nameEn)}</p>
+            <p class="text-xs sm:text-sm text-stone-600 mt-2 font-bn">${escapeHtml(p.descBn)}</p>
 
-            <div class="mt-auto pt-4">
-              ${p.offerPrice && p.offerPrice < p.regPrice
-                ? `<span class="text-xl font-bold text-[#8b5e3c]">৳ ${p.offerPrice.toLocaleString()}</span> <span class="text-sm text-stone-400 line-through ml-2">৳ ${p.regPrice.toLocaleString()}</span>`
-                : `<span class="text-xl font-bold text-[#8b5e3c]">৳ ${p.regPrice.toLocaleString()}</span>`}
-            </div>
+            <div class="mt-auto pt-4">${priceHTML}</div>
 
             <div class="flex gap-2 mt-4">
-              <a href="#" onclick="event.preventDefault();openWA('${p.nameBn}')" class="jelly-btn wa-btn text-white py-3 px-4 text-sm font-semibold flex-1">
+              <button type="button" data-action="order-wa" data-product="${p.id}" class="jelly-btn wa-btn text-white py-3 px-4 text-sm font-semibold flex-1">
                 <i class="fab fa-whatsapp"></i> Order Now
-              </a>
-              <a href="https://m.me/ruchitasareeaura" target="_blank" rel="noopener noreferrer" class="jelly-btn msg-btn text-white py-3 px-4 text-sm font-semibold flex-1">
+              </button>
+              <button type="button" data-action="order-msg" data-product="${p.id}" class="jelly-btn msg-btn text-white py-3 px-4 text-sm font-semibold flex-1">
                 <i class="fab fa-facebook-messenger"></i> Messenger
-              </a>
+              </button>
             </div>
           </div>
         `;
         pg.appendChild(c);
-
-        const group = document.getElementById(`stack-${p.id}`);
-        if (group) {
-          let touchStartX = 0, touchStartY = 0, moved = false;
-
-          group.addEventListener('touchstart', (e) => {
-            touchStartX = e.touches[0].clientX;
-            touchStartY = e.touches[0].clientY;
-            moved = false;
-          }, { passive: true });
-
-          group.addEventListener('touchmove', (e) => {
-            const dx = Math.abs(e.touches[0].clientX - touchStartX);
-            const dy = Math.abs(e.touches[0].clientY - touchStartY);
-            if (dx > 10 || dy > 10) moved = true;
-          }, { passive: true });
-
-          group.addEventListener('touchend', (e) => {
-            const dx = e.changedTouches[0].clientX - touchStartX;
-            if (Math.abs(dx) > 40 && totalPhotos > 1) {
-              cycleSlot(p.id, dx < 0 ? 1 : -1);
-            } else if (!moved) {
-              openLightbox(p.id);
-            }
-          });
-        }
       });
     }
 
-    window.cycleSlot = function(productId, dir) {
-      const p = products.find(x => x.id === productId);
+    // ========= SLOT / LIGHTBOX =========
+    function setSlot(productId, slotIndex) {
+      const p = getProductById(productId);
+      if (!p || !p.images) return;
+      const total = Math.min(p.images.length, 4);
+      if (total <= 0) return;
+      if (slotIndex < 0 || slotIndex >= total) slotIndex = 0;
+      activeSlotMap[p.id] = slotIndex;
+      const group = document.getElementById(`stack-${p.id}`);
+      if (!group) return;
+
+      const cards = group.querySelectorAll(".stacked-card");
+      const dots = group.querySelectorAll(".card-dot");
+      const caption = document.getElementById(`caption-${p.id}`);
+
+      cards.forEach((cardEl, idx) => {
+        const relativePos = (idx - slotIndex + total) % total;
+        cardEl.classList.remove("pos-0", "pos-1", "pos-2", "pos-3");
+        cardEl.classList.add(`pos-${relativePos}`);
+      });
+      dots.forEach((dot, i) => dot.classList.toggle("active", i === slotIndex));
+      if (caption) caption.textContent = `${slotIndex + 1}. ${SLOT_LABELS[slotIndex].en}`;
+    }
+
+    function cycleSlot(productId, dir) {
+      const p = getProductById(productId);
       if (!p || !p.images) return;
       const total = Math.min(p.images.length, 4);
       if (total <= 1) return;
       const current = activeSlotMap[productId] || 0;
-      const next = (current + dir + total) % total;
-      setSlot(productId, next);
-    };
+      setSlot(productId, (current + dir + total) % total);
+    }
 
-    window.setSlot = function(productId, slotIndex) {
-      const p = products.find(x => x.id === productId);
-      if (!p || !p.images) return;
-      const total = Math.min(p.images.length, 4);
-      activeSlotMap[productId] = slotIndex;
-      const group = document.getElementById(`stack-${productId}`);
-      if (!group) return;
-
-      const cards = group.querySelectorAll('.stacked-card');
-      const dots = group.querySelectorAll('.card-dot');
-      const caption = document.getElementById(`caption-${productId}`);
-
-      cards.forEach((cardEl, idx) => {
-        const relativePos = (idx - slotIndex + total) % total;
-        cardEl.classList.remove('pos-0', 'pos-1', 'pos-2', 'pos-3');
-        cardEl.classList.add(`pos-${relativePos}`);
-      });
-
-      dots.forEach((dot, i) => {
-        dot.classList.toggle('active', i === slotIndex);
-      });
-
-      if (caption) {
-        caption.textContent = `${slotIndex + 1}. ${SLOT_LABELS[slotIndex].en}`;
-      }
-    };
-
-    window.openLightbox = function(productId) {
-      const lb = document.getElementById('lightbox');
-      const ct = document.getElementById('lightboxContent');
-      const tt = document.getElementById('lightboxTitle');
-      const p = products.find(x => x.id === productId);
-      if (!p) return;
-
-      tt.innerHTML = `<p class="font-bn text-lg font-bold">${p.nameBn}</p><p class="text-white/60 text-xs font-en">${p.nameEn}</p>`;
-
+    function openLightbox(productId) {
+      const lb = document.getElementById("lightbox");
+      const ct = document.getElementById("lightboxContent");
+      const tt = document.getElementById("lightboxTitle");
+      const p = getProductById(productId);
+      if (!p || !lb) return;
+      tt.innerHTML = `<p class="font-bn text-lg font-bold">${escapeHtml(p.nameBn)}</p><p class="text-white/60 text-xs font-en">${escapeHtml(p.nameEn)}</p>`;
       const slots = getSlots(p);
       ct.innerHTML = slots.map((s, i) => `
         <div class="rounded-2xl overflow-hidden shadow-2xl bg-white/5 border border-white/10">
@@ -612,38 +657,115 @@
             <span class="text-white text-xs font-en font-semibold">${i + 1}. ${s.en}</span>
           </div>
           ${s.img
-            ? `<img src="${s.img}" class="w-full object-cover" style="max-height:60vh;" loading="lazy" alt="${p.nameEn} - ${s.en} (${p.nameBn})">`
+            ? `<img src="${escapeHtml(s.img)}" class="w-full object-cover" style="max-height:60vh;" loading="lazy" alt="${escapeHtml(p.nameEn)} - ${s.en} (${escapeHtml(p.nameBn)})">`
             : `<div class="w-full flex items-center justify-center text-white/45 text-xs font-en" style="height:180px;">Image coming soon</div>`}
         </div>
-      `).join('');
+      `).join("");
+      lb.classList.remove("hidden"); lb.classList.add("flex");
+      document.body.style.overflow = "hidden";
+      trackEvent("product_view", { product_id: p.id, product_name: p.nameBn });
+    }
 
-      lb.classList.remove('hidden');
-      lb.classList.add('flex');
-      document.body.style.overflow = 'hidden';
-    };
-
-    window.closeLightbox = function() {
-      const lb = document.getElementById('lightbox');
+    function closeLightbox() {
+      const lb = document.getElementById("lightbox");
       if (!lb) return;
-      lb.classList.add('hidden');
-      lb.classList.remove('flex');
-      document.body.style.overflow = '';
-    };
+      lb.classList.add("hidden"); lb.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
 
-    window.openWA = function(name) {
-      const msg = `Assalamu Alaikum,\n\nI am interested in:\nProduct: ${name}\n\nPlease share:\n• Available colors\n• Current price\n• Delivery details\n\nThank you.`;
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
-    };
+    // ========= GLOBAL EVENT DELEGATION =========
+    document.addEventListener("click", (e) => {
+      const target = e.target.closest("[data-action]");
+      if (!target) return;
+      const action = target.dataset.action;
+      const pid = target.dataset.product;
 
-    document.querySelectorAll('.category-pill').forEach(btn => {
-      btn.addEventListener('click', function() {
-        document.querySelectorAll('.category-pill').forEach(b => b.classList.remove('active'));
-        this.classList.add('active');
-        renderShowcase(this.dataset.category);
-      });
+      if (action === "order-wa") {
+        const p = getProductById(pid);
+        if (p) openWA(p);
+      } else if (action === "order-msg") {
+        const p = getProductById(pid);
+        if (p) {
+          const price = p.offerPrice && p.offerPrice < p.regPrice ? p.offerPrice : p.regPrice;
+          openMessenger(p.nameBn, price);
+        }
+      } else if (action === "general-wa") {
+        openWA("general");
+      } else if (action === "set-slot") {
+        e.stopPropagation();
+        setSlot(pid, parseInt(target.dataset.slot, 10) || 0);
+      } else if (action === "open-lightbox") {
+        const tagName = e.target.tagName;
+        if (tagName === "BUTTON") return;
+        openLightbox(pid);
+      } else if (action === "show-all") {
+        document.querySelectorAll(".category-pill").forEach(b => b.classList.remove("active"));
+        const allBtn = document.querySelector('.category-pill[data-category="all"]');
+        if (allBtn) allBtn.classList.add("active");
+        renderShowcase("all");
+      }
     });
 
-    renderShowcase('all');
+    // Swipe support on stacked card
+    document.addEventListener("touchstart", (e) => {
+      const g = e.target.closest(".stacked-card-group");
+      if (!g) return;
+      g._tx = e.touches[0].clientX;
+      g._ty = e.touches[0].clientY;
+      g._moved = false;
+    }, { passive: true });
+    document.addEventListener("touchmove", (e) => {
+      const g = e.target.closest(".stacked-card-group");
+      if (!g || g._tx == null) return;
+      const dx = Math.abs(e.touches[0].clientX - g._tx);
+      const dy = Math.abs(e.touches[0].clientY - g._ty);
+      if (dx > 10 || dy > 10) g._moved = true;
+    }, { passive: true });
+    document.addEventListener("touchend", (e) => {
+      const g = e.target.closest(".stacked-card-group");
+      if (!g || g._tx == null) return;
+      const dx = e.changedTouches[0].clientX - g._tx;
+      const pid = parseInt(g.dataset.pid, 10);
+      if (Math.abs(dx) > 40) {
+        cycleSlot(pid, dx < 0 ? 1 : -1);
+      }
+      g._tx = null;
+    });
+
+    // Category clicks
+    const categoryBar = document.getElementById("categoryBar");
+    if (categoryBar) {
+      categoryBar.addEventListener("click", (e) => {
+        const btn = e.target.closest(".category-pill");
+        if (!btn) return;
+        document.querySelectorAll(".category-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderShowcase(btn.dataset.category || "all");
+      });
+    }
+
+    // ========= INIT (safe) =========
+    function init() {
+      try {
+        renderShowcase("all");
+      } catch (err) {
+        console.error("[Ruchita] Init error:", err);
+        const pg = document.getElementById("productShowcase");
+        if (pg) pg.innerHTML = '<p class="text-center text-red-500 p-6">Product লোড করতে সমস্যা হয়েছে। পেজ রিফ্রেশ করুন।</p>';
+      }
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
+    }
+
+    // Expose for backward compat
+    window.openWA = openWA;
+    window.openLightbox = openLightbox;
+    window.closeLightbox = closeLightbox;
+    window.setSlot = setSlot;
+    window.cycleSlot = cycleSlot;
   </script>
 </body>
 </html>
