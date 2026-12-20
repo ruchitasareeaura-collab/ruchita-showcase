@@ -74,10 +74,22 @@
     .product-card{animation:fadeInUp 0.5s ease forwards;overflow:visible;border-radius:0}
     @keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 
-    /* 3D Stack — closer fan (reduced spread) */
+    /* 3D Stack */
     .stacked-card-group{position:relative;width:100%;aspect-ratio:4/5;cursor:pointer;perspective:1200px;margin-right:12px;user-select:none;touch-action:pan-y;overflow:visible}
     .stacked-card{position:absolute;inset:0;border-radius:0;overflow:hidden;transition:all 0.4s ease;box-shadow:0 10px 24px -8px rgba(0,0,0,0.22);background:#fff;will-change:transform}
     .stacked-card img{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* PURPLE GRADIENT BORDER ON EACH CARD (light at top, stronger at bottom) */
+    .stacked-card::before{
+      content:'';
+      position:absolute;
+      inset:0;
+      border:2px solid transparent;
+      border-image:linear-gradient(180deg, rgba(155,89,182,0.10) 0%, rgba(155,89,182,0.45) 60%, rgba(155,89,182,0.88) 100%) 1;
+      pointer-events:none;
+      z-index:6;
+    }
+
     .stacked-card.pos-0{z-index:4;transform:rotate(0deg) translateX(0) scale(1);opacity:1}
     .stacked-card.pos-1{z-index:3;transform:rotate(2.4deg) translateX(3.5%) translateY(0.6%) scale(0.97);opacity:0.95}
     .stacked-card.pos-2{z-index:2;transform:rotate(4.8deg) translateX(7%) translateY(-0.4%) scale(0.94);opacity:0.9}
@@ -104,7 +116,7 @@
     .msg-btn{background:linear-gradient(135deg,#0aa5ff,#0066d1)}
     .brown-btn{background:#7b4f2c}
 
-    /* HERO CAROUSEL */
+    /* HERO */
     .hero-wrap{padding:0.75rem 0.85rem 0.35rem;background:#fbf7f2}
     .hero-frame{position:relative;max-width:1060px;margin:0 auto;border-radius:1.8rem;padding:6px;background:#fff;box-shadow:0 10px 30px rgba(139,94,60,0.12),0 0 0 1px rgba(214,200,184,0.5);overflow:hidden}
     .carousel-track{display:flex;transition:transform 0.6s cubic-bezier(0.25,0.1,0.25,1);will-change:transform}
@@ -120,7 +132,6 @@
     .slide-buttons{margin-top:0.9rem;display:flex;justify-content:center;gap:0.6rem;flex-wrap:wrap}
     .slide-buttons a,.slide-buttons button{font-size:0.82rem;padding:0.55rem 1.2rem}
 
-    /* Carousel controls */
     .carousel-dots{position:absolute;bottom:14px;left:0;right:0;z-index:10;display:flex;justify-content:center;gap:8px}
     .carousel-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.5);border:none;cursor:pointer;padding:0;transition:all 0.3s ease}
     .carousel-dot.active{background:#e7c17a;width:22px;border-radius:10px}
@@ -128,6 +139,45 @@
     .carousel-arrow:hover{background:rgba(255,255,255,0.4)}
     .carousel-prev{left:12px}
     .carousel-next{right:12px}
+
+    /* FAVORITES */
+    .fav-header-btn{position:relative;display:inline-flex;align-items:center;gap:5px;color:#8b5e3c;font-size:1.05rem;padding:5px 9px;border-radius:20px;text-decoration:none;transition:all 0.25s;background:none;border:none;cursor:pointer}
+    .fav-header-btn:hover{color:#c94c8f;background:rgba(201,76,143,0.08)}
+    .fav-count{display:none;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;background:#c94c8f;color:#fff;font-family:'Inter',sans-serif;font-size:10px;font-weight:700;border-radius:10px;line-height:1}
+    .fav-count.show{display:inline-flex}
+
+    .fav-btn{width:30px;height:30px;border-radius:50%;border:1px solid #ece4d8;background:#fff;color:#c94c8f;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:0.84rem;transition:all 0.2s;flex-shrink:0}
+    .fav-btn:hover{background:#fef0f5;transform:scale(1.05)}
+    .fav-btn.favorited{background:#c94c8f;color:#fff;border-color:#c94c8f}
+
+    .fav-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);backdrop-filter:blur(3px);z-index:90;opacity:0;pointer-events:none;transition:opacity 0.3s}
+    .fav-overlay.open{opacity:1;pointer-events:auto}
+
+    .fav-panel{position:fixed;top:0;right:0;bottom:0;width:100%;max-width:400px;background:#fff;box-shadow:-10px 0 40px rgba(0,0,0,0.2);z-index:91;display:flex;flex-direction:column;transform:translateX(100%);transition:transform 0.35s cubic-bezier(0.25,0.1,0.25,1)}
+    .fav-panel.open{transform:translateX(0)}
+
+    .fav-panel-header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #ece4d8;flex-shrink:0}
+    .fav-panel-header h3{font-family:'Noto Serif Bengali',serif;font-size:1rem;font-weight:700;color:#2c2416;display:flex;align-items:center;gap:7px}
+    .fav-close{background:none;border:none;font-size:1.6rem;color:#8c8275;cursor:pointer;line-height:1;padding:0 4px}
+    .fav-close:hover{color:#2c2416}
+
+    .fav-panel-body{flex:1;overflow-y:auto;padding:12px 14px}
+    .fav-item{display:flex;gap:10px;padding:10px;background:#fdf9f3;border:1px solid #ece4d8;border-radius:10px;margin-bottom:10px;align-items:center}
+    .fav-item img{width:56px;height:68px;object-fit:cover;border-radius:6px;flex-shrink:0}
+    .fav-info{flex:1;min-width:0}
+    .fav-name{font-family:'Noto Serif Bengali',serif;font-weight:600;font-size:0.86rem;color:#2c2416;line-height:1.3;margin-bottom:2px}
+    .fav-price{font-family:'Inter',sans-serif;font-weight:700;font-size:0.88rem;color:#8b5e3c}
+    .fav-remove{background:#fff;border:1px solid #ece4d8;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#c94c8f;cursor:pointer;font-size:0.7rem;flex-shrink:0}
+    .fav-remove:hover{background:#fef0f5}
+
+    .fav-empty{text-align:center;padding:50px 20px;color:#8c8275}
+    .fav-empty i{font-size:2.4rem;color:#d6c8b8;margin-bottom:12px;display:block}
+    .fav-empty p{font-family:'Noto Serif Bengali',serif;font-size:0.95rem;margin-bottom:6px}
+
+    .fav-panel-footer{padding:12px 16px;border-top:1px solid #ece4d8;background:#fdf9f3;flex-shrink:0}
+    .fav-order-btn{width:100%;padding:12px;background:linear-gradient(135deg,#1fd86a,#0e9a4e);color:#fff;border:none;border-radius:50px;font-family:'Inter',sans-serif;font-weight:700;font-size:0.88rem;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+    .fav-order-btn:hover{opacity:0.9}
+    .fav-order-btn:disabled{opacity:0.4;cursor:not-allowed}
 
     @media(max-width:768px){
       .carousel-slide{height:360px;border-radius:1.2rem}
@@ -151,7 +201,6 @@
       .category-pill{font-size:0.78rem;padding:0.38rem 0.85rem}
     }
 
-    /* Performance helpers */
     .below-fold{content-visibility:auto;contain-intrinsic-size:600px}
   </style>
 </head>
@@ -190,19 +239,17 @@
         descBn:"পিওর কাতান ম্যাটেরিয়ালের শাড়ি, মিনাকারী কাজ করা। (Magenta/Deep Purple)", descEn:"Pure katan saree with meenakari work and contrast blouse piece." },
 
       { id:10, nameBn:"মাসরু সাটিন সিল্ক – ফিরোজা", nameEn:"Masru Satin Silk – Firoja", regPrice:2150, offerPrice:null,
-        images:[
-          "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/generated-image_5a2da4e5-7201-4712-9319-09812558a033.png?v=1794479664&width=1200"
-        ],
+        images:[ "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/generated-image_5a2da4e5-7201-4712-9319-09812558a033.png?v=1794479664&width=1200" ],
         stock:"Available", category:"Masru Satin Silk",
         descBn:"ফিরোজা রঙের মাসরু সাটিন সিল্ক শাড়ি। বুটির জমিন ও পেইসলি নকশার আঁচল-পাড়, সঙ্গে মানানসই ব্লাউজ পিস।",
         descEn:"Masru Satin Silk saree in Firoja (turquoise). Buti body with traditional paisley anchal-border and matching blouse piece." },
 
-      { id:11, nameBn:"আসাম সিল্ক – রোজ পিংক", nameEn:"Assam Silk – Rose Pink", regPrice:2050, offerPrice:null,
+      { id:11, nameBn:"আসাম সিল্ক – রোজ পিংক", nameEn:"Assam Silk – Rose Pink", regPrice:2050, offerPrice:2050,
         images:[ "https://placehold.co/600x800/e91e63/FFF?text=Assam+Rose+Pink" ],
         stock:"Available", category:"Assam Silk",
         descBn:"রোজ পিংক রঙের আসাম সিল্ক শাড়ি।", descEn:"Assam Silk saree in Rose Pink colour." },
 
-      { id:12, nameBn:"আসাম সিল্ক – ল্যাভেন্ডার ব্লু", nameEn:"Assam Silk – Lavender Blue", regPrice:2050, offerPrice:null,
+      { id:12, nameBn:"আসাম সিল্ক – ল্যাভেন্ডার ব্লু", nameEn:"Assam Silk – Lavender Blue", regPrice:2050, offerPrice:2050,
         images:[ "https://placehold.co/600x800/9fa8da/FFF?text=Assam+Lavender+Blue" ],
         stock:"Available", category:"Assam Silk",
         descBn:"ল্যাভেন্ডার ব্লু রঙের আসাম সিল্ক শাড়ি।", descEn:"Assam Silk saree in Lavender Blue colour." },
@@ -252,11 +299,17 @@
           <span class="text-[10px] font-en text-stone-500 block">Ruchita Saree Aura</span>
         </div>
       </a>
-      <nav class="hidden sm:flex items-center gap-5 text-xs font-en font-medium text-stone-600">
-        <a href="#collection" class="hover:text-[#8b5e3c]">Collection</a>
-        <a href="#reviews" class="hover:text-[#8b5e3c]">Reviews</a>
-        <a href="blog.html" class="hover:text-[#8b5e3c]">Blog</a>
-      </nav>
+      <div class="flex items-center gap-2">
+        <nav class="hidden sm:flex items-center gap-5 text-xs font-en font-medium text-stone-600 mr-2">
+          <a href="#collection" class="hover:text-[#8b5e3c]">Collection</a>
+          <a href="#reviews" class="hover:text-[#8b5e3c]">Reviews</a>
+          <a href="blog.html" class="hover:text-[#8b5e3c]">Blog</a>
+        </nav>
+        <button type="button" class="fav-header-btn" onclick="openFavPanel()" aria-label="Your Favorites">
+          <i class="far fa-heart"></i>
+          <span class="fav-count" id="favCount">0</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -264,10 +317,8 @@
   <section class="hero-wrap">
     <div class="hero-frame">
       <div class="carousel-track" id="heroTrack">
-
-        <!-- SLIDE 1: Main Hero (original concept) -->
         <div class="carousel-slide">
-          <img src="https://i.postimg.cc/BZD1rcVX/FB-IMG-1781539151513.jpg" alt="Ruchita Saree Aura luxury saree banner with model in elegant pink saree" fetchpriority="high" loading="eager">
+          <img src="https://i.postimg.cc/BZD1rcVX/FB-IMG-1781539151513.jpg" alt="Ruchita Saree Aura luxury banner" fetchpriority="high" loading="eager">
           <div class="slide-content">
             <img src="logo.png" alt="Ruchita Logo" class="slide-logo" onerror="this.style.display='none'">
             <h1 class="slide-title">রুচিতা</h1>
@@ -281,7 +332,6 @@
           </div>
         </div>
 
-        <!-- SLIDE 2: Banner 1 — "স্বাগতম A beginner as tuber!" (use provided banner image) -->
         <div class="carousel-slide">
           <img src="banner-welcome.jpg" alt="Welcome to Ruchita family — handloom sarees collection" fetchpriority="low" loading="lazy">
           <div class="slide-content">
@@ -294,7 +344,6 @@
           </div>
         </div>
 
-        <!-- SLIDE 3: Banner 2 — "আমাদের রুচিতা" (golden text logo) -->
         <div class="carousel-slide">
           <img src="banner-our-ruchita.jpg" alt="Our Ruchita — saree lover's destination" fetchpriority="low" loading="lazy">
           <div class="slide-content">
@@ -307,7 +356,6 @@
           </div>
         </div>
 
-        <!-- SLIDE 4: Collage banner -->
         <div class="carousel-slide">
           <img src="banner-collage.jpg" alt="Ruchita Saree Aura — collage of saree collection" fetchpriority="low" loading="lazy">
           <div class="slide-content">
@@ -318,10 +366,8 @@
             </div>
           </div>
         </div>
-
       </div>
 
-      <!-- Controls -->
       <div class="carousel-dots" id="heroDots"></div>
       <button type="button" class="carousel-arrow carousel-prev" id="heroPrev" aria-label="Previous banner"><i class="fas fa-chevron-left"></i></button>
       <button type="button" class="carousel-arrow carousel-next" id="heroNext" aria-label="Next banner"><i class="fas fa-chevron-right"></i></button>
@@ -437,16 +483,33 @@
         <p class="text-[10px] text-stone-400 mt-2 leading-relaxed">উল্লেখ্য: এর বেশি ওজন হলে চার্জ ওজনের উপর নির্ভর করবে।</p>
       </div>
     </div>
+
+    <!-- Footer bottom: legal + contact only (no overlap with header nav) -->
     <div class="max-w-5xl mx-auto flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-stone-300 border-t border-stone-700/50 pt-4 mb-3">
       <a href="privacy.html" class="hover:text-amber-300">Privacy Policy</a>
       <a href="terms.html" class="hover:text-amber-300">Terms & Conditions</a>
-      <a href="blog.html" class="hover:text-amber-300">Blog</a>
-      <a href="review.html" class="hover:text-amber-300">Customer Reviews</a>
+      <a href="https://wa.me/8801885092595" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300"><i class="fab fa-whatsapp mr-1"></i>Chat on WhatsApp</a>
     </div>
+
     <div class="text-center border-t border-stone-700/50 pt-4">
       <p class="text-[11px] text-stone-400 font-serif">© 2026 Ruchita Saree Aura. All Rights Reserved.</p>
     </div>
   </footer>
+
+  <!-- FAVORITES OVERLAY & PANEL -->
+  <div id="favOverlay" class="fav-overlay" onclick="closeFavPanel()"></div>
+  <aside id="favPanel" class="fav-panel" aria-hidden="true">
+    <div class="fav-panel-header">
+      <h3><i class="fas fa-heart" style="color:#c94c8f"></i> Your Favorites</h3>
+      <button type="button" onclick="closeFavPanel()" aria-label="Close" class="fav-close">&times;</button>
+    </div>
+    <div id="favList" class="fav-panel-body"></div>
+    <div class="fav-panel-footer">
+      <button type="button" id="favOrderBtn" onclick="orderAllFavorites()" class="fav-order-btn" disabled>
+        <i class="fab fa-whatsapp"></i> Order All via WhatsApp
+      </button>
+    </div>
+  </aside>
 
   <!-- LIGHTBOX -->
   <div id="lightbox" class="fixed inset-0 z-[100] bg-black/95 hidden items-center justify-center p-3" onclick="closeLightbox()">
@@ -471,7 +534,6 @@
       let index = 0;
       let timer = null;
 
-      // build dots
       for (let i = 0; i < total; i++) {
         const dot = document.createElement('button');
         dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
@@ -489,18 +551,12 @@
       function next() { goTo(index + 1); }
       function prev() { goTo(index - 1); }
 
-      function startAuto() {
-        stopAuto();
-        timer = setInterval(next, 5000);
-      }
-      function stopAuto() {
-        if (timer) { clearInterval(timer); timer = null; }
-      }
+      function startAuto() { stopAuto(); timer = setInterval(next, 5000); }
+      function stopAuto() { if (timer) { clearInterval(timer); timer = null; } }
 
       prevBtn && prevBtn.addEventListener('click', () => { prev(); startAuto(); });
       nextBtn && nextBtn.addEventListener('click', () => { next(); startAuto(); });
 
-      // Pause on hover/touch
       const frame = track.closest('.hero-frame');
       if (frame) {
         frame.addEventListener('mouseenter', stopAuto);
@@ -509,7 +565,6 @@
         frame.addEventListener('touchend', startAuto, { passive: true });
       }
 
-      // Swipe support
       let sx = 0, sy = 0;
       track.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
       track.addEventListener('touchend', (e) => {
@@ -545,6 +600,99 @@
       } catch (e) {}
     }
 
+    /* ============ FAVORITES ============ */
+    const FAV_KEY = 'ruchita_favorites_v1';
+    function getFavIds() {
+      try { const raw = localStorage.getItem(FAV_KEY); return raw ? JSON.parse(raw) : []; }
+      catch (e) { return []; }
+    }
+    function setFavIds(arr) {
+      try { localStorage.setItem(FAV_KEY, JSON.stringify(arr)); } catch (e) {}
+    }
+    function isFav(id) { return getFavIds().includes(String(id)); }
+    function updateFavBadge() {
+      const count = getFavIds().length;
+      const badge = document.getElementById('favCount');
+      if (badge) {
+        badge.textContent = count;
+        badge.classList.toggle('show', count > 0);
+      }
+      const orderBtn = document.getElementById('favOrderBtn');
+      if (orderBtn) orderBtn.disabled = count === 0;
+    }
+    function toggleFav(productId) {
+      const id = String(productId);
+      let favs = getFavIds();
+      const wasFav = favs.includes(id);
+      if (wasFav) favs = favs.filter(x => x !== id);
+      else favs.push(id);
+      setFavIds(favs);
+      updateFavBadge();
+      document.querySelectorAll(`[data-action="toggle-favorite"][data-product="${id}"]`).forEach(btn => {
+        btn.classList.toggle('favorited', !wasFav);
+        btn.innerHTML = !wasFav ? '<i class="fas fa-heart"></i>' : '<i class="far fa-heart"></i>';
+      });
+      const panel = document.getElementById('favPanel');
+      if (panel && panel.classList.contains('open')) renderFavList();
+      trackEvent(wasFav ? 'favorite_removed' : 'favorite_added', { product_id: id });
+    }
+    function openFavPanel() {
+      const panel = document.getElementById('favPanel');
+      const overlay = document.getElementById('favOverlay');
+      if (!panel) return;
+      renderFavList();
+      panel.classList.add('open');
+      overlay && overlay.classList.add('open');
+      panel.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      trackEvent('favorites_opened', {});
+    }
+    function closeFavPanel() {
+      const panel = document.getElementById('favPanel');
+      const overlay = document.getElementById('favOverlay');
+      if (!panel) return;
+      panel.classList.remove('open');
+      overlay && overlay.classList.remove('open');
+      panel.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+    function renderFavList() {
+      const list = document.getElementById('favList');
+      if (!list) return;
+      const ids = getFavIds();
+      if (!ids.length) {
+        list.innerHTML = '<div class="fav-empty"><i class="far fa-heart"></i><p>আপনার কোনো পছন্দের পণ্য নেই।</p><p class="text-xs font-en">Tap the ♡ icon on any product card.</p></div>';
+        return;
+      }
+      list.innerHTML = ids.map(id => {
+        const p = getProductById(id);
+        if (!p) return '';
+        const img = (p.images && p.images[0]) || '';
+        const price = p.offerPrice && p.offerPrice < p.regPrice ? p.offerPrice : p.regPrice;
+        return `<div class="fav-item">
+          <img src="${escapeHtml(img)}" alt="${escapeHtml(p.nameEn)}" loading="lazy">
+          <div class="fav-info">
+            <div class="fav-name">${escapeHtml(p.nameBn)}</div>
+            <div class="fav-price">${formatPrice(price)}</div>
+          </div>
+          <button type="button" class="fav-remove" data-action="toggle-favorite" data-product="${p.id}" aria-label="Remove from favorites"><i class="fas fa-times"></i></button>
+        </div>`;
+      }).join('');
+    }
+    function orderAllFavorites() {
+      const ids = getFavIds();
+      if (!ids.length) return;
+      const items = ids.map(id => getProductById(id)).filter(Boolean);
+      const lines = items.map((p, i) => {
+        const price = p.offerPrice && p.offerPrice < p.regPrice ? p.offerPrice : p.regPrice;
+        return `${i + 1}. ${p.nameBn} — ${formatPrice(price)}`;
+      }).join('\n');
+      const msg = `আসসালামু আলাইকুম,\n\nআমি নিচের শাড়িগুলো অর্ডার করতে আগ্রহী:\n\n${lines}\n\n🔗 ${SITE_URL}\n\nঅনুগ্রহ করে জানাবেন।`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      trackEvent('whatsapp_order_all_favorites', { count: items.length });
+    }
+
+    /* ============ WHATSAPP / MESSENGER ============ */
     function openWA(productIdOrName) {
       let msg, productName = "", price = 0, url = SITE_URL;
       if (productIdOrName && typeof productIdOrName === "object") {
@@ -580,6 +728,7 @@
         const imgs = (p.images || []).filter(Boolean);
         const totalPhotos = Math.min(imgs.length, 4);
         activeSlotMap[p.id] = 0;
+        const favActive = isFav(p.id);
 
         const c = document.createElement("div");
         c.className = "product-card bg-white/80 backdrop-blur-sm rounded-none border border-stone-200/60 shadow-xl flex flex-col";
@@ -612,8 +761,15 @@
             <img src="watermark.png" class="watermark-logo" alt="Ruchita Saree Aura Watermark" onerror="this.style.display='none'">
           </div>
           <div class="p-4 sm:p-5 flex flex-col flex-grow">
-            <h3 class="text-lg sm:text-xl font-bold text-stone-800 font-bn leading-tight">${escapeHtml(p.nameBn)}</h3>
-            <p class="text-[11px] sm:text-xs text-stone-400 font-serif tracking-wide mt-0.5">${escapeHtml(p.nameEn)}</p>
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex-1 min-w-0">
+                <h3 class="text-lg sm:text-xl font-bold text-stone-800 font-bn leading-tight">${escapeHtml(p.nameBn)}</h3>
+                <p class="text-[11px] sm:text-xs text-stone-400 font-serif tracking-wide mt-0.5">${escapeHtml(p.nameEn)}</p>
+              </div>
+              <button type="button" class="fav-btn ${favActive ? 'favorited' : ''}" data-action="toggle-favorite" data-product="${p.id}" aria-label="${favActive ? 'Remove from favorites' : 'Add to favorites'}" onclick="event.stopPropagation()">
+                <i class="${favActive ? 'fas' : 'far'} fa-heart"></i>
+              </button>
+            </div>
             <p class="text-xs sm:text-sm text-stone-600 mt-2 font-bn">${escapeHtml(p.descBn)}</p>
             <div class="mt-auto pt-4">${priceHTML}</div>
             <div class="flex gap-2 mt-4">
@@ -671,8 +827,9 @@
       if (action === "order-wa") { const p = getProductById(pid); if (p) openWA(p); }
       else if (action === "order-msg") { const p = getProductById(pid); if (p) openMessenger(p.nameBn, p.offerPrice && p.offerPrice < p.regPrice ? p.offerPrice : p.regPrice); }
       else if (action === "general-wa") openWA("general");
+      else if (action === "toggle-favorite") { e.stopPropagation(); toggleFav(pid); }
       else if (action === "set-slot") { e.stopPropagation(); setSlot(pid, parseInt(target.dataset.slot, 10) || 0); }
-      else if (action === "open-lightbox") { if (e.target.tagName === "BUTTON") return; openLightbox(pid); }
+      else if (action === "open-lightbox") { if (e.target.tagName === "BUTTON" || e.target.closest('button[data-action="toggle-favorite"]')) return; openLightbox(pid); }
       else if (action === "show-all") {
         document.querySelectorAll(".category-pill").forEach(b => b.classList.remove("active"));
         const allBtn = document.querySelector('.category-pill[data-category="all"]'); if (allBtn) allBtn.classList.add("active");
@@ -705,14 +862,18 @@
     }
 
     function init() {
-      try { renderShowcase("all"); }
-      catch (err) {
+      try {
+        renderShowcase("all");
+        updateFavBadge();
+      } catch (err) {
         const pg = document.getElementById("productShowcase");
         if (pg) pg.innerHTML = '<p class="text-center text-red-500 p-6">Product লোড করতে সমস্যা হয়েছে। পেজ রিফ্রেশ করুন।</p>';
       }
     }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+
     window.openWA = openWA; window.openLightbox = openLightbox; window.closeLightbox = closeLightbox; window.setSlot = setSlot; window.cycleSlot = cycleSlot;
+    window.openFavPanel = openFavPanel; window.closeFavPanel = closeFavPanel; window.orderAllFavorites = orderAllFavorites; window.toggleFav = toggleFav;
   </script>
 </body>
 </html>
