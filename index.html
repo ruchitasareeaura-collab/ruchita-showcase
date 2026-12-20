@@ -48,8 +48,22 @@
     .social-icon-circle{display:inline-flex;align-items:center;justify-content:center;width:2.5rem;height:2.5rem;border-radius:50%;background:rgba(255,255,255,0.85);box-shadow:0 2px 12px rgba(0,0,0,0.08),inset 0 1px 0 rgba(255,255,255,0.9);color:#5c4a3a;transition:all 0.3s ease;font-size:1.1rem}
     .social-icon-circle:hover{background:#fff;transform:translateY(-3px);color:#8b5e3c}
 
-    .watermark-logo{position:absolute;bottom:10px;right:10px;width:40px;height:40px;opacity:.92;z-index:25;pointer-events:none;object-fit:contain;filter:drop-shadow(0 1px 4px rgba(0,0,0,.25))}
-    @media(min-width:640px){.watermark-logo{width:48px;height:48px}}
+    /* Watermark: pure white, 10% fade, uniform size & shape */
+    .watermark-logo{
+      position:absolute;
+      bottom:10px;
+      right:10px;
+      width:40px;
+      height:40px;
+      opacity:0.10;
+      filter:brightness(0) invert(1);
+      z-index:25;
+      pointer-events:none;
+      object-fit:contain;
+    }
+    @media(min-width:640px){
+      .watermark-logo{width:48px;height:48px}
+    }
 
     .category-pill{transition:all 0.25s ease;cursor:pointer;white-space:nowrap;padding:0.45rem 1.1rem;border-radius:2rem;border:1px solid #d6c8b8;background:#fff;color:#5c4a3a;font-weight:600;font-size:0.85rem;box-shadow:0 1px 4px rgba(0,0,0,0.03)}
     .category-pill.active{background:#7b4f2c!important;color:#fff!important;border-color:#7b4f2c!important}
@@ -132,51 +146,46 @@
 <body class="antialiased">
 
   <script>
-    // Products sorted HIGH → LOW by regular price
+    // HIGH-RES URLs (width=1200 added)
     const products = [
-      // 3250
       { id:5, nameBn:"তানাবানা সফট সিল্ক কাতান শাড়ি", nameEn:"Tanabana Soft Silk Katan Saree", regPrice:3250, offerPrice:2925,
         images:[
-          "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/rn-image_picker_lib_temp_2650a747-3c18-4601-b3e9-bbd3224698a3.jpg?v=1792500025",
-          "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/rn-image_picker_lib_temp_5658da62-b227-4268-bd2c-9ea6d1fe2d3d.jpg?v=1792500053",
-          "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/rn-image_picker_lib_temp_343e36d6-963a-4fa2-b9dc-f525543bfa24.jpg?v=1792500053"
+          "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/rn-image_picker_lib_temp_2650a747-3c18-4601-b3e9-bbd3224698a3.jpg?v=1792500025&width=1200",
+          "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/rn-image_picker_lib_temp_5658da62-b227-4268-bd2c-9ea6d1fe2d3d.jpg?v=1792500053&width=1200",
+          "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/rn-image_picker_lib_temp_343e36d6-963a-4fa2-b9dc-f525543bfa24.jpg?v=1792500053&width=1200"
         ],
         stock:"Available", category:"Soft Silk & Katan",
         descBn:"সফট সিল্ক কাতান শাড়ি, সঙ্গে ব্লাউজ পিস। (Purple/Embroidery)", descEn:"TanaBanaa soft silk katan saree with blouse piece." },
 
-      // 3200
       { id:9, nameBn:"কানি কাতান শাড়ি", nameEn:"Kani Katan Saree", regPrice:3200, offerPrice:null,
         images:[
-          "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/ruchita-kani-full-body-d88ff2c7.png?v=1797414261",
-          "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/ruchita-kani-pallu-d0605614.png?v=1797414261",
-          "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/ruchita-kani-border-591b5e37.png?v=1797414261",
-          "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/generated-image_1590fc35-c7cc-474a-bec0-6a1b89d00f65.png?v=1797414855"
+          "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/ruchita-kani-full-body-d88ff2c7.png?v=1797414261&width=1200",
+          "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/ruchita-kani-pallu-d0605614.png?v=1797414261&width=1200",
+          "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/ruchita-kani-border-591b5e37.png?v=1797414261&width=1200",
+          "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/generated-image_1590fc35-c7cc-474a-bec0-6a1b89d00f65.png?v=1797414855&width=1200"
         ],
         stock:"Available", category:"Soft Silk & Katan",
         descBn:"মাল্টিকালার কানি কাতান শাড়ি। সূক্ষ্ম বোনা কাজ, নকশাদার আঁচল ও পাড়ের সঙ্গে লাল ব্লাউজ পিস।",
         descEn:"Multicolor Kani Katan saree with fine woven work, patterned anchal and border, and red blouse piece." },
 
-      // 2850
       { id:7, nameBn:"কাশ্মীরী কাতান শাড়ি", nameEn:"Kashmiri Katan Saree", regPrice:2850, offerPrice:2565,
         images:[
-          "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/rn-image_picker_lib_temp_4c5ec610-335a-4aed-99a4-dd336976084e.png?v=1792497395",
-          "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/rn-image_picker_lib_temp_6f058c65-b361-4ef4-bc85-b7345587c959.jpg?v=1792500765",
-          "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/rn-image_picker_lib_temp_dfca172c-64c2-4dcc-939a-5442dd99cdd0.jpg?v=1792500825",
-          "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/rn-image_picker_lib_temp_25157c5b-75ab-43b9-a2b5-201c68e929f1.jpg?v=1792500709"
+          "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/rn-image_picker_lib_temp_4c5ec610-335a-4aed-99a4-dd336976084e.png?v=1792497395&width=1200",
+          "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/rn-image_picker_lib_temp_6f058c65-b361-4ef4-bc85-b7345587c959.jpg?v=1792500765&width=1200",
+          "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/rn-image_picker_lib_temp_dfca172c-64c2-4dcc-939a-5442dd99cdd0.jpg?v=1792500825&width=1200",
+          "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/rn-image_picker_lib_temp_25157c5b-75ab-43b9-a2b5-201c68e929f1.jpg?v=1792500709&width=1200"
         ],
         stock:"Available", category:"Soft Silk & Katan",
         descBn:"পিওর কাতান ম্যাটেরিয়ালের শাড়ি, মিনাকারী কাজ করা। (Magenta/Deep Purple)", descEn:"Pure katan saree with meenakari work and contrast blouse piece." },
 
-      // 2150
-      { id:10, nameBn:"মাসরু সাটিন সিল্ক – ফিরোজা", nameEn:"Masru Satin Silk – Firoja", regPrice:2150, offerPrice:null,
+      { id:10, nameBn:"মাসরু সাটিন সিল্ক – ফিরোজা", nameEn:"Masru Satin Silk – Firoja", regPrice:2150, offerPrice:2150,
         images:[
-          "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/generated-image_5a2da4e5-7201-4712-9319-09812558a033.png?v=1794479664"
+          "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/generated-image_5a2da4e5-7201-4712-9319-09812558a033.png?v=1794479664&width=1200"
         ],
         stock:"Available", category:"Masru Satin Silk",
         descBn:"ফিরোজা রঙের মাসরু সাটিন সিল্ক শাড়ি। বুটির জমিন ও পেইসলি নকশার আঁচল-পাড়, সঙ্গে মানানসই ব্লাউজ পিস।",
         descEn:"Masru Satin Silk saree in Firoja (turquoise). Buti body with traditional paisley anchal-border and matching blouse piece." },
 
-      // 2050 - Assam Silk Rose Pink (NEW - price/photo needs verification)
       { id:11, nameBn:"আসাম সিল্ক – রোজ পিংক", nameEn:"Assam Silk – Rose Pink", regPrice:2050, offerPrice:null,
         images:[
           "https://placehold.co/600x800/e91e63/FFF?text=Assam+Rose+Pink"
@@ -185,7 +194,6 @@
         descBn:"রোজ পিংক রঙের আসাম সিল্ক শাড়ি।",
         descEn:"Assam Silk saree in Rose Pink colour." },
 
-      // 2050 - Assam Silk Lavender Blue (NEW - price/photo needs verification)
       { id:12, nameBn:"আসাম সিল্ক – ল্যাভেন্ডার ব্লু", nameEn:"Assam Silk – Lavender Blue", regPrice:2050, offerPrice:null,
         images:[
           "https://placehold.co/600x800/9fa8da/FFF?text=Assam+Lavender+Blue"
@@ -194,50 +202,44 @@
         descBn:"ল্যাভেন্ডার ব্লু রঙের আসাম সিল্ক শাড়ি।",
         descEn:"Assam Silk saree in Lavender Blue colour." },
 
-      // 2050
       { id:8, nameBn:"সফট কাতান ল্যাভেন্ডার", nameEn:"Soft Katan - Lavender", regPrice:2050, offerPrice:1845,
         images:[
-          "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/IMG-20261026-WA0011.jpg?v=1792980367"
+          "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/IMG-20261026-WA0011.jpg?v=1792980367&width=1200"
         ],
         stock:"Available", category:"Soft Silk & Katan",
         descBn:"ল্যাভেন্ডার কালারের সফট কাতান শাড়ি।", descEn:"Lavender Silk Soft Katan Saree." },
 
-      // 2000
       { id:4, nameBn:"টাঙ্গাইল জামদানি শাড়ি (নীল)", nameEn:"Tangail Jamdani Saree (Blue)", regPrice:2000, offerPrice:null,
         images:[
-          "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/17917.png?v=1792605480"
+          "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/17917.png?v=1792605480&width=1200"
         ],
         stock:"Available", category:"Dhakai Jamdani",
         descBn:"নীল রঙের টাঙ্গাইল জামদানি শাড়ি।", descEn:"Tangail Jamdani saree in blue." },
 
-      // 1850
       { id:6, nameBn:"লাল সাদা শাড়ি (ট্র্যাডিশনাল)", nameEn:"Lal Sada - Traditional", regPrice:1850, offerPrice:1665,
         images:[
-          "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/IMG-20261026-WA0010.jpg?v=1792980488"
+          "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/IMG-20261026-WA0010.jpg?v=1792980488&width=1200"
         ],
         stock:"Available", category:"Soft Silk & Katan",
         descBn:"সাদা শাড়ি ও লাল পাড়, ক্রেপ সিল্ক।", descEn:"White + Red Border | Crepe Silk" },
 
-      // 1400
       { id:3, nameBn:"টাঙ্গাইল হাফ সিল্ক বুট্টি", nameEn:"Tangail Half Silk Buti", regPrice:1400, offerPrice:null,
         images:[
-          "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/rn-image_picker_lib_temp_0dc32840-648d-49e3-b9fe-ab31485bc0fd.png?v=1792501602"
+          "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/rn-image_picker_lib_temp_0dc32840-648d-49e3-b9fe-ab31485bc0fd.png?v=1792501602&width=1200"
         ],
         stock:"Available", category:"Tangail Half Silk Buti",
         descBn:"বুট্টি নকশার টাঙ্গাইল শাড়ি।", descEn:"Tangail saree featuring a buti design." },
 
-      // 1000
       { id:1, nameBn:"টাঙ্গাইল মনিপুরী শাড়ি – ব্রাউন", nameEn:"Tangail Monipuri Saree – Brown", regPrice:1000, offerPrice:null,
         images:[
-          "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/rn-image_picker_lib_temp_5489f30b-e95d-4b6f-a24d-12e7c4a52a7f.png?v=1792501228"
+          "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/rn-image_picker_lib_temp_5489f30b-e95d-4b6f-a24d-12e7c4a52a7f.png?v=1792501228&width=1200"
         ],
         stock:"Available", category:"Original Tangail Monipuri",
         descBn:"হাফ সিল্কের টাঙ্গাইল মনিপুরী শাড়ি, চমৎকার নকশাসহ।", descEn:"Tangail Monipuri half-silk saree with a distinctive design." },
 
-      // 1000
       { id:2, nameBn:"টাঙ্গাইল মনিপুরী শাড়ি – রেড", nameEn:"Tangail Monipuri Saree – Red", regPrice:1000, offerPrice:null,
         images:[
-          "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/rn-image_picker_lib_temp_9cc5607d-bf8a-46df-8b03-d11c07fb7071.jpg?v=1792634983"
+          "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/rn-image_picker_lib_temp_9cc5607d-bf8a-46df-8b03-d11c07fb7071.jpg?v=1792634983&width=1200"
         ],
         stock:"Available", category:"Original Tangail Monipuri",
         descBn:"হাফ সিল্কের টাঙ্গাইল মনিপুরী শাড়ি, চমৎকার নকশাসহ।", descEn:"Tangail Monipuri half-silk saree with a distinctive design." }
@@ -245,7 +247,6 @@
     const WHATSAPP_NUMBER = "8801885092595";
   </script>
 
-  <!-- HEADER -->
   <header class="sticky top-0 z-50 bg-[#fbf7f2]/95 backdrop-blur-md border-b border-stone-200/70">
     <div class="max-w-7xl mx-auto px-4 flex items-center justify-between h-14">
       <a href="#" class="flex items-center gap-2.5 no-underline">
@@ -263,7 +264,6 @@
     </div>
   </header>
 
-  <!-- HERO -->
   <section class="hero-wrap">
     <div class="hero-frame">
       <div class="hero-inner">
@@ -288,7 +288,6 @@
     </div>
   </section>
 
-  <!-- CATEGORIES -->
   <section class="sticky top-14 z-40 bg-[#fbf7f2]/95 backdrop-blur-sm border-b border-stone-200/50 py-2.5">
     <div class="max-w-7xl mx-auto px-4 flex gap-2 overflow-x-auto" style="scrollbar-width:none;">
       <button class="category-pill active" data-category="all">সব</button>
@@ -303,7 +302,6 @@
     </div>
   </section>
 
-  <!-- PRODUCT GRID -->
   <section id="collection" class="max-w-7xl mx-auto px-4 py-7 sm:py-9">
     <h2 class="text-2xl sm:text-3xl font-bold text-center font-bn mb-1">আমাদের সংগ্রহ</h2>
     <p class="text-xs text-center text-stone-400 font-serif tracking-[0.2em] uppercase mb-7">Our Collection • Price: High → Low</p>
@@ -316,7 +314,6 @@
     </div>
   </section>
 
-  <!-- CUSTOMER REVIEWS -->
   <section id="reviews" class="bg-[#f7f1e9] py-12 px-4 border-t border-stone-200/60">
     <div class="max-w-6xl mx-auto">
       <div class="text-center mb-8">
@@ -373,14 +370,12 @@
     </div>
   </section>
 
-  <!-- ABOUT -->
   <section class="bg-[#fbf7f2] py-8 px-4 text-center">
     <h2 class="text-xl font-bold font-bn mb-2">আমাদের সম্পর্কে</h2>
     <p class="text-xs text-stone-500 font-serif mb-3">About Us</p>
     <p class="text-sm text-stone-700 max-w-2xl mx-auto font-bn">রুচিতা শাড়ি অরা বাংলার নিরবধি ঐতিহ্য ও রুচিশীলতাকে উদযাপন করে।</p>
   </section>
 
-  <!-- FOOTER -->
   <footer class="footer-gradient text-stone-200 py-8 px-4 sm:px-8">
     <div class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6 mb-6">
       <div>
@@ -428,7 +423,6 @@
     </div>
   </footer>
 
-  <!-- LIGHTBOX -->
   <div id="lightbox" class="fixed inset-0 z-[100] bg-black/95 hidden items-center justify-center p-3" onclick="closeLightbox()">
     <button class="absolute top-3 right-3 text-white/80 hover:text-white text-3xl z-10" aria-label="Close">&times;</button>
     <div class="max-w-5xl w-full max-h-[92vh] overflow-y-auto" onclick="event.stopPropagation()">
@@ -478,7 +472,6 @@
         const c = document.createElement('div');
         c.className = 'product-card bg-white/80 backdrop-blur-sm rounded-none border border-stone-200/60 shadow-xl flex flex-col';
 
-        // Only render as many stack layers as real photos exist
         let stackHTML = '';
         for (let i = 0; i < totalPhotos; i++) {
           const slotLabel = SLOT_LABELS[i].en;
@@ -488,13 +481,11 @@
           </div>`;
         }
 
-        // Dots only for real photos
         let dotsHTML = '';
         for (let i = 0; i < totalPhotos; i++) {
           dotsHTML += `<button type="button" class="card-dot ${i === 0 ? 'active' : ''}" data-dot="${i}" aria-label="Photo ${i + 1}" onclick="setSlot(${p.id}, ${i})"></button>`;
         }
 
-        // Badge reflects real photo count
         const badgeText = totalPhotos === 1 ? '1 Photo' : `${totalPhotos} Photos`;
 
         c.innerHTML = `
@@ -523,7 +514,7 @@
             <p class="text-xs sm:text-sm text-stone-600 mt-2 font-bn">${p.descBn}</p>
 
             <div class="mt-auto pt-4">
-              ${p.offerPrice
+              ${p.offerPrice && p.offerPrice < p.regPrice
                 ? `<span class="text-xl font-bold text-[#8b5e3c]">৳ ${p.offerPrice.toLocaleString()}</span> <span class="text-sm text-stone-400 line-through ml-2">৳ ${p.regPrice.toLocaleString()}</span>`
                 : `<span class="text-xl font-bold text-[#8b5e3c]">৳ ${p.regPrice.toLocaleString()}</span>`}
             </div>
