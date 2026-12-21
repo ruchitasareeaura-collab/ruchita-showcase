@@ -44,7 +44,7 @@ const PRODUCTS = [
     descBn: "মাল্টিকালার কানি কাতান শাড়ি। সূক্ষ্ম বোনা কাজ, নকশাদার আঁচল ও পাড়ের সঙ্গে লাল ব্লাউজ পিস।",
     descEn: "Multicolor Kani Katan saree with fine woven work, patterned anchal and border, and red blouse piece.",
     usageBn: "বিয়ে, বৌভাত ও বিশেষ উৎসবে রাজকীয় লুকের জন্য।",
-    careBn: "ড্রাই ক্লিন preferable। ঘরে ধুলে ঠান্ডা পানিতে নরম হাতে, ছায়ায় শুকিয়ে লো আয়রন।",
+    careBn: "ড্রাই ক্লিন করানো ভালো। ঘরে ধুলে ঠান্ডা পানিতে নরম হাতে, ছায়ায় শুকিয়ে লো আয়রন।",
     images: [
       "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/ruchita-kani-full-body-d88ff2c7.png?v=1797414261&width=1200",
       "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/ruchita-kani-pallu-d0605614.png?v=1797414261&width=1200",
@@ -68,7 +68,7 @@ const PRODUCTS = [
     length: "5.5 Meter approx.",
     descBn: "পিওর কাতান ম্যাটেরিয়ালের শাড়ি, মিনাকারী কাজ করা। (Magenta/Deep Purple)",
     descEn: "Pure katan saree with meenakari work and contrast blouse piece.",
-    usageBn: "বিয়ে, বৌভাত ও গALA অনুষ্ঠানের জন্য উপযুক্ত।",
+    usageBn: "বিয়ে, বৌভাত ও গালা অনুষ্ঠানের জন্য উপযুক্ত।",
     careBn: "শুধু ড্রাই ক্লিন। প্লাস্টিকের বদলে সুতি কাপড়ের থলেতে রাখুন।",
     images: [
       "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/rn-image_picker_lib_temp_4c5ec610-335a-4aed-99a4-dd336976084e.png?v=1792497395&width=1200",
@@ -94,7 +94,7 @@ const PRODUCTS = [
     descBn: "ফিরোজা রঙের মাসরু সাটিন সিল্ক শাড়ি। বুটির জমিন ও পেইসলি নকশার আঁচল-পাড়, সঙ্গে মানানসই ব্লাউজ পিস।",
     descEn: "Masru Satin Silk saree in Firoja (turquoise). Buti body with traditional paisley anchal-border and matching blouse piece.",
     usageBn: "গায়ে হলুদ, দিনের অনুষ্ঠান ও উৎসবে ফ্রেশ লুকের জন্য।",
-    careBn: "ড্রাই ক্লিন preferable। পরার পর বাতাসে রেখে ভাঁজ করুন।",
+    careBn: "ড্রাই ক্লিন করানো ভালো। পরার পর বাতাসে রেখে ভাঁজ করুন।",
     images: [
       "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/generated-image_5a2da4e5-7201-4712-9319-09812558a033.png?v=1794479664&width=1200"
     ]
@@ -160,7 +160,7 @@ const PRODUCTS = [
     descBn: "ল্যাভেন্ডার কালারের সফট কাতান শাড়ি।",
     descEn: "Lavender Silk Soft Katan Saree.",
     usageBn: "উৎসব, দাওয়াত ও সান্ধ্যকালীন অনুষ্ঠানে।",
-    careBn: "ড্রাই ক্লিন preferable। উল্টোদিকে লো আয়রন।",
+    careBn: "ড্রাই ক্লিন করানো ভালো। উল্টোদিকে লো আয়রন।",
     images: [
       "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/IMG-20261026-WA0011.jpg?v=1792980367&width=1200"
     ]
@@ -204,7 +204,7 @@ const PRODUCTS = [
     descBn: "সাদা শাড়ি ও লাল পাড়, ক্রেপ সিল্ক। বাঙালি ঐতিহ্যের চিরন্তন লুক।",
     descEn: "White + Red Border | Crepe Silk",
     usageBn: "বিয়ে, পূজা ও যেকোনো ঐতিহ্যবাহী অনুষ্ঠানে।",
-    careBn: "ড্রাই ক্লিন preferable। ভেজা অবস্থায় ভাঁজ করবেন না।",
+    careBn: "ড্রাই ক্লিন করানো ভালো। ভেজা অবস্থায় ভাঁজ করবেন না।",
     images: [
       "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/IMG-20261026-WA0010.jpg?v=1792980488&width=1200"
     ]
