@@ -724,6 +724,7 @@
       let fd;
       try { fd = (normalize(filter) === "all") ? products.slice() : products.filter(p => matchesCategory(p, filter)); }
       catch (err) { fd = []; }
+      fd.sort((a,b)=>((b.offerPrice&&b.offerPrice<b.regPrice?b.offerPrice:b.regPrice)-(a.offerPrice&&a.offerPrice<a.regPrice?a.offerPrice:a.regPrice)));
       if (!fd.length) { np.classList.remove("hidden"); pg.classList.add("hidden"); return; }
       np.classList.add("hidden"); pg.classList.remove("hidden");
 
