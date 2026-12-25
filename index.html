@@ -134,14 +134,13 @@
     .brown-btn{background:#7b4f2c}
 
     /* HERO */
-    .hero-wrap{padding:0 0 0.35rem;background:#fbf7f2}
-    .hero-frame{position:relative;width:calc(100% - 12px);margin:6px auto 0;aspect-ratio:2859 / 1544;border-radius:clamp(10px, 2.5vw, 18px);overflow:hidden}
+    .hero-wrap{padding:0;background:#fbf7f2}
+    .hero-frame{position:relative;width:100%;margin:0;aspect-ratio:2859 / 1544;overflow:hidden}
     .carousel-track{position:absolute;inset:0;display:flex;transition:transform 0.6s cubic-bezier(0.25,0.1,0.25,1);will-change:transform}
-    .carousel-slide,.carousel-slide img{width:100%;height:100%;object-fit:cover;border-radius:clamp(10px, 2.5vw, 18px);display:block}
-    .carousel-slide{min-width:100%;position:relative;overflow:hidden}
-    .carousel-slide img{position:absolute;inset:0;filter:contrast(1.05) saturate(1.1);z-index:0}
+    .carousel-slide{min-width:100%;height:100%;position:relative;overflow:hidden}
+    .carousel-slide img{position:relative;width:100%;height:auto;object-fit:contain;display:block;filter:contrast(1.05) saturate(1.1);z-index:0}
     .hero-shop-links{position:relative;width:100%;height:100%;display:block}
-    .hero-shop-links img{width:100%;height:100%;object-fit:cover;border-radius:clamp(10px, 2.5vw, 18px);display:block}
+    .hero-shop-links img{width:100%;height:auto;object-fit:contain;display:block}
     .hero-shop-zone{position:absolute;display:block;z-index:2;top:82%;height:9%;background:transparent;border:0;padding:0;text-decoration:none}
     .hero-shop-daraz{left:13%;width:14%}
     .hero-shop-shopify{left:28.5%;width:13%}
@@ -187,7 +186,6 @@
     .fav-order-btn:disabled{opacity:0.4;cursor:not-allowed}
 
     @media(max-width:480px){
-      .hero-wrap{padding:0 0 0.25rem}
       .category-pill{font-size:0.78rem;padding:calc(0.38rem + 4px) 0.85rem}
     }
 
@@ -358,9 +356,6 @@
           <img src="banner-our-ruchita.jpg" alt="Our Ruchita — saree lover's destination" fetchpriority="low" loading="lazy">
         </div>
 
-        <div class="carousel-slide">
-          <img src="banner-collage.jpg" alt="Ruchita Saree Aura — collage of saree collection" fetchpriority="low" loading="lazy">
-        </div>
       </div>
 
     </div>
