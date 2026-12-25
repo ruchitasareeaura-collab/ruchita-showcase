@@ -139,7 +139,7 @@
     .carousel-track{display:flex;transition:transform 0.6s cubic-bezier(0.25,0.1,0.25,1);will-change:transform}
     .carousel-slide{min-width:100%;position:relative;border-radius:1.35rem;overflow:hidden;height:430px;background:#d9c8b8;display:flex;align-items:center;justify-content:center}
     .carousel-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.05) saturate(1.1);z-index:0}
-    .carousel-slide::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,0.02) 0%,rgba(0,0,0,0.15) 45%,rgba(0,0,0,0.55) 100%)}
+    .carousel-slide::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,0.18) 100%)}
     .slide-content{position:relative;z-index:2;text-align:center;padding:1.2rem 1rem;max-width:620px;width:100%}
     .slide-logo{width:52px;height:52px;border-radius:50%;object-fit:contain;background:#fff;padding:3px;box-shadow:0 6px 18px rgba(0,0,0,0.22);margin:0 auto 0.45rem;display:block;border:2px solid rgba(255,255,255,0.9)}
     .slide-title{font-family:'Hind Siliguri','Noto Serif Bengali',sans-serif;font-weight:700;color:#fff;font-size:2.1rem;line-height:1.05;text-shadow:0 3px 10px rgba(0,0,0,0.55)}
@@ -148,6 +148,8 @@
     .slide-en-tag{font-family:'Playfair Display',serif;font-style:italic;color:#f3dfb6;font-size:0.7rem;margin-top:0.15rem;text-shadow:0 2px 6px rgba(0,0,0,0.5)}
     .slide-buttons{margin-top:0.9rem;display:flex;justify-content:center;gap:0.6rem;flex-wrap:wrap}
     .slide-buttons a,.slide-buttons button{font-size:0.82rem;padding:0.55rem 1.2rem}
+    .hero-collection-link{position:absolute;left:16px;bottom:16px;z-index:11;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0.7rem 1.1rem;background:#4b1421;color:#FAF3E3;border:1px solid #FAF3E3;text-decoration:none;text-transform:uppercase;letter-spacing:0.12em;font-family:'Montserrat',sans-serif;font-size:0.8rem;font-weight:600}
+    .hero-collection-link::after{content:'';position:absolute;inset:3px;border:1px solid rgba(250,243,227,0.75);pointer-events:none}
 
     .carousel-dots{position:absolute;bottom:14px;left:0;right:0;z-index:10;display:flex;justify-content:center;gap:8px}
     .carousel-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.5);border:none;cursor:pointer;padding:0;transition:all 0.3s ease}
@@ -370,55 +372,22 @@
       <div class="carousel-track" id="heroTrack">
         <div class="carousel-slide">
           <img src="https://i.postimg.cc/BZD1rcVX/FB-IMG-1781539151513.jpg" alt="Ruchita Saree Aura luxury banner" fetchpriority="high" loading="eager">
-          <div class="slide-content">
-            <img src="logo.png" alt="Ruchita Logo" class="slide-logo" onerror="this.style.display='none'">
-            <h1 class="slide-title">রুচিতা</h1>
-            <p class="slide-en">RUCHITA SAREE AURA</p>
-            <p class="slide-tag">"রুচিশীলতার আরেক নাম"</p>
-            <p class="slide-en-tag">"Another name for taste is Ruchita"</p>
-            <div class="slide-buttons">
-              <a href="#collection" class="jelly-btn brown-btn text-white px-5 py-2.5"><i class="fas fa-gem text-xs"></i> সংগ্রহ</a>
-              <button type="button" data-action="general-wa" class="jelly-btn wa-btn text-white px-5 py-2.5"><i class="fab fa-whatsapp text-base"></i> অর্ডার করুন</button>
-            </div>
-          </div>
         </div>
 
         <div class="carousel-slide">
           <img src="banner-welcome.jpg" alt="Welcome to Ruchita family — handloom sarees collection" fetchpriority="low" loading="lazy">
-          <div class="slide-content">
-            <h2 class="slide-title" style="font-size:1.8rem;">স্বাগতম</h2>
-            <p class="slide-en">Welcome to the Ruchita Family</p>
-            <p class="slide-tag">তাঁত, জামদানি, সিল্ক ও বাটিক শাড়ির এক্সক্লুসিভ সংগ্রহ</p>
-            <div class="slide-buttons">
-              <a href="#collection" class="jelly-btn brown-btn text-white px-5 py-2.5">কালেকশন দেখুন</a>
-            </div>
-          </div>
         </div>
 
         <div class="carousel-slide">
           <img src="banner-our-ruchita.jpg" alt="Our Ruchita — saree lover's destination" fetchpriority="low" loading="lazy">
-          <div class="slide-content">
-            <h2 class="slide-title" style="font-size:1.6rem;">আমাদের রুচিতা</h2>
-            <p class="slide-tag">শাড়ির প্রতি ভালোবাসা, রুচির এক অনন্য ঠিকানা</p>
-            <div class="slide-buttons">
-              <a href="https://www.facebook.com/share/1ZyJMqjUBj/" target="_blank" rel="noopener" class="jelly-btn brown-btn text-white px-5 py-2.5">Facebook পেজ</a>
-              <a href="https://www.instagram.com/ruchitasareeaura/" target="_blank" rel="noopener" class="jelly-btn wa-btn text-white px-5 py-2.5">Instagram</a>
-            </div>
-          </div>
         </div>
 
         <div class="carousel-slide">
           <img src="banner-collage.jpg" alt="Ruchita Saree Aura — collage of saree collection" fetchpriority="low" loading="lazy">
-          <div class="slide-content">
-            <h2 class="slide-title" style="font-size:1.6rem;">আমাদের সংগ্রহ</h2>
-            <p class="slide-tag">প্রতিটি শাড়ি, একেকটি রুচির গল্প</p>
-            <div class="slide-buttons">
-              <a href="#collection" class="jelly-btn brown-btn text-white px-5 py-2.5">সব শাড়ি দেখুন</a>
-            </div>
-          </div>
         </div>
       </div>
 
+      <a href="#collection" class="hero-collection-link">VIEW COLLECTION</a>
       <div class="carousel-dots" id="heroDots"></div>
       <button type="button" class="carousel-arrow carousel-prev" id="heroPrev" aria-label="Previous banner"><i class="fas fa-chevron-left"></i></button>
       <button type="button" class="carousel-arrow carousel-next" id="heroNext" aria-label="Next banner"><i class="fas fa-chevron-right"></i></button>
