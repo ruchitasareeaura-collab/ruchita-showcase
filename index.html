@@ -310,7 +310,7 @@
           "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/rn-image_picker_lib_temp_dfca172c-64c2-4dcc-939a-5442dd99cdd0.jpg?v=1792500825&width=1200",
           "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/rn-image_picker_lib_temp_25157c5b-75ab-43b9-a2b5-201c68e929f1.jpg?v=1792500709&width=1200"
         ],
-        stock:"Available", category:"Soft Silk & Katan",
+        stock:"Available", category:"Soft Silk & Katan", tags:["Indian / Overseas","Kashmiri Kani Katan"],
         descBn:"পিওর কাতান ম্যাটেরিয়ালের শাড়ি, মিনাকারী কাজ করা। (Magenta/Deep Purple)", descEn:"Pure katan saree with meenakari work and contrast blouse piece." },
 
       { id:10, nameBn:"মাসরু সাটিন সিল্ক – ফিরোজা", nameEn:"Masru Satin Silk – Firoja", regPrice:2150, offerPrice:null,
@@ -321,12 +321,12 @@
 
       { id:11, nameBn:"আসাম সিল্ক – রোজ পিংক", nameEn:"Assam Silk – Rose Pink", regPrice:2050, offerPrice:2050,
         images:[ "https://placehold.co/600x800/e91e63/FFF?text=Assam+Rose+Pink" ],
-        stock:"Available", category:"Assam Silk",
+        stock:"Available", category:"Assam Silk", tags:["Indian / Overseas"],
         descBn:"রোজ পিংক রঙের আসাম সিল্ক শাড়ি।", descEn:"Assam Silk saree in Rose Pink colour." },
 
       { id:12, nameBn:"আসাম সিল্ক – ল্যাভেন্ডার ব্লু", nameEn:"Assam Silk – Lavender Blue", regPrice:2050, offerPrice:2050,
         images:[ "https://placehold.co/600x800/9fa8da/FFF?text=Assam+Lavender+Blue" ],
-        stock:"Available", category:"Assam Silk",
+        stock:"Available", category:"Assam Silk", tags:["Indian / Overseas"],
         descBn:"ল্যাভেন্ডার ব্লু রঙের আসাম সিল্ক শাড়ি।", descEn:"Assam Silk saree in Lavender Blue colour." },
 
       { id:8, nameBn:"সফট কাতান ল্যাভেন্ডার", nameEn:"Soft Katan - Lavender", regPrice:2050, offerPrice:1845,
@@ -428,17 +428,16 @@
   <!-- CATEGORIES -->
   <section class="sticky top-14 z-40 bg-[#fbf7f2]/95 backdrop-blur-sm border-b border-stone-200/50 py-2.5" style="margin-top:14px">
     <div class="max-w-7xl mx-auto px-4 category-bar" id="categoryBar">
-      <button type="button" class="category-pill active" data-category="all">সব</button>
-      <button type="button" class="category-pill" data-category="all">Party</button>
-      <button type="button" class="category-pill" data-category="Original Tangail Monipuri">টাঙ্গাইল মনিপুরী</button>
-      <button type="button" class="category-pill" data-category="Tangail Half Silk Buti">হাফ সিল্ক বুট্টি</button>
-      <button type="button" class="category-pill" data-category="Dhakai Jamdani">ঢাকাই জামদানি</button>
-      <button type="button" class="category-pill" data-category="Half Silk Jamdani">হাফ সিল্ক জামদানি</button>
-      <button type="button" class="category-pill" data-category="Soft Silk & Katan">সফট সিল্ক ও কাতান</button>
-      <button type="button" class="category-pill" data-category="Masru Satin Silk">মাসরু সাটিন সিল্ক</button>
-      <button type="button" class="category-pill" data-category="Assam Silk">আসাম সিল্ক</button>
-      <button type="button" class="category-pill" data-category="Eid Collection">ঈদ কালেকশন</button>
-      <button type="button" class="category-pill puja" data-category="Puja Collection">🪔 পূজা কালেকশন</button>
+      <button type="button" class="category-pill" data-category="Indian / Overseas">Indian / Overseas</button>
+      <button type="button" class="category-pill" data-category="Kashmiri Kani Katan">Kashmiri Kani Katan</button>
+      <button type="button" class="category-pill" data-category="Assam Silk">Asam Silk</button>
+      <button type="button" class="category-pill" data-category="Dhakai Jamdani">Dhakai Jamdani</button>
+      <button type="button" class="category-pill" data-category="Soft Silk & Katan">Soft Silk &amp; Katan</button>
+      <button type="button" class="category-pill" data-category="Masru Satin Silk">Masru Satin Silk</button>
+      <button type="button" class="category-pill active" data-category="all">Party</button>
+      <button type="button" class="category-pill" data-category="Original Tangail Monipuri">Tangail Monipuri</button>
+      <button type="button" class="category-pill" data-category="Eid Collection">Eid Collection 🌙</button>
+      <button type="button" class="category-pill puja" data-category="Puja Collection">Festival 🪔</button>
     </div>
   </section>
 
@@ -636,7 +635,12 @@
     ];
     const activeSlotMap = {};
     function normalize(s) { return String(s || "").trim().toLowerCase().replace(/\s+/g, " "); }
-    function matchesCategory(p, filter) { return normalize(filter) === "all" || normalize(p.category) === normalize(filter); }
+    function matchesCategory(p, filter) {
+      const normalizedFilter = normalize(filter);
+      return normalizedFilter === "all" ||
+        normalize(p.category) === normalizedFilter ||
+        (Array.isArray(p.tags) && p.tags.some(tag => normalize(tag) === normalizedFilter));
+    }
     function escapeHtml(str) {
       return String(str == null ? "" : str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
@@ -933,16 +937,16 @@
         requestAnimationFrame(scrollCategories);
       }
       function ensurePartyButton() {
-        const allButton = Array.from(categoryBar.querySelectorAll('.category-pill[data-category="all"]'))
-          .find(button => (button.textContent || "").trim() === "সব");
-        if (!allButton || Array.from(categoryBar.querySelectorAll(".category-pill"))
+        const anchor = Array.from(categoryBar.querySelectorAll(".category-pill"))
+          .find(button => (button.dataset.category || "") === "Masru Satin Silk");
+        if (!anchor || Array.from(categoryBar.querySelectorAll(".category-pill"))
           .some(button => (button.textContent || "").trim() === "Party")) return;
         const partyButton = document.createElement("button");
         partyButton.type = "button";
-        partyButton.className = "category-pill";
+        partyButton.className = categoryBar.querySelector(".category-pill.active") ? "category-pill" : "category-pill active";
         partyButton.dataset.category = "all";
         partyButton.textContent = "Party";
-        allButton.parentElement.insertBefore(partyButton, allButton.nextSibling);
+        anchor.parentElement.insertBefore(partyButton, anchor.nextSibling);
       }
       new MutationObserver(ensurePartyButton).observe(categoryBar, { childList: true });
       ensurePartyButton();
