@@ -140,6 +140,12 @@
     .carousel-slide,.carousel-slide img{width:100%;height:100%;object-fit:cover;border-radius:clamp(10px, 2.5vw, 18px);display:block}
     .carousel-slide{min-width:100%;position:relative;overflow:hidden}
     .carousel-slide img{position:absolute;inset:0;filter:contrast(1.05) saturate(1.1);z-index:0}
+    .hero-shop-links{position:relative;width:100%;height:100%;display:block}
+    .hero-shop-links img{width:100%;height:100%;object-fit:cover;border-radius:clamp(10px, 2.5vw, 18px);display:block}
+    .hero-shop-zone{position:absolute;display:block;z-index:2;top:83.2%;height:11.2%;background:transparent;border:0;padding:0;text-decoration:none}
+    .hero-shop-daraz{left:19.8%;width:14.8%}
+    .hero-shop-shopify{left:35.6%;width:14.8%}
+    .hero-shop-whatsapp{left:51.4%;width:14.8%}
 
     /* FAVORITES */
     .fav-header-btn{position:relative;display:inline-flex;align-items:center;gap:5px;color:#8b5e3c;font-size:1.05rem;padding:5px 9px;border-radius:20px;text-decoration:none;transition:all 0.25s;background:none;border:none;cursor:pointer}
@@ -340,7 +346,12 @@
         </div>
 
         <div class="carousel-slide">
-          <img src="banner-welcome.jpg" alt="Welcome to Ruchita family — handloom sarees collection" fetchpriority="low" loading="lazy">
+          <div class="hero-shop-links">
+            <img src="Meta_AI_hero-2-whatsapp-hires_20261225_201603.jpg" alt="Ruchita shop banner" fetchpriority="low" loading="lazy">
+            <a class="hero-shop-zone hero-shop-daraz" href="https://www.daraz.com.bd/shop/rg8uz6ji/?spm=a2a0e.pdpii_revamp.seller.1.9aac2e738PrDSR&amp;itemId=1600154280&amp;channelSource=pdp" target="_blank" rel="noopener" aria-label="Shop on Daraz"></a>
+            <a class="hero-shop-zone hero-shop-shopify" href="https://ruchitasareeaura.myshopify.com" target="_blank" rel="noopener" aria-label="Shop on Shopify"></a>
+            <a class="hero-shop-zone hero-shop-whatsapp" href="https://wa.me/c/8801885092595" target="_blank" rel="noopener" aria-label="Open WhatsApp Catalog"></a>
+          </div>
         </div>
 
         <div class="carousel-slide">
