@@ -134,30 +134,12 @@
     .brown-btn{background:#7b4f2c}
 
     /* HERO */
-    .hero-wrap{padding:0.75rem 0.85rem 0.35rem;background:#fbf7f2}
-    .hero-frame{position:relative;max-width:1060px;margin:0 auto;border-radius:1.8rem;padding:6px;background:#fff;box-shadow:0 10px 30px rgba(139,94,60,0.12),0 0 0 1px rgba(214,200,184,0.5);overflow:hidden}
-    .carousel-track{display:flex;transition:transform 0.6s cubic-bezier(0.25,0.1,0.25,1);will-change:transform}
-    .carousel-slide{min-width:100%;position:relative;border-radius:1.35rem;overflow:hidden;height:430px;background:#d9c8b8;display:flex;align-items:center;justify-content:center}
-    .carousel-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.05) saturate(1.1);z-index:0}
-    .carousel-slide::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,0.18) 100%)}
-    .slide-content{position:relative;z-index:2;text-align:center;padding:1.2rem 1rem;max-width:620px;width:100%}
-    .slide-logo{width:52px;height:52px;border-radius:50%;object-fit:contain;background:#fff;padding:3px;box-shadow:0 6px 18px rgba(0,0,0,0.22);margin:0 auto 0.45rem;display:block;border:2px solid rgba(255,255,255,0.9)}
-    .slide-title{font-family:'Hind Siliguri','Noto Serif Bengali',sans-serif;font-weight:700;color:#fff;font-size:2.1rem;line-height:1.05;text-shadow:0 3px 10px rgba(0,0,0,0.55)}
-    .slide-en{font-family:'Playfair Display',serif;color:#fff;letter-spacing:0.26em;text-transform:uppercase;font-size:0.78rem;text-shadow:0 2px 8px rgba(0,0,0,0.55);margin-top:0.25rem}
-    .slide-tag{font-family:'Noto Serif Bengali','Hind Siliguri',serif;font-weight:600;color:#fff;font-size:1.15rem;text-shadow:0 2px 8px rgba(0,0,0,0.55);margin-top:0.6rem}
-    .slide-en-tag{font-family:'Playfair Display',serif;font-style:italic;color:#f3dfb6;font-size:0.7rem;margin-top:0.15rem;text-shadow:0 2px 6px rgba(0,0,0,0.5)}
-    .slide-buttons{margin-top:0.9rem;display:flex;justify-content:center;gap:0.6rem;flex-wrap:wrap}
-    .slide-buttons a,.slide-buttons button{font-size:0.82rem;padding:0.55rem 1.2rem}
-    .hero-collection-link{position:absolute;left:16px;bottom:16px;z-index:11;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0.7rem 1.1rem;background:#4b1421;color:#FAF3E3;border:1px solid #FAF3E3;text-decoration:none;text-transform:uppercase;letter-spacing:0.12em;font-family:'Montserrat',sans-serif;font-size:0.8rem;font-weight:600}
-    .hero-collection-link::after{content:'';position:absolute;inset:3px;border:1px solid rgba(250,243,227,0.75);pointer-events:none}
-
-    .carousel-dots{position:absolute;bottom:14px;left:0;right:0;z-index:10;display:flex;justify-content:center;gap:8px}
-    .carousel-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.5);border:none;cursor:pointer;padding:0;transition:all 0.3s ease}
-    .carousel-dot.active{background:#e7c17a;width:22px;border-radius:10px}
-    .carousel-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:10;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.2);backdrop-filter:blur(6px);color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:0.9rem;transition:all 0.25s}
-    .carousel-arrow:hover{background:rgba(255,255,255,0.4)}
-    .carousel-prev{left:12px}
-    .carousel-next{right:12px}
+    .hero-wrap{padding:0 0 0.35rem;background:#fbf7f2}
+    .hero-frame{position:relative;width:calc(100% - 12px);margin:6px auto 0;aspect-ratio:3240 / 1821;border-radius:clamp(10px, 2.5vw, 18px);overflow:hidden}
+    .carousel-track{position:absolute;inset:0;display:flex;transition:transform 0.6s cubic-bezier(0.25,0.1,0.25,1);will-change:transform}
+    .carousel-slide,.carousel-slide img{width:100%;height:100%;object-fit:cover;border-radius:clamp(10px, 2.5vw, 18px);display:block}
+    .carousel-slide{min-width:100%;position:relative;overflow:hidden}
+    .carousel-slide img{position:absolute;inset:0;filter:contrast(1.05) saturate(1.1);z-index:0}
 
     /* FAVORITES */
     .fav-header-btn{position:relative;display:inline-flex;align-items:center;gap:5px;color:#8b5e3c;font-size:1.05rem;padding:5px 9px;border-radius:20px;text-decoration:none;transition:all 0.25s;background:none;border:none;cursor:pointer}
@@ -198,25 +180,8 @@
     .fav-order-btn:hover{opacity:0.9}
     .fav-order-btn:disabled{opacity:0.4;cursor:not-allowed}
 
-    @media(max-width:768px){
-      .carousel-slide{height:360px;border-radius:1.2rem}
-      .slide-logo{width:44px;height:44px}
-      .slide-title{font-size:1.8rem}
-      .slide-en{font-size:0.7rem;letter-spacing:0.2em}
-      .slide-tag{font-size:1.05rem}
-      .slide-en-tag{font-size:0.66rem}
-    }
     @media(max-width:480px){
-      .hero-wrap{padding:0.6rem 0.55rem 0.25rem}
-      .hero-frame{border-radius:1.4rem;padding:4px}
-      .carousel-slide{height:305px;border-radius:1.05rem}
-      .slide-logo{width:38px;height:38px}
-      .slide-title{font-size:1.55rem}
-      .slide-en{font-size:0.62rem;letter-spacing:0.16em}
-      .slide-tag{font-size:0.95rem}
-      .slide-en-tag{font-size:0.6rem}
-      .slide-buttons{margin-top:0.7rem;gap:0.45rem}
-      .slide-buttons a,.slide-buttons button{font-size:0.76rem;padding:0.48rem 1rem}
+      .hero-wrap{padding:0 0 0.25rem}
       .category-pill{font-size:0.78rem;padding:calc(0.38rem + 4px) 0.85rem}
     }
 
@@ -371,7 +336,7 @@
     <div class="hero-frame">
       <div class="carousel-track" id="heroTrack">
         <div class="carousel-slide">
-          <img src="https://i.postimg.cc/BZD1rcVX/FB-IMG-1781539151513.jpg" alt="Ruchita Saree Aura luxury banner" fetchpriority="high" loading="eager">
+          <img src="hero-1-full-hires.jpg" alt="Ruchita Saree Aura hero banner" fetchpriority="high" loading="eager">
         </div>
 
         <div class="carousel-slide">
@@ -387,10 +352,6 @@
         </div>
       </div>
 
-      <a href="#collection" class="hero-collection-link">VIEW COLLECTION</a>
-      <div class="carousel-dots" id="heroDots"></div>
-      <button type="button" class="carousel-arrow carousel-prev" id="heroPrev" aria-label="Previous banner"><i class="fas fa-chevron-left"></i></button>
-      <button type="button" class="carousel-arrow carousel-next" id="heroNext" aria-label="Next banner"><i class="fas fa-chevron-right"></i></button>
     </div>
   </section>
 
@@ -544,37 +505,21 @@
     /* ============ HERO CAROUSEL ============ */
     (function initHeroCarousel(){
       const track = document.getElementById('heroTrack');
-      const dotsWrap = document.getElementById('heroDots');
-      const prevBtn = document.getElementById('heroPrev');
-      const nextBtn = document.getElementById('heroNext');
       if (!track) return;
       const slides = track.querySelectorAll('.carousel-slide');
       const total = slides.length;
       let index = 0;
       let timer = null;
 
-      for (let i = 0; i < total; i++) {
-        const dot = document.createElement('button');
-        dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
-        dot.setAttribute('aria-label', 'Go to banner ' + (i + 1));
-        dot.addEventListener('click', () => goTo(i));
-        dotsWrap.appendChild(dot);
-      }
-      const dots = dotsWrap.querySelectorAll('.carousel-dot');
-
       function goTo(i) {
         index = (i + total) % total;
         track.style.transform = `translateX(-${index * 100}%)`;
-        dots.forEach((d, k) => d.classList.toggle('active', k === index));
       }
       function next() { goTo(index + 1); }
       function prev() { goTo(index - 1); }
 
       function startAuto() { stopAuto(); timer = setInterval(next, 5000); }
       function stopAuto() { if (timer) { clearInterval(timer); timer = null; } }
-
-      prevBtn && prevBtn.addEventListener('click', () => { prev(); startAuto(); });
-      nextBtn && nextBtn.addEventListener('click', () => { next(); startAuto(); });
 
       const frame = track.closest('.hero-frame');
       if (frame) {
