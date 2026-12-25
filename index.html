@@ -253,19 +253,28 @@
 </header>
 <script>
 (function(){
-  var all = Array.prototype.slice.call(document.querySelectorAll('a,button'));
-  if(all.some(function(el){return (el.textContent||'').trim()==='Party';})) return;
-  var anchor = null;
-  all.forEach(function(el){
-    if(!anchor && (el.textContent||'').trim()==='সব') anchor = el;
-  });
-  var party = document.createElement('a');
-  party.href = '#collection';
-  party.textContent = 'Party';
-  party.className = 'ruchita-party-btn';
-  if(anchor && anchor.parentElement){
+  function addParty(){
+    var all = Array.prototype.slice.call(document.querySelectorAll('a,button'));
+    if(all.some(function(el){return (el.textContent||'').trim()==='Party';})) return true;
+    var anchor = null;
+    all.forEach(function(el){
+      if(!anchor && (el.textContent||'').trim()==='সব') anchor = el;
+    });
+    if(!anchor || !anchor.parentElement) return false;
+    var party = document.createElement('a');
+    party.href = '#collection';
+    party.textContent = 'Party';
+    party.className = 'ruchita-party-btn';
     anchor.parentElement.insertBefore(party, anchor.nextSibling);
+    return true;
   }
+  if(addParty()) return;
+  var tries = 0;
+  var timer = setInterval(function(){
+    tries++;
+    if(addParty() || tries > 50) clearInterval(timer);
+  }, 200);
+  document.addEventListener('DOMContentLoaded', addParty);
 })();
 </script>
 <!-- /RUCHITA TOP BAR FINAL 3 -->
