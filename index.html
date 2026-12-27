@@ -77,6 +77,8 @@
     .font-bn{font-family:'Noto Serif Bengali','Hind Siliguri',serif;font-weight:600}
     .product-name-bn{font-family:'Qayyum Smriti','Noto Serif Bengali','Hind Siliguri',serif;font-size:14px;font-weight:400;color:#B91C1C}
     .product-name-en{font-family:'Playfair Display','Cormorant Garamond',serif;font-size:18px;font-weight:600}
+    .price-current{display:inline-flex;flex-direction:column;align-items:flex-start}
+    .price-bn{font-family:'Qayyum Smriti','Noto Serif Bengali','Hind Siliguri',serif;font-size:14px;font-weight:400;color:#B91C1C;line-height:1.3}
     .font-serif{font-family:'Playfair Display','Cormorant Garamond',serif}
     .font-calligraphy{font-family:'Tangerine',cursive}
 
@@ -592,6 +594,7 @@
     }
     function getProductById(id) { return products.find(p => String(p.id) === String(id)); }
     function formatPrice(n) { return "৳ " + Number(n || 0).toLocaleString("en-IN"); }
+    function formatPriceBn(n) { return Number(n || 0).toLocaleString("bn-BD") + " টাকা"; }
     function trackEvent(name, params) {
       try {
         if (typeof gtag === "function") gtag("event", name, params || {});
@@ -738,8 +741,8 @@
           ? '<span class="bg-red-100 text-red-700 text-[10px] font-en px-3 py-1 rounded-full font-semibold shadow-sm">Sold Out</span>'
           : '<span class="bg-emerald-100 text-emerald-700 text-[10px] font-en px-3 py-1 rounded-full font-semibold shadow-sm">Available</span>';
         const priceHTML = (p.offerPrice && p.offerPrice < p.regPrice)
-          ? `<span class="text-xl font-bold text-[#8b5e3c]">${formatPrice(p.offerPrice)}</span> <span class="text-sm text-stone-400 line-through ml-2">${formatPrice(p.regPrice)}</span>`
-          : `<span class="text-xl font-bold text-[#8b5e3c]">${formatPrice(p.regPrice)}</span>`;
+          ? `<span class="flex items-baseline gap-2"><span class="price-current"><span class="text-xl font-bold text-[#8b5e3c]">${formatPrice(p.offerPrice)}</span><span class="price-bn">${formatPriceBn(p.offerPrice)}</span></span> <span class="text-sm text-stone-400 line-through ml-2">${formatPrice(p.regPrice)}</span></span>`
+          : `<span class="price-current"><span class="text-xl font-bold text-[#8b5e3c]">${formatPrice(p.regPrice)}</span><span class="price-bn">${formatPriceBn(p.regPrice)}</span></span>`;
 
         c.innerHTML = `
           <div class="stacked-card-group" id="stack-${p.id}" data-pid="${p.id}" data-action="open-pdp" data-product="${p.id}">
