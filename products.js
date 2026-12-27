@@ -118,7 +118,10 @@ const PRODUCTS = [
     usageBn: "দৈনন্দিন, অফিস ও হালকা অনুষ্ঠানে আরামদায়ক।",
     careBn: "ড্রাই ক্লিন বা ঠান্ডা পানিতে নরম হাতে ধোয়া। ছায়ায় শুকান।",
     images: [
-      "https://placehold.co/600x800/e91e63/FFF?text=Assam+Rose+Pink"
+      "assam-cover.png",
+      "assam-pallu.png",
+      "assam-border.png",
+      "assam-blouse.png"
     ]
   },
   {
@@ -140,7 +143,10 @@ const PRODUCTS = [
     usageBn: "দৈনন্দিন ও দিনের অনুষ্ঠানে ফ্রেশ লুকের জন্য।",
     careBn: "ঠান্ডা পানিতে নরম হাতে ধুয়ে ছায়ায় শুকান। লো আয়রন।",
     images: [
-      "https://placehold.co/600x800/9fa8da/FFF?text=Assam+Lavender+Blue"
+      "lavender-cover.png",
+      "lavender-pallu.png",
+      "lavender-border.png",
+      "lavender-blouse.png"
     ]
   },
   {
