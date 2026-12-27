@@ -708,14 +708,16 @@
 
     /* ============ WHATSAPP / MESSENGER ============ */
     function openWA(productIdOrName) {
-      let msg, productName = "", price = 0, url = SITE_URL;
+      let msg, productName = "", sku = "", price = 0, url = SITE_URL;
       if (productIdOrName && typeof productIdOrName === "object") {
         const p = productIdOrName;
         productName = p.nameBn || p.nameEn || "";
+        sku = p.sku || `RUC-${String(p.id).padStart(3, "0")}`;
         price = p.offerPrice && p.offerPrice < p.regPrice ? p.offerPrice : p.regPrice;
+        url = `https://ruchitasaree.com/product.html?id=${encodeURIComponent(p.id)}`;
       }
       if (productName) {
-        msg = `আসসালামু আলাইকুম,\n\nআমি এই শাড়িটি অর্ডার করতে আগ্রহী:\n\n📿 পণ্য: ${productName}\n💰 দাম: ${formatPrice(price)}\n🔗 ${url}\n\nঅনুগ্রহ করে জানাবেন:\n• Available colors\n• Delivery details\n\nধন্যবাদ।`;
+        msg = `আসসালামু আলাইকুম,\n\nআমি এই শাড়িটি অর্ডার করতে আগ্রহী:\n\n📿 পণ্য: ${productName}\n🔖 SKU: ${sku}\n💰 দাম: ${formatPrice(price)}\n🔗 ${url}\n\nঅনুগ্রহ করে জানাবেন:\n• Available colors\n• Delivery details\n\nধন্যবাদ।`;
         trackEvent("whatsapp_order_click", { product_name: productName, value: price, currency: "BDT" });
       } else {
         msg = `আসসালামু আলাইকুম,\n\nআমি রুচিতা শাড়ি অরা থেকে অর্ডার / বিস্তারিত জানতে চাই।\n\n🔗 ${url}`;
@@ -723,9 +725,11 @@
       }
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
     }
-    function openMessenger(productName, price) {
+    function openMessenger(productName, price, sku) {
       trackEvent("messenger_order_click", { product_name: productName || "general", value: price || 0, currency: "BDT" });
-      window.open(MESSENGER_URL, "_blank", "noopener");
+      const link = new URL(MESSENGER_URL);
+      if (sku) link.searchParams.set("ref", sku);
+      window.open(link.toString(), "_blank", "noopener");
     }
 
     /* ============ RENDER PRODUCTS ============ */
@@ -839,7 +843,7 @@
       const target = e.target.closest("[data-action]"); if (!target) return;
       const action = target.dataset.action, pid = target.dataset.product;
       if (action === "order-wa") { const p = getProductById(pid); if (p) openWA(p); }
-      else if (action === "order-msg") { const p = getProductById(pid); if (p) openMessenger(p.nameBn, p.offerPrice && p.offerPrice < p.regPrice ? p.offerPrice : p.regPrice); }
+      else if (action === "order-msg") { const p = getProductById(pid); if (p) openMessenger(p.nameBn, p.offerPrice && p.offerPrice < p.regPrice ? p.offerPrice : p.regPrice, p.sku || `RUC-${String(p.id).padStart(3, "0")}`); }
       else if (action === "general-wa") openWA("general");
       else if (action === "toggle-favorite") { e.stopPropagation(); toggleFav(pid); }
       else if (action === "set-slot") { e.stopPropagation(); setSlot(pid, parseInt(target.dataset.slot, 10) || 0); }

@@ -496,7 +496,9 @@
 
       document.getElementById('btnMsg').addEventListener('click', () => {
         const price = p.offerPrice && p.offerPrice < p.regPrice ? p.offerPrice : p.regPrice;
-        window.open(MESSENGER_URL, '_blank', 'noopener');
+        const messengerLink = new URL(MESSENGER_URL);
+        messengerLink.searchParams.set('ref', p.sku || ('RUC-' + String(p.id).padStart(3, '0')));
+        window.open(messengerLink.toString(), '_blank', 'noopener');
         trackEvent('messenger_order_click', { product_id: p.id, product_name: p.nameBn, value: price, currency: 'BDT' });
       });
 
