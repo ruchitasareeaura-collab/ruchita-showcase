@@ -162,7 +162,7 @@ const PRODUCTS = [
     nameEn: "Assam Silk – Mint",
     regPrice: 2050,
     offerPrice: null,
-    stock: "Available",
+    stock: "Sold Out",
     category: "Assam Silk",
     tags: ["Party", "Eid Collection"],
     color: "Mint",

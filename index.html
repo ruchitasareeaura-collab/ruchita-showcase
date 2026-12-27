@@ -107,6 +107,9 @@
     .stacked-card-group{position:relative;width:100%;aspect-ratio:4/5;cursor:pointer;perspective:1200px;margin-right:12px;user-select:none;touch-action:pan-y;overflow:visible}
     .stacked-card{position:absolute;inset:0;border-radius:0;overflow:hidden;transition:all 0.4s ease;box-shadow:0 10px 24px -8px rgba(0,0,0,0.22);background:#fff;will-change:transform}
     .stacked-card img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+    .sold-out-patch{position:absolute;top:0;left:0;z-index:40;width:clamp(78px,34%,138px);aspect-ratio:1;overflow:hidden;clip-path:polygon(0 0,100% 0,0 100%);background:#FACC15;pointer-events:none}
+    .sold-out-patch::after{content:"";position:absolute;left:-22.5%;top:48%;width:145%;height:3px;background:#26362D;transform:rotate(-45deg)}
+    .sold-out-patch-label{position:absolute;left:-22.5%;top:29%;width:145%;color:#26362D;font:900 clamp(10px,2.6vw,12px)/1 'Inter',sans-serif;letter-spacing:.035em;text-align:center;white-space:nowrap;transform:rotate(-45deg)}
 
     /* Purple gradient border */
     .stacked-card::before{
@@ -316,7 +319,7 @@
 
       { id:13, nameBn:"আসাম সিল্ক – মিন্ট", nameEn:"Assam Silk – Mint", regPrice:2050, offerPrice:null,
         images:[ "assam-silk-mint-cover.webp", "assam-silk-mint-pallu.webp", "assam-silk-mint-border.webp", "assam-silk-mint-blouse.webp" ],
-        stock:"Available", category:"Assam Silk", tags:["Indian / Overseas","Party","Eid Collection"],
+        stock:"Sold Out", category:"Assam Silk", tags:["Indian / Overseas","Party","Eid Collection"],
         descBn:"মিন্ট রঙের আসাম সিল্ক শাড়ি।", descEn:"Assam Silk saree in Mint colour." },
 
       { id:8, nameBn:"সফট কাতান ল্যাভেন্ডার", nameEn:"Soft Katan - Lavender", regPrice:2050, offerPrice:1845,
@@ -753,6 +756,8 @@
       fd.forEach(p => {
         const imgs = (p.images || []).filter(Boolean);
         const totalPhotos = Math.min(imgs.length, 4);
+        const soldOut = isOutOfStock(p);
+        const soldOutPatch = soldOut ? '<span class="sold-out-patch" aria-hidden="true"><span class="sold-out-patch-label">SOLD OUT</span></span>' : '';
         activeSlotMap[p.id] = 0;
         const favActive = isFav(p.id);
 
@@ -769,7 +774,6 @@
         for (let i = 0; i < totalPhotos; i++) {
           dotsHTML += `<button type="button" class="card-dot ${i === 0 ? "active" : ""}" aria-label="View Photo ${i + 1}" data-action="set-slot" data-product="${p.id}" data-slot="${i}"></button>`;
         }
-        const soldOut = isOutOfStock(p);
         const stock = soldOut
           ? '<span class="bg-red-100 text-red-700 text-[10px] font-en px-3 py-1 rounded-full font-semibold shadow-sm">Sold Out</span>'
           : '<span class="bg-emerald-100 text-emerald-700 text-[10px] font-en px-3 py-1 rounded-full font-semibold shadow-sm">Available</span>';
@@ -781,6 +785,7 @@
         c.innerHTML = `
           <div class="stacked-card-group" id="stack-${p.id}" data-pid="${p.id}" data-action="open-pdp" data-product="${p.id}">
             ${stackHTML}
+            ${soldOutPatch}
             <div class="absolute top-3 left-3 z-30">${stock}</div>
             <div class="slot-caption" id="caption-${p.id}">1. ${SLOT_LABELS[0].en}</div>
             <div class="card-dots">${dotsHTML}</div>

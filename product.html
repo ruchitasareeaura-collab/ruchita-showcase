@@ -67,6 +67,9 @@
     .gallery-col{position:relative}
     .gallery-main{position:relative;width:100%;aspect-ratio:4/5;background:#fff;overflow:hidden;box-shadow:0 10px 30px rgba(44,36,22,0.12);border:1px solid #e9e0d2}
     .gallery-main img{width:100%;height:100%;object-fit:contain;object-position:top center;display:block;transition:opacity 0.3s ease}
+    .sold-out-patch{position:absolute;top:0;left:0;z-index:40;width:clamp(78px,34%,138px);aspect-ratio:1;overflow:hidden;clip-path:polygon(0 0,100% 0,0 100%);background:#FACC15;pointer-events:none}
+    .sold-out-patch::after{content:"";position:absolute;left:-22.5%;top:48%;width:145%;height:3px;background:#26362D;transform:rotate(-45deg)}
+    .sold-out-patch-label{position:absolute;left:-22.5%;top:29%;width:145%;color:#26362D;font:900 clamp(10px,2.6vw,12px)/1 'Inter',sans-serif;letter-spacing:.035em;text-align:center;white-space:nowrap;transform:rotate(-45deg)}
     #mainImg{cursor:zoom-in;touch-action:pan-y}
     .gallery-main .img-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#f3ede6;color:#8c8275;font-family:'Inter',sans-serif;font-size:12px}
     .gallery-main .badge{position:absolute;top:12px;left:12px;z-index:5;background:rgba(255,255,255,0.95);color:#8b5e3c;font-family:'Inter',sans-serif;font-size:11px;font-weight:700;padding:5px 12px;border-radius:20px;letter-spacing:0.05em;text-transform:uppercase;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
@@ -236,6 +239,7 @@
           <span class="discount-badge" id="mainDiscount" style="display:none"></span>
           <img id="mainImg" alt="" loading="eager">
           <img src="watermark.png" class="watermark" alt="" onerror="this.style.display='none'">
+          <div class="sold-out-patch" id="pdpSoldOutPatch" aria-hidden="true" hidden><span class="sold-out-patch-label">SOLD OUT</span></div>
         </div>
         <div class="gallery-thumbs" id="galleryThumbs"></div>
         <div class="pdp-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Product image gallery" tabindex="-1">
@@ -632,6 +636,7 @@
       stockEl.textContent = soldOut ? 'Sold Out' : 'Available';
       stockEl.classList.toggle('sold', soldOut);
       stockEl.classList.toggle('avail', !soldOut);
+      document.getElementById('pdpSoldOutPatch').hidden = !soldOut;
       [document.getElementById('btnWA'), document.getElementById('btnMsg')].forEach(button => {
         button.disabled = soldOut;
         button.setAttribute('aria-disabled', soldOut ? 'true' : 'false');
