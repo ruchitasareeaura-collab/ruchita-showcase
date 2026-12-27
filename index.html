@@ -75,7 +75,7 @@
     body{font-family:'Hind Siliguri','Noto Serif Bengali',sans-serif;background:#fbf7f2;color:#2c2416;overflow-x:hidden}
     .font-en{font-family:'Inter',sans-serif}
     .font-bn{font-family:'Noto Serif Bengali','Hind Siliguri',serif;font-weight:600}
-    .product-name-bn{font-family:'Qayyum Smriti','Noto Serif Bengali','Hind Siliguri',serif;font-size:14px;font-weight:400}
+    .product-name-bn{font-family:'Qayyum Smriti','Noto Serif Bengali','Hind Siliguri',serif;font-size:14px;font-weight:400;color:#B91C1C}
     .product-name-en{font-family:'Playfair Display','Cormorant Garamond',serif;font-size:18px;font-weight:600}
     .font-serif{font-family:'Playfair Display','Cormorant Garamond',serif}
     .font-calligraphy{font-family:'Tangerine',cursive}
@@ -753,7 +753,7 @@
             <div class="flex items-start justify-between gap-2">
               <div class="flex-1 min-w-0">
                 <h3 class="product-name-en text-stone-800 leading-tight">${escapeHtml(p.nameEn)}</h3>
-                <p class="product-name-bn text-stone-500 mt-0.5">${escapeHtml(p.nameBn)}</p>
+                <p class="product-name-bn mt-0.5">${escapeHtml(p.nameBn)}</p>
               </div>
               <button type="button" class="fav-btn ${favActive ? 'favorited' : ''}" data-action="toggle-favorite" data-product="${p.id}" aria-label="${favActive ? 'Remove from favorites' : 'Add to favorites'}" onclick="event.stopPropagation()">
                 <i class="${favActive ? 'fas' : 'far'} fa-heart"></i>
