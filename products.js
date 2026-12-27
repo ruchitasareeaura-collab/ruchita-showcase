@@ -150,6 +150,31 @@ const PRODUCTS = [
     ]
   },
   {
+    id: 13,
+    sku: "RUC-013",
+    nameBn: "আসাম সিল্ক – মিন্ট",
+    nameEn: "Assam Silk – Mint",
+    regPrice: 2050,
+    offerPrice: null,
+    stock: "Available",
+    category: "Assam Silk",
+    color: "Mint",
+    fabric: "Assam Silk",
+    weave: "Woven",
+    blousePiece: "Included (unstitched)",
+    length: "5.5 Meter approx.",
+    descBn: "মিন্ট রঙের আসাম সিল্ক শাড়ি।",
+    descEn: "Assam Silk saree in Mint colour.",
+    usageBn: "দৈনন্দিন ও দিনের অনুষ্ঠানে ফ্রেশ লুকের জন্য।",
+    careBn: "ঠান্ডা পানিতে নরম হাতে ধুয়ে ছায়ায় শুকান। লো আয়রন।",
+    images: [
+      "assam-silk-mint-cover.webp",
+      "assam-silk-mint-pallu.webp",
+      "assam-silk-mint-border.webp",
+      "assam-silk-mint-blouse.webp"
+    ]
+  },
+  {
     id: 8,
     sku: "RUC-008",
     nameBn: "সফট কাতান ল্যাভেন্ডার",
