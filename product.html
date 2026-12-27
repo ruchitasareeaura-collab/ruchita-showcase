@@ -67,6 +67,7 @@
     .gallery-col{position:relative}
     .gallery-main{position:relative;width:100%;aspect-ratio:4/5;background:#fff;overflow:hidden;box-shadow:0 10px 30px rgba(44,36,22,0.12);border:1px solid #e9e0d2}
     .gallery-main img{width:100%;height:100%;object-fit:contain;object-position:top center;display:block;transition:opacity 0.3s ease}
+    #mainImg{cursor:zoom-in;touch-action:pan-y}
     .gallery-main .img-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#f3ede6;color:#8c8275;font-family:'Inter',sans-serif;font-size:12px}
     .gallery-main .badge{position:absolute;top:12px;left:12px;z-index:5;background:rgba(255,255,255,0.95);color:#8b5e3c;font-family:'Inter',sans-serif;font-size:11px;font-weight:700;padding:5px 12px;border-radius:20px;letter-spacing:0.05em;text-transform:uppercase;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
     .gallery-main .discount-badge{position:absolute;top:12px;right:12px;z-index:5;background:#c94c8f;color:#fff;font-family:'Inter',sans-serif;font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px}
@@ -78,6 +79,20 @@
     .gallery-thumb img{width:100%;height:100%;object-fit:contain;object-position:top center;display:block}
     .gallery-thumb.active{border-color:#8b5e3c;box-shadow:0 4px 12px rgba(139,94,60,0.25)}
     .gallery-thumb:hover{transform:translateY(-2px)}
+
+    .pdp-lightbox{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;background:rgba(18,15,12,.96);padding:52px 72px 40px}
+    .pdp-lightbox.open{display:flex}
+    .pdp-lightbox-stage{width:min(100%,1000px);height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .pdp-lightbox-image{max-width:100%;max-height:100%;object-fit:contain;user-select:none;touch-action:pan-y;cursor:zoom-in;transition:transform .2s ease}
+    .pdp-lightbox-image.zoomed{transform:scale(2);cursor:zoom-out;touch-action:none}
+    .pdp-lightbox-control{position:absolute;border:0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+    .pdp-lightbox-control:disabled{opacity:.35;cursor:not-allowed}
+    #galleryLightboxClose{top:14px;right:16px;width:42px;height:42px;border-radius:50%;font-size:28px}
+    #galleryLightboxPrev,#galleryLightboxNext{top:50%;width:46px;height:58px;border-radius:8px;font-size:38px;transform:translateY(-50%)}
+    #galleryLightboxPrev{left:14px}
+    #galleryLightboxNext{right:14px}
+    #galleryLightboxCounter{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);color:#fff;font-family:'Inter',sans-serif;font-size:13px;letter-spacing:.04em}
+    @media(max-width:600px){.pdp-lightbox{padding:52px 50px 42px}#galleryLightboxPrev{left:6px}#galleryLightboxNext{right:6px}.pdp-lightbox-control{width:38px;height:48px}}
 
     /* Details column */
     .details-col{padding-top:4px}
@@ -223,6 +238,15 @@
           <img src="watermark.png" class="watermark" alt="" onerror="this.style.display='none'">
         </div>
         <div class="gallery-thumbs" id="galleryThumbs"></div>
+        <div class="pdp-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Product image gallery" tabindex="-1">
+          <button type="button" class="pdp-lightbox-control" id="galleryLightboxClose" aria-label="Close image gallery">&times;</button>
+          <button type="button" class="pdp-lightbox-control" id="galleryLightboxPrev" aria-label="Previous image">&lsaquo;</button>
+          <div class="pdp-lightbox-stage" id="galleryLightboxStage">
+            <img class="pdp-lightbox-image" id="galleryLightboxImage" alt="" draggable="false">
+          </div>
+          <button type="button" class="pdp-lightbox-control" id="galleryLightboxNext" aria-label="Next image">&rsaquo;</button>
+          <div id="galleryLightboxCounter" aria-live="polite">1 / 1</div>
+        </div>
       </div>
 
       <!-- Details -->
@@ -341,6 +365,188 @@
       return null;
     }
 
+    function setupProductGallery(p, imgs) {
+      const mainImg = document.getElementById('mainImg');
+      const mainBadge = document.getElementById('mainBadge');
+      const thumbsWrap = document.getElementById('galleryThumbs');
+      const lightbox = document.getElementById('galleryLightbox');
+      const lightboxImage = document.getElementById('galleryLightboxImage');
+      const lightboxStage = document.getElementById('galleryLightboxStage');
+      const lightboxCounter = document.getElementById('galleryLightboxCounter');
+      const closeButton = document.getElementById('galleryLightboxClose');
+      const previousButton = document.getElementById('galleryLightboxPrev');
+      const nextButton = document.getElementById('galleryLightboxNext');
+      let activeIndex = 0;
+      let lightboxOpen = false;
+      let zoomed = false;
+      let mainTouchStart = null;
+      let lightboxTouchStart = null;
+      let lastZoomTap = 0;
+      let suppressMainClickUntil = 0;
+      let suppressLightboxClickUntil = 0;
+      let bodyOverflow = '';
+
+      function updateLightbox() {
+        if (!imgs.length) return;
+        const label = SLOT_LABELS[activeIndex] || 'Photo';
+        lightboxImage.src = imgs[activeIndex];
+        lightboxImage.alt = `${p.nameBn} (${p.nameEn}) — ${label} — Ruchita Saree Aura`;
+        lightboxImage.classList.toggle('zoomed', zoomed);
+        lightboxCounter.textContent = `${activeIndex + 1} / ${imgs.length}`;
+        previousButton.disabled = zoomed || imgs.length < 2;
+        nextButton.disabled = zoomed || imgs.length < 2;
+      }
+
+      function setGalleryIndex(index) {
+        if (!imgs.length) return;
+        activeIndex = ((index % imgs.length) + imgs.length) % imgs.length;
+        const label = SLOT_LABELS[activeIndex] || 'Photo';
+        mainImg.src = imgs[activeIndex];
+        mainBadge.textContent = label;
+        mainImg.alt = `${p.nameBn} (${p.nameEn}) — ${label} — Ruchita Saree Aura`;
+        thumbsWrap.querySelectorAll('.gallery-thumb').forEach((button, i) => button.classList.toggle('active', i === activeIndex));
+        if (lightboxOpen) updateLightbox();
+      }
+
+      function openLightbox() {
+        if (!imgs.length || lightboxOpen) return;
+        lightboxOpen = true;
+        zoomed = false;
+        lastZoomTap = 0;
+        bodyOverflow = document.body.style.overflow;
+        updateLightbox();
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        closeButton.focus();
+      }
+
+      function closeLightbox() {
+        if (!lightboxOpen) return;
+        lightboxOpen = false;
+        zoomed = false;
+        lastZoomTap = 0;
+        lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = bodyOverflow;
+        mainImg.focus();
+      }
+
+      mainImg.tabIndex = 0;
+      mainImg.setAttribute('role', 'button');
+      mainImg.setAttribute('aria-label', 'Open product image gallery');
+      if (imgs.length) setGalleryIndex(0);
+      else {
+        mainImg.src = 'https://placehold.co/600x800/f7efe4/8b5e3c?text=Ruchita';
+        mainImg.alt = `${p.nameBn} (${p.nameEn}) — Ruchita Saree Aura`;
+      }
+
+      if (imgs.length > 1) {
+        thumbsWrap.style.display = '';
+        thumbsWrap.innerHTML = imgs.map((src, i) => {
+          const label = SLOT_LABELS[i] || 'Photo';
+          return `<button type="button" class="gallery-thumb ${i === 0 ? 'active' : ''}" data-thumb-idx="${i}" aria-label="View ${label}">
+            <img src="${escapeHtml(src)}" alt="${escapeHtml(p.nameEn)} ${label}" loading="lazy">
+          </button>`;
+        }).join('');
+        thumbsWrap.addEventListener('click', (event) => {
+          const button = event.target.closest('.gallery-thumb');
+          if (!button) return;
+          const index = parseInt(button.dataset.thumbIdx, 10);
+          if (isNaN(index) || !imgs[index]) return;
+          setGalleryIndex(index);
+          trackEvent('product_image_view', { product_id: p.id, slot: SLOT_LABELS[index] });
+        });
+      } else {
+        thumbsWrap.innerHTML = '';
+        thumbsWrap.style.display = 'none';
+      }
+
+      mainImg.addEventListener('click', () => {
+        if (Date.now() < suppressMainClickUntil) {
+          suppressMainClickUntil = 0;
+          return;
+        }
+        openLightbox();
+      });
+      mainImg.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openLightbox();
+        }
+      });
+      mainImg.addEventListener('touchstart', (event) => {
+        if (imgs.length < 2 || event.touches.length !== 1) return;
+        mainTouchStart = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+      }, { passive: true });
+      mainImg.addEventListener('touchend', (event) => {
+        if (!mainTouchStart || !event.changedTouches.length) return;
+        const dx = event.changedTouches[0].clientX - mainTouchStart.x;
+        const dy = event.changedTouches[0].clientY - mainTouchStart.y;
+        mainTouchStart = null;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+          setGalleryIndex(activeIndex + (dx < 0 ? 1 : -1));
+          suppressMainClickUntil = Date.now() + 500;
+        }
+      }, { passive: true });
+
+      closeButton.addEventListener('click', closeLightbox);
+      previousButton.addEventListener('click', () => {
+        if (!zoomed) setGalleryIndex(activeIndex - 1);
+      });
+      nextButton.addEventListener('click', () => {
+        if (!zoomed) setGalleryIndex(activeIndex + 1);
+      });
+      lightbox.addEventListener('click', (event) => {
+        if (event.target === lightbox) closeLightbox();
+      });
+      lightboxImage.addEventListener('click', () => {
+        if (!lightboxOpen || Date.now() < suppressLightboxClickUntil) {
+          suppressLightboxClickUntil = 0;
+          return;
+        }
+        const now = Date.now();
+        if (lastZoomTap && now - lastZoomTap <= 350) {
+          zoomed = !zoomed;
+          lastZoomTap = 0;
+          updateLightbox();
+        } else {
+          lastZoomTap = now;
+        }
+      });
+      lightboxStage.addEventListener('touchstart', (event) => {
+        if (!lightboxOpen || zoomed || imgs.length < 2 || event.touches.length !== 1) return;
+        lightboxTouchStart = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+      }, { passive: true });
+      lightboxStage.addEventListener('touchend', (event) => {
+        if (!lightboxTouchStart || !event.changedTouches.length || zoomed) {
+          lightboxTouchStart = null;
+          return;
+        }
+        const dx = event.changedTouches[0].clientX - lightboxTouchStart.x;
+        const dy = event.changedTouches[0].clientY - lightboxTouchStart.y;
+        lightboxTouchStart = null;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+          setGalleryIndex(activeIndex + (dx < 0 ? 1 : -1));
+          suppressLightboxClickUntil = Date.now() + 500;
+        }
+      }, { passive: true });
+      lightboxStage.addEventListener('touchcancel', () => { lightboxTouchStart = null; }, { passive: true });
+      document.addEventListener('keydown', (event) => {
+        if (!lightboxOpen) return;
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          closeLightbox();
+        } else if (!zoomed && event.key === 'ArrowLeft') {
+          event.preventDefault();
+          setGalleryIndex(activeIndex - 1);
+        } else if (!zoomed && event.key === 'ArrowRight') {
+          event.preventDefault();
+          setGalleryIndex(activeIndex + 1);
+        }
+      });
+    }
+
     function renderPDP(p) {
       // Meta / title
       document.title = `${p.nameBn} | ${p.nameEn} — রুচিতা™`;
@@ -399,17 +605,8 @@
 
       // Gallery
       const imgs = (p.images || []).filter(Boolean);
-      const mainImg = document.getElementById('mainImg');
-      const mainBadge = document.getElementById('mainBadge');
       const mainDiscount = document.getElementById('mainDiscount');
-      const thumbsWrap = document.getElementById('galleryThumbs');
-
-      if (imgs.length === 0) {
-        mainImg.src = 'https://placehold.co/600x800/f7efe4/8b5e3c?text=Ruchita';
-      } else {
-        mainImg.src = imgs[0];
-      }
-      mainImg.alt = `${p.nameBn} (${p.nameEn}) — ${SLOT_LABELS[0]} — Ruchita Saree Aura`;
+      setupProductGallery(p, imgs);
 
       if (mainDiscount) {
         if (p.offerPrice && p.offerPrice < p.regPrice) {
@@ -421,44 +618,24 @@
         }
       }
 
-      if (imgs.length > 1) {
-        thumbsWrap.innerHTML = imgs.map((src, i) => {
-          const label = SLOT_LABELS[i] || 'Photo';
-          return `<button type="button" class="gallery-thumb ${i === 0 ? 'active' : ''}" data-thumb-idx="${i}" aria-label="View ${label}">
-            <img src="${escapeHtml(src)}" alt="${escapeHtml(p.nameEn)} ${label}" loading="lazy">
-          </button>`;
-        }).join('');
-        thumbsWrap.addEventListener('click', (e) => {
-          const btn = e.target.closest('.gallery-thumb');
-          if (!btn) return;
-          const idx = parseInt(btn.dataset.thumbIdx, 10);
-          if (isNaN(idx) || !imgs[idx]) return;
-          mainImg.src = imgs[idx];
-          mainBadge.textContent = SLOT_LABELS[idx] || 'Photo';
-          mainImg.alt = `${p.nameBn} (${p.nameEn}) — ${SLOT_LABELS[idx] || 'Photo'} — Ruchita Saree Aura`;
-          thumbsWrap.querySelectorAll('.gallery-thumb').forEach((b, k) => b.classList.toggle('active', k === idx));
-          trackEvent('product_image_view', { product_id: p.id, slot: SLOT_LABELS[idx] });
-        });
-      } else {
-        thumbsWrap.style.display = 'none';
-      }
-
       // Details
       document.getElementById('pdpCat').textContent = p.category || 'Saree';
       document.getElementById('pdpTitleBn').textContent = p.nameBn || '';
       document.getElementById('pdpTitleEn').textContent = p.nameEn || '';
       document.getElementById('pdpSku').textContent = p.sku || ('RUC-' + String(p.id).padStart(3, '0'));
 
+      const soldOut = [p.stock, p.availability].some(value => {
+        const status = String(value || '').trim().toLowerCase().split(/[\/#]/).pop().replace(/[_-]+/g, ' ').replace(/\s+/g, ' ');
+        return ['sold out', 'soldout', 'out of stock', 'outofstock', 'unavailable', 'not available'].includes(status);
+      });
       const stockEl = document.getElementById('pdpStock');
-      if (p.stock === 'Sold Out') {
-        stockEl.textContent = 'Sold Out';
-        stockEl.classList.remove('avail');
-        stockEl.classList.add('sold');
-      } else {
-        stockEl.textContent = 'Available';
-        stockEl.classList.remove('sold');
-        stockEl.classList.add('avail');
-      }
+      stockEl.textContent = soldOut ? 'Sold Out' : 'Available';
+      stockEl.classList.toggle('sold', soldOut);
+      stockEl.classList.toggle('avail', !soldOut);
+      [document.getElementById('btnWA'), document.getElementById('btnMsg')].forEach(button => {
+        button.disabled = soldOut;
+        button.setAttribute('aria-disabled', soldOut ? 'true' : 'false');
+      });
 
       const priceEl = document.getElementById('pdpPrice');
       if (p.offerPrice && p.offerPrice < p.regPrice) {
@@ -487,6 +664,7 @@
 
       // CTA handlers
       document.getElementById('btnWA').addEventListener('click', () => {
+        if (soldOut) return;
         const price = p.offerPrice && p.offerPrice < p.regPrice ? p.offerPrice : p.regPrice;
         const url = 'https://ruchitasaree.com/product.html?id=' + p.id;
         const msg = `আসসালামু আলাইকুম,\n\nআমি এই শাড়িটি অর্ডার করতে আগ্রহী:\n\n📿 পণ্য: ${p.nameBn}\n🔖 SKU: ${p.sku || ('RUC-' + String(p.id).padStart(3, '0'))}\n💰 দাম: ${formatPrice(price)}\n🔗 ${url}\n\nঅনুগ্রহ করে জানাবেন:\n• Available colors\n• Delivery details\n\nধন্যবাদ।`;
@@ -495,6 +673,7 @@
       });
 
       document.getElementById('btnMsg').addEventListener('click', () => {
+        if (soldOut) return;
         const price = p.offerPrice && p.offerPrice < p.regPrice ? p.offerPrice : p.regPrice;
         const messengerLink = new URL(MESSENGER_URL);
         messengerLink.searchParams.set('ref', p.sku || ('RUC-' + String(p.id).padStart(3, '0')));
