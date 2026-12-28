@@ -45,10 +45,13 @@ const PRODUCTS = [
     careBn: "শুধু ড্রাই ক্লিন। প্লাস্টিকের বদলে সুতি কাপড়ের থলেতে রাখুন।",
     images: [
       "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/rn-image_picker_lib_temp_4c5ec610-335a-4aed-99a4-dd336976084e.png?v=1792497395&width=1200",
-      "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/rn-image_picker_lib_temp_6f058c65-b361-4ef4-bc85-b7345587c959.jpg?v=1792500765&width=1200",
-      "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/rn-image_picker_lib_temp_dfca172c-64c2-4dcc-939a-5442dd99cdd0.jpg?v=1792500825&width=1200",
-      "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/rn-image_picker_lib_temp_25157c5b-75ab-43b9-a2b5-201c68e929f1.jpg?v=1792500709&width=1200"
-    ]
+      "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/rn-image_picker_lib_temp_25157c5b-75ab-43b9-a2b5-201c68e929f1.jpg?v=1792500709&width=1200",
+      "kashmiri-katan-deep-purple-cover%20(1).webp",
+      "kashmiri-katan-deep-purple-anchal%20(1).webp",
+      "kashmiri-katan-deep-purple-paar%20(1).webp",
+      "kashmiri-katan-deep-purple-blouse%20(1).webp"
+    ],
+    imageLabels: ["Magenta Cover", "Magenta Anchal", "Deep Purple Cover", "Deep Purple Anchal", "Deep Purple Paar", "Deep Purple Blouse"]
   },
   {
     id: 10, sku: "RUC-010",
@@ -100,13 +103,13 @@ const PRODUCTS = [
   },
   {
     id: 14, sku: "RUC-014",
-    nameBn: "কানি কাতান বর্ফি প্যাটার্ন – ইয়োলো টোন", nameEn: "Kani Katan Barfi Pattern – Yellow Tone",
+    nameBn: "কাশ্মীরী কানি কাতান, ইয়েলো বেজ", nameEn: "Kashmiri Kani Katan, Yellow Base",
     regPrice: 3200, offerPrice: null, stock: "Available", category: "Soft Silk & Katan",
     tags: ["Indian / Overseas", "Kashmiri Kani Katan", "Party", "Eid Collection", "Puja Collection"],
-    color: "Yellow Tone", fabric: "Kani Katan", weave: "Woven Kani — Barfi pattern",
+    origin: "Indian", color: "Yellow Base", fabric: "Kani Katan", weave: "Woven Kani — Barfi pattern",
     blousePiece: "Included", length: "—",
-    descBn: "কানি কাতান শাড়ি — বর্ফি প্যাটার্ন, ইয়োলো টোন। ব্লাউজ পিসসহ।",
-    descEn: "Kani Katan saree in yellow tone with Barfi pattern, with blouse piece.",
+    descBn: "কাশ্মীরী কানি কাতান শাড়ি — ইয়েলো বেজ, বর্ফি প্যাটার্ন। অরিজিন: ইন্ডিয়ান। ব্লাউজ পিসসহ।",
+    descEn: "Indian Kashmiri Kani Katan saree with yellow base and Barfi pattern, with blouse piece.",
     usageBn: "উৎসব, পার্টি ও দাওয়াতে মানানসই।",
     careBn: "ড্রাই ক্লিন করানোই নিরাপদ। উল্টোদিকে লো আয়রন করুন।",
     images: [
