@@ -246,6 +246,27 @@ footer a{color:#F7F0DD;text-decoration:none}
 .ruchita-topbar nav a{font-size:12px}
 .category-sticky{top:98px}
 }
+
+/* Mobile size fix v2 */
+@media(max-width:767px){
+.ruchita-topbar{padding:8px 14px 10px;row-gap:6px}
+.ruchita-topbar .home-logo .name{font-size:24px}
+.ruchita-topbar .home-logo .tagline{font-size:9px}
+.ruchita-topbar nav a{font-size:11.5px}
+.category-section{top:86px;padding:8px 0}
+.category-pill{font-size:12px;padding:7px 12px;min-height:36px}
+}
+
+/* Full width fix v3 */
+html,body{width:100%;margin:0;padding:0;overflow-x:hidden}
+.hero-wrap,.hero-frame{width:100%}
+.footer-bottom-bar{left:0;width:100%;transform:none}
+
+/* Full width fix v4 */
+.ruchita-topbar,footer,section{width:100%;max-width:none;box-sizing:border-box}
+.below-fold{contain-intrinsic-size:auto 600px}
+.category-section{top:92px}
+@media(max-width:767px){.category-section{top:86px}}
 </style>
 </head>
 <body class="antialiased">
