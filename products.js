@@ -23,9 +23,10 @@ const PRODUCTS = [
     usageBn: "উৎসব, পারিবারিক অনুষ্ঠান ও দাওয়াতে মানানসই।",
     careBn: "ড্রাই ক্লিন বা ঠান্ডা পানিতে নরম হাতে ধুয়ে ছায়ায় শুকান। উল্টোদিকে লো আয়রন করুন।",
     images: [
-      "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/rn-image_picker_lib_temp_2650a747-3c18-4601-b3e9-bbd3224698a3.jpg?v=1792500025&width=1200",
-      "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/rn-image_picker_lib_temp_5658da62-b227-4268-bd2c-9ea6d1fe2d3d.jpg?v=1792500053&width=1200",
-      "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/rn-image_picker_lib_temp_343e36d6-963a-4fa2-b9dc-f525543bfa24.jpg?v=1792500053&width=1200"
+      "tanabana-cover.jpg",
+      "tanabana-pallu.jpg",
+      "tanabana-border.jpg",
+      "tanabana-blouse.jpg.webp"
     ]
   },
   {
