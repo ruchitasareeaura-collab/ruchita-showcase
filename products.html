@@ -33,6 +33,7 @@
 
   <style>
     *{margin:0;padding:0;box-sizing:border-box}
+    @font-face{font-family:'Qayyum Smriti';src:url('fonts/QayyumSmritiUnicode.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
     body{font-family:'Hind Siliguri','Noto Serif Bengali',sans-serif;background:#fbf7f2;color:#2c2416;overflow-x:hidden}
     .font-en{font-family:'Inter',sans-serif}
     .font-bn{font-family:'Noto Serif Bengali','Hind Siliguri',serif;font-weight:600}
@@ -65,7 +66,7 @@
     /* Gallery */
     .gallery-col{position:relative}
     .gallery-main{position:relative;width:100%;aspect-ratio:4/5;background:#fff;overflow:hidden;box-shadow:0 10px 30px rgba(44,36,22,0.12);border:1px solid #e9e0d2}
-    .gallery-main img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity 0.3s ease}
+    .gallery-main img{width:100%;height:100%;object-fit:contain;object-position:top center;display:block;transition:opacity 0.3s ease}
     .gallery-main .img-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#f3ede6;color:#8c8275;font-family:'Inter',sans-serif;font-size:12px}
     .gallery-main .badge{position:absolute;top:12px;left:12px;z-index:5;background:rgba(255,255,255,0.95);color:#8b5e3c;font-family:'Inter',sans-serif;font-size:11px;font-weight:700;padding:5px 12px;border-radius:20px;letter-spacing:0.05em;text-transform:uppercase;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
     .gallery-main .discount-badge{position:absolute;top:12px;right:12px;z-index:5;background:#c94c8f;color:#fff;font-family:'Inter',sans-serif;font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px}
@@ -74,15 +75,15 @@
     .gallery-thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
     .gallery-thumbs::-webkit-scrollbar{display:none}
     .gallery-thumb{flex:0 0 auto;width:70px;height:88px;background:#fff;border:2px solid transparent;cursor:pointer;overflow:hidden;transition:all 0.25s ease;padding:0;position:relative}
-    .gallery-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .gallery-thumb img{width:100%;height:100%;object-fit:contain;object-position:top center;display:block}
     .gallery-thumb.active{border-color:#8b5e3c;box-shadow:0 4px 12px rgba(139,94,60,0.25)}
     .gallery-thumb:hover{transform:translateY(-2px)}
 
     /* Details column */
     .details-col{padding-top:4px}
     .cat-label{display:inline-block;background:#fdf1e3;color:#8b5e3c;font-family:'Inter',sans-serif;font-size:11px;font-weight:600;padding:4px 12px;border-radius:20px;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:10px}
-    .pdp-title-bn{font-family:'Noto Serif Bengali',serif;font-size:1.6rem;font-weight:700;color:#2c2416;line-height:1.3;margin-bottom:4px}
-    .pdp-title-en{font-family:'Playfair Display',serif;font-style:italic;font-size:0.92rem;color:#8c8275;margin-bottom:12px}
+    .pdp-title-bn{font-family:'Qayyum Smriti','Noto Serif Bengali','Hind Siliguri',serif;font-size:14px;font-weight:400;color:#B91C1C;line-height:1.4;margin-bottom:12px}
+    .pdp-title-en{font-family:'Playfair Display',serif;font-size:18px;font-weight:600;color:#2c2416;line-height:1.3;margin-bottom:2px}
 
     .meta-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid #ede3d3}
     .sku-pill{font-family:'Inter',sans-serif;font-size:11px;font-weight:600;background:#f4ede1;color:#5c4a3a;padding:4px 10px;border-radius:20px}
@@ -94,6 +95,8 @@
     .price-now{font-family:'Inter',sans-serif;font-size:1.75rem;font-weight:700;color:#8b5e3c}
     .price-was{font-family:'Inter',sans-serif;font-size:1rem;color:#a8a196;text-decoration:line-through}
     .price-save{font-family:'Inter',sans-serif;font-size:12px;font-weight:700;color:#c94c8f;background:#fef0f5;padding:3px 10px;border-radius:20px}
+    .price-current{display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1.2}
+    .price-bn{font-family:'Qayyum Smriti','Noto Serif Bengali','Hind Siliguri',serif;font-size:14px;font-weight:400;color:#B91C1C;line-height:1.3}
 
     .desc-bn{font-size:0.95rem;line-height:1.75;color:#3f352a;margin-bottom:6px}
     .desc-en{font-family:'Playfair Display',serif;font-style:italic;font-size:0.86rem;color:#8c8275;line-height:1.6;margin-bottom:16px}
@@ -139,8 +142,8 @@
     .related-card .rc-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease}
     .related-card:hover .rc-img img{transform:scale(1.05)}
     .related-card .rc-body{padding:10px 12px 14px}
-    .related-card .rc-bn{font-family:'Noto Serif Bengali',serif;font-size:0.86rem;font-weight:700;color:#2c2416;line-height:1.3;margin-bottom:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-    .related-card .rc-en{font-family:'Playfair Display',serif;font-style:italic;font-size:0.72rem;color:#8c8275;margin-bottom:8px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+    .related-card .rc-bn{font-family:'Qayyum Smriti','Noto Serif Bengali','Hind Siliguri',serif;font-size:14px;font-weight:400;color:#B91C1C;line-height:1.3;margin-bottom:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .related-card .rc-en{font-family:'Playfair Display',serif;font-size:18px;font-weight:600;color:#2c2416;line-height:1.3;margin-bottom:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
     .related-card .rc-price{font-family:'Inter',sans-serif;font-size:0.92rem;font-weight:700;color:#8b5e3c}
 
     /* Not found */
@@ -164,8 +167,6 @@
     @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
 
     @media(max-width:480px){
-      .pdp-title-bn{font-size:1.28rem}
-      .pdp-title-en{font-size:0.82rem}
       .price-now{font-size:1.45rem}
       .cta-btn{padding:12px 14px;font-size:0.84rem;min-width:120px}
       .trust-item{font-size:9px}
@@ -227,8 +228,8 @@
       <!-- Details -->
       <div class="details-col">
         <span class="cat-label" id="pdpCat"></span>
-        <h1 class="pdp-title-bn" id="pdpTitleBn"></h1>
-        <p class="pdp-title-en" id="pdpTitleEn"></p>
+        <h1 class="pdp-title-en" id="pdpTitleEn"></h1>
+        <p class="pdp-title-bn" id="pdpTitleBn"></p>
 
         <div class="meta-row">
           <span class="sku-pill">SKU: <strong id="pdpSku"></strong></span>
@@ -315,6 +316,9 @@
 
     function formatPrice(n) {
       return "৳ " + Number(n || 0).toLocaleString("en-IN");
+    }
+    function formatPriceBn(n) {
+      return Number(n || 0).toLocaleString("bn-BD") + " টাকা";
     }
     function escapeHtml(str) {
       return String(str == null ? "" : str)
@@ -459,12 +463,12 @@
       const priceEl = document.getElementById('pdpPrice');
       if (p.offerPrice && p.offerPrice < p.regPrice) {
         priceEl.innerHTML = `
-          <span class="price-now">${formatPrice(p.offerPrice)}</span>
+          <span class="price-current"><span class="price-now">${formatPrice(p.offerPrice)}</span><span class="price-bn">${formatPriceBn(p.offerPrice)}</span></span>
           <span class="price-was">${formatPrice(p.regPrice)}</span>
           <span class="price-save">Save ${formatPrice(p.regPrice - p.offerPrice)}</span>
         `;
       } else {
-        priceEl.innerHTML = `<span class="price-now">${formatPrice(p.regPrice)}</span>`;
+        priceEl.innerHTML = `<span class="price-current"><span class="price-now">${formatPrice(p.regPrice)}</span><span class="price-bn">${formatPriceBn(p.regPrice)}</span></span>`;
       }
 
       document.getElementById('pdpDescBn').textContent = p.descBn || '';
@@ -521,9 +525,9 @@
         return `<a class="related-card" href="product.html?id=${x.id}">
           <div class="rc-img"><img src="${escapeHtml(img)}" alt="${escapeHtml(x.nameEn)}" loading="lazy"></div>
           <div class="rc-body">
-            <div class="rc-bn">${escapeHtml(x.nameBn)}</div>
             <div class="rc-en">${escapeHtml(x.nameEn)}</div>
-            <div class="rc-price">${formatPrice(price)}</div>
+            <div class="rc-bn">${escapeHtml(x.nameBn)}</div>
+            <div class="price-current"><div class="rc-price">${formatPrice(price)}</div><div class="price-bn">${formatPriceBn(price)}</div></div>
           </div>
         </a>`;
       }).join('');

@@ -12,6 +12,7 @@ const PRODUCTS = [
     offerPrice: 2925,
     stock: "Available",
     category: "Soft Silk & Katan",
+    tags: ["Party", "Puja Collection"],
     color: "Purple / Amboradory",
     fabric: "Soft Silk Katan",
     weave: "Powerloom / Soft Katan weave",
@@ -22,9 +23,10 @@ const PRODUCTS = [
     usageBn: "উৎসব, পারিবারিক অনুষ্ঠান ও দাওয়াতে মানানসই।",
     careBn: "ড্রাই ক্লিন বা ঠান্ডা পানিতে নরম হাতে ধুয়ে ছায়ায় শুকান। উল্টোদিকে লো আয়রন করুন।",
     images: [
-      "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/rn-image_picker_lib_temp_2650a747-3c18-4601-b3e9-bbd3224698a3.jpg?v=1792500025&width=1200",
-      "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/rn-image_picker_lib_temp_5658da62-b227-4268-bd2c-9ea6d1fe2d3d.jpg?v=1792500053&width=1200",
-      "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/rn-image_picker_lib_temp_343e36d6-963a-4fa2-b9dc-f525543bfa24.jpg?v=1792500053&width=1200"
+      "tanabana-cover.jpg",
+      "tanabana-pallu.jpg",
+      "tanabana-border.jpg",
+      "tanabana-blouse.jpg.webp"
     ]
   },
   {
@@ -36,6 +38,7 @@ const PRODUCTS = [
     offerPrice: null,
     stock: "Available",
     category: "Soft Silk & Katan",
+    tags: ["Party", "Puja Collection"],
     color: "Multicolor",
     fabric: "Kani Katan Soft Silk",
     weave: "Woven Kani motif",
@@ -61,6 +64,7 @@ const PRODUCTS = [
     offerPrice: 2565,
     stock: "Available",
     category: "Soft Silk & Katan",
+    tags: ["Indian / Overseas", "Kashmiri Kani Katan", "Party", "Puja Collection"],
     color: "Magenta / Deep Purple",
     fabric: "Pure Katan material",
     weave: "Meenakari work",
@@ -86,6 +90,7 @@ const PRODUCTS = [
     offerPrice: null,
     stock: "Available",
     category: "Masru Satin Silk",
+    tags: ["Party", "Eid Collection"],
     color: "Firoja (Turquoise)",
     fabric: "Masru Satin Silk",
     weave: "Buti body, Paisley anchal-border",
@@ -108,6 +113,7 @@ const PRODUCTS = [
     offerPrice: null,
     stock: "Available",
     category: "Assam Silk",
+    tags: ["Indian / Overseas", "Party", "Eid Collection", "Puja Collection"],
     color: "Rose Pink",
     fabric: "Assam Silk",
     weave: "Woven",
@@ -118,7 +124,10 @@ const PRODUCTS = [
     usageBn: "দৈনন্দিন, অফিস ও হালকা অনুষ্ঠানে আরামদায়ক।",
     careBn: "ড্রাই ক্লিন বা ঠান্ডা পানিতে নরম হাতে ধোয়া। ছায়ায় শুকান।",
     images: [
-      "https://placehold.co/600x800/e91e63/FFF?text=Assam+Rose+Pink"
+      "assam-cover.png",
+      "assam-pallu.png",
+      "assam-border.png",
+      "assam-blouse.png"
     ]
   },
   {
@@ -130,6 +139,7 @@ const PRODUCTS = [
     offerPrice: null,
     stock: "Available",
     category: "Assam Silk",
+    tags: ["Indian / Overseas", "Party", "Eid Collection"],
     color: "Lavender Blue",
     fabric: "Assam Silk",
     weave: "Woven",
@@ -140,7 +150,62 @@ const PRODUCTS = [
     usageBn: "দৈনন্দিন ও দিনের অনুষ্ঠানে ফ্রেশ লুকের জন্য।",
     careBn: "ঠান্ডা পানিতে নরম হাতে ধুয়ে ছায়ায় শুকান। লো আয়রন।",
     images: [
-      "https://placehold.co/600x800/9fa8da/FFF?text=Assam+Lavender+Blue"
+      "lavender-cover.png",
+      "lavender-pallu.png",
+      "lavender-border.png",
+      "lavender-blouse.png"
+    ]
+  },
+  {
+    id: 13,
+    sku: "RUC-013",
+    nameBn: "আসাম সিল্ক – মিন্ট",
+    nameEn: "Assam Silk – Mint",
+    regPrice: 2050,
+    offerPrice: null,
+    stock: "Sold Out",
+    category: "Assam Silk",
+    tags: ["Indian / Overseas", "Party", "Eid Collection"],
+    color: "Mint",
+    fabric: "Assam Silk",
+    weave: "Woven",
+    blousePiece: "Included (unstitched)",
+    length: "5.5 Meter approx.",
+    descBn: "মিন্ট রঙের আসাম সিল্ক শাড়ি।",
+    descEn: "Assam Silk saree in Mint colour.",
+    usageBn: "দৈনন্দিন ও দিনের অনুষ্ঠানে ফ্রেশ লুকের জন্য।",
+    careBn: "ঠান্ডা পানিতে নরম হাতে ধুয়ে ছায়ায় শুকান। লো আয়রন।",
+    images: [
+      "assam-silk-mint-cover.webp",
+      "assam-silk-mint-pallu.webp",
+      "assam-silk-mint-border.webp",
+      "assam-silk-mint-blouse.webp"
+    ]
+  },
+  {
+    id: 14,
+    sku: "RUC-014",
+    nameBn: "কানি কাতান বর্ফি প্যাটার্ন – ইয়োলো টোন",
+    nameEn: "Kani Katan Barfi Pattern – Yellow Tone",
+    regPrice: 3200,
+    offerPrice: null,
+    stock: "Available",
+    category: "Soft Silk & Katan",
+    tags: ["Indian / Overseas", "Kashmiri Kani Katan", "Party", "Eid Collection", "Puja Collection"],
+    color: "Yellow Tone",
+    fabric: "Kani Katan",
+    weave: "Woven Kani — Barfi pattern",
+    blousePiece: "Included",
+    length: "—",
+    descBn: "কানি কাতান শাড়ি — বর্ফি প্যাটার্ন, ইয়োলো টোন। ব্লাউজ পিসসহ।",
+    descEn: "Kani Katan saree in yellow tone with Barfi pattern, with blouse piece.",
+    usageBn: "উৎসব, পার্টি ও দাওয়াতে মানানসই।",
+    careBn: "ড্রাই ক্লিন করানোই নিরাপদ। উল্টোদিকে লো আয়রন করুন।",
+    images: [
+      "Meta_AI_kani-katan-barfi-yellow-cover-final5_20261228_032936.webp",
+      "Meta_AI_kani-katan-barfi-yellow-pallu-final5_20261228_032939.webp",
+      "Meta_AI_kani-katan-barfi-yellow-border-final5_20261228_032942.webp",
+      "Meta_AI_kani-katan-barfi-yellow-blouse-final5_20261228_032945.webp"
     ]
   },
   {
@@ -152,6 +217,7 @@ const PRODUCTS = [
     offerPrice: 1845,
     stock: "Available",
     category: "Soft Silk & Katan",
+    tags: ["Eid Collection"],
     color: "Lavender",
     fabric: "Soft Katan Silk",
     weave: "Soft plain weave",
@@ -174,6 +240,7 @@ const PRODUCTS = [
     offerPrice: null,
     stock: "Available",
     category: "Dhakai Jamdani",
+    tags: ["Eid Collection", "Puja Collection"],
     color: "Blue",
     fabric: "Handloom Cotton Mixed",
     weave: "Dhakai Jamdani handloom",
@@ -196,6 +263,7 @@ const PRODUCTS = [
     offerPrice: 1665,
     stock: "Available",
     category: "Soft Silk & Katan",
+    tags: ["Puja Collection"],
     color: "White with Red Border",
     fabric: "Crepe Silk",
     weave: "Crepe Silk",
@@ -218,6 +286,7 @@ const PRODUCTS = [
     offerPrice: null,
     stock: "Available",
     category: "Tangail Half Silk Buti",
+    tags: ["Eid Collection"],
     color: "As per image",
     fabric: "Half Silk (Mixed Cotton)",
     weave: "Handloom Buti design",
@@ -250,7 +319,10 @@ const PRODUCTS = [
     usageBn: "দৈনন্দিন, অফিস ও পারিবারিক আয়োজনে।",
     careBn: "ড্রাই ক্লিন বা ঠান্ডা পানিতে নরম হাতে ধোয়া।",
     images: [
-      "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/rn-image_picker_lib_temp_5489f30b-e95d-4b6f-a24d-12e7c4a52a7f.png?v=1792501228&width=1200"
+      "monipuri-brown-cover.jpg",
+      "monipuri-brown-pallu.jpg",
+      "monipuri-brown-border.jpg",
+      "monipuri-brown-blouse.jpg"
     ]
   },
   {
