@@ -46,10 +46,10 @@ const PRODUCTS = [
     images: [
       "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/rn-image_picker_lib_temp_4c5ec610-335a-4aed-99a4-dd336976084e.png?v=1792497395&width=1200",
       "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/rn-image_picker_lib_temp_25157c5b-75ab-43b9-a2b5-201c68e929f1.jpg?v=1792500709&width=1200",
-      "kashmiri-katan-deep-purple-cover%20(1).webp",
-      "kashmiri-katan-deep-purple-anchal%20(1).webp",
-      "kashmiri-katan-deep-purple-paar%20(1).webp",
-      "kashmiri-katan-deep-purple-blouse%20(1).webp"
+      "kashmiri-katan-deep-purple-cover.webp",
+      "kashmiri-katan-deep-purple-anchal.webp",
+      "kashmiri-katan-deep-purple-paar.webp",
+      "kashmiri-katan-deep-purple-blouse.webp"
     ],
     imageLabels: ["Magenta Cover", "Magenta Anchal", "Deep Purple Cover", "Deep Purple Anchal", "Deep Purple Paar", "Deep Purple Blouse"]
   },
