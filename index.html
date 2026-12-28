@@ -142,17 +142,20 @@ body{font-family:'Hind Siliguri','Noto Serif Bengali',sans-serif;background:#fbf
 .ruchita-topbar nav{position:absolute;left:50%;right:28px;top:50%;transform:translateY(-50%);display:flex;justify-content:space-between;align-items:center;white-space:nowrap}
 .ruchita-topbar nav a{color:#F7F0DD;text-decoration:none;font-size:16px;font-weight:600}
 @media(max-width:767px){
-.ruchita-topbar{min-height:76px;padding:8px 16px}
-.ruchita-topbar .home-logo .name{font-size:31px}
-.ruchita-topbar .home-logo .tagline{font-size:13px}
-.ruchita-topbar nav{left:auto;right:16px;gap:16px;justify-content:flex-end}
-.ruchita-topbar nav a{font-size:13px}}
-@media(max-width:480px){
-.ruchita-topbar{padding:8px 12px}
-.ruchita-topbar .home-logo .name{font-size:26px}
-.ruchita-topbar .home-logo .tagline{font-size:11px}
-.ruchita-topbar nav{right:12px;gap:10px}
-.ruchita-topbar nav a{font-size:12px}}
+.ruchita-topbar{min-height:76px;padding:8px 12px}
+.ruchita-topbar .home-logo{max-width:48vw;white-space:normal}
+.ruchita-topbar .home-logo .name{font-size:25px}
+.ruchita-topbar .home-logo .tagline{font-size:10.5px;white-space:normal;line-height:1.25}
+.ruchita-topbar nav{left:auto;right:12px;gap:9px;justify-content:flex-end}
+.ruchita-topbar nav a{font-size:11.5px}
+.fav-header-btn{padding:3px 4px;font-size:15px}
+.category-pill{font-size:12.5px;padding:8px 13px;min-height:40px}
+.product-name-en{font-size:15px}
+.product-name-bn{font-size:12.5px}
+.jelly-btn{font-size:12px;padding:10px 6px}
+#reviews .grid{grid-template-columns:1fr!important}
+footer .grid{grid-template-columns:1fr!important}
+.hero-frame{width:100%;aspect-ratio:2096/1184}}
 </style>
 </head>
 <body class="antialiased">
@@ -217,9 +220,9 @@ const SITE_URL="https://ruchitasaree.com/";
 <button type="button" class="category-pill puja" data-category="Puja Collection">Festival 🪔</button>
 </div>
 </section>
-<section id="collection" class="max-w-7xl mx-auto px-8 sm:px-4 py-7 sm:py-9">
+<section id="collection" class="max-w-7xl mx-auto px-3.5 sm:px-4 py-7 sm:py-9">
 <p class="text-xs text-center text-stone-400 font-serif tracking-[0.2em] uppercase mb-7">Our Collection • Price: High → Low</p>
-<div id="productShowcase" class="grid grid-cols-2 lg:grid-cols-3 gap-9 sm:gap-8"></div>
+<div id="productShowcase" class="grid grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-6 sm:gap-8"></div>
 <div id="noProducts" class="hidden text-center py-16 text-stone-400">
 <i class="fas fa-box-open text-3xl mb-2"></i>
 <p class="text-sm font-en mb-4">No products found in this category.</p>
@@ -272,7 +275,7 @@ const SITE_URL="https://ruchitasaree.com/";
 <h4 class="text-amber-300 font-bold text-[20px] mb-0.5 font-en">Contact</h4>
 <p class="footer-title-bn mb-2">যোগাযোগ</p>
 <ul class="space-y-1.5 text-base leading-[1.7] text-stone-300">
-<li><i class="fab fa-whatsapp mr-1.5"></i> +880 1885-092595</li>
+<li><i class="fab fa-【entity-whatsapp¦canonical_name=WhatsApp】 mr-1.5"></i> +880 1885-092595</li>
 <li><i class="fas fa-envelope mr-1.5"></i> info@ruchitasaree.com</li>
 </ul>
 </div>
@@ -323,7 +326,7 @@ const SITE_URL="https://ruchitasaree.com/";
 </div>
 <div id="favList" class="fav-panel-body"></div>
 <div class="fav-panel-footer">
-<button type="button" id="favOrderBtn" onclick="orderAllFavorites()" class="fav-order-btn" disabled><i class="fab fa-【entity-whatsapp¦canonical_name=WhatsApp】"></i> Order All via 【entity-WhatsApp¦canonical_name=WhatsApp】</button>
+<button type="button" id="favOrderBtn" onclick="orderAllFavorites()" class="fav-order-btn" disabled><i class="fab fa-whatsapp"></i> Order All via WhatsApp</button>
 </div>
 </aside>
 <div id="lightbox" class="fixed inset-0 z-[100] bg-black/95 hidden items-center justify-center p-3" onclick="closeLightbox()">
@@ -405,7 +408,7 @@ ${stackHTML}${soldOutPatch}
 <div class="card-dots">${dotsHTML}</div>
 <img src="watermark-card.png" class="watermark-logo" alt="Ruchita Saree Aura Watermark" onerror="this.style.display='none'">
 </div>
-<div class="p-4 sm:p-5 flex flex-col flex-grow">
+<div class="p-3 sm:p-5 flex flex-col flex-grow">
 <div class="flex items-start justify-between gap-2">
 <div class="flex-1 min-w-0">
 <h3 class="product-name-en text-stone-800 leading-tight">${escapeHtml(p.nameEn)}</h3>
@@ -417,7 +420,7 @@ ${stackHTML}${soldOutPatch}
 <div class="mt-auto pt-4">${priceHTML}</div>
 <div class="flex gap-2 mt-4">
 <button type="button" data-action="order-wa" data-product="${p.id}" ${orderDisabled} class="jelly-btn wa-btn text-white py-3 px-4 text-sm font-semibold flex-1"><i class="fab fa-whatsapp"></i> Order Now</button>
-<button type="button" data-action="order-msg" data-product="${p.id}" ${orderDisabled} class="jelly-btn msg-btn text-white py-3 px-4 text-sm font-semibold flex-1"><i class="fab fa-facebook-messenger"></i> 【entity-Messenger¦canonical_name=Messenger】</button>
+<button type="button" data-action="order-msg" data-product="${p.id}" ${orderDisabled} class="jelly-btn msg-btn text-white py-3 px-4 text-sm font-semibold flex-1"><i class="fab fa-facebook-messenger"></i> Messenger</button>
 </div>
 </div>`;
 pg.appendChild(c);
