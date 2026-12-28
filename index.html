@@ -218,6 +218,34 @@ footer>div:first-child{max-width:1024px;margin:0 auto 24px;display:grid;grid-tem
 .order-row{gap:6px}
 .order-row .jelly-btn{font-size:11px;padding:9px 4px;white-space:nowrap}
 }
+
+/* Header + fallback fix */
+.text-center{text-align:center}
+#reviews h2{font-size:24px;color:#292524}
+#reviews .grid>div{background:#fff;border:1px solid #e7e5e4;border-radius:16px;padding:20px;box-shadow:0 1px 2px rgba(0,0,0,.05);color:#44403c;font-size:14px;line-height:1.6}
+#reviews a{color:#8b5e3c;font-weight:600}
+footer{color:#e7e5e4}
+footer h4{color:#fcd34d;font-size:20px}
+footer p,footer li{color:#d6d3d1;font-size:16px;line-height:1.7}
+footer ul{list-style:none}
+footer a{color:#F7F0DD;text-decoration:none}
+.footer-bottom-bar a{color:#F7F0DD}
+@media(max-width:1100px){
+.ruchita-topbar{flex-wrap:wrap;min-height:0;padding:10px 14px 12px;row-gap:8px}
+.ruchita-topbar .home-logo{max-width:none;flex:1 1 auto}
+.ruchita-topbar .home-logo .name{font-size:30px}
+.ruchita-topbar .home-logo .tagline{font-size:11px;white-space:nowrap}
+.ruchita-topbar nav{position:static;transform:none;order:3;flex:1 1 100%;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ruchita-topbar nav a{font-size:13px}
+.fav-header-btn{font-size:16px;padding:3px 4px}
+.category-sticky{top:104px}
+}
+@media(max-width:480px){
+.ruchita-topbar .home-logo .name{font-size:26px}
+.ruchita-topbar .home-logo .tagline{font-size:9.5px}
+.ruchita-topbar nav a{font-size:12px}
+.category-sticky{top:98px}
+}
 </style>
 </head>
 <body class="antialiased">
