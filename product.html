@@ -66,7 +66,7 @@
     /* Gallery */
     .gallery-col{position:relative}
     .gallery-main{position:relative;width:100%;aspect-ratio:4/5;background:#fff;overflow:hidden;box-shadow:0 10px 30px rgba(44,36,22,0.12);border:1px solid #e9e0d2}
-    .gallery-main::before{content:'';position:absolute;inset:0;background-image:var(--gallery-bg);background-size:cover;background-position:center;filter:blur(24px);transform:scale(1.15);opacity:.5}.gallery-main img.fill{object-fit:cover;object-position:right center}.gallery-main img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;object-position:center;display:block;transition:opacity 0.3s ease}
+    .gallery-main img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:opacity 0.3s ease}
     .sold-out-patch{position:absolute;top:0;left:0;z-index:40;width:clamp(78px,34%,138px);aspect-ratio:1;overflow:hidden;clip-path:polygon(0 0,100% 0,0 100%);background:#FACC15;pointer-events:none}
     .sold-out-patch::after{content:"";position:absolute;left:-22.5%;top:48%;width:145%;height:3px;background:#26362D;transform:rotate(-45deg)}
     .sold-out-patch-label{position:absolute;left:-22.5%;top:29%;width:145%;color:#26362D;font:900 clamp(10px,2.6vw,12px)/1 'Inter',sans-serif;letter-spacing:.035em;text-align:center;white-space:nowrap;transform:rotate(-45deg)}
@@ -78,8 +78,8 @@
 
     .gallery-thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
     .gallery-thumbs::-webkit-scrollbar{display:none}
-    .gallery-thumb{flex:0 0 auto;width:76px;height:76px;background:#fff;border:2px solid transparent;cursor:pointer;overflow:hidden;transition:all 0.25s ease;padding:0;position:relative}
-    .gallery-thumb img{width:100%;height:100%;object-fit:contain;object-position:center;display:block}
+    .gallery-thumb{flex:0 0 auto;width:70px;height:88px;background:#fff;border:2px solid transparent;cursor:pointer;overflow:hidden;transition:all 0.25s ease;padding:0;position:relative}
+    .gallery-thumb img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
     .gallery-thumb.active{border-color:#8b5e3c;box-shadow:0 4px 12px rgba(139,94,60,0.25)}
     .gallery-thumb:hover{transform:translateY(-2px)}
 
@@ -188,7 +188,7 @@
       .price-now{font-size:1.45rem}
       .cta-btn{padding:12px 14px;font-size:0.84rem;min-width:120px}
       .trust-item{font-size:9px}
-      .gallery-thumb{width:64px;height:64px}
+      .gallery-thumb{width:58px;height:74px}
       .spec-table td{padding:8px 12px;font-size:0.82rem}
     }
   </style>
@@ -238,6 +238,7 @@
           <span class="badge" id="mainBadge">Model Cover</span>
           <span class="discount-badge" id="mainDiscount" style="display:none"></span>
           <img id="mainImg" alt="" loading="eager">
+          <img src="watermark.png" class="watermark" alt="" onerror="this.style.display='none'">
           <div class="sold-out-patch" id="pdpSoldOutPatch" aria-hidden="true" hidden><span class="sold-out-patch-label">SOLD OUT</span></div>
         </div>
         <div class="gallery-thumbs" id="galleryThumbs"></div>
@@ -291,7 +292,6 @@
             <tr><td>Blouse Piece</td><td id="spBlouse"></td></tr>
             <tr><td>Length</td><td id="spLength"></td></tr>
             <tr><td>Color</td><td id="spColor"></td></tr>
-            <tr id="spOriginRow" style="display:none"><td>Origin</td><td id="spOrigin"></td></tr>
           </table>
         </div>
 
@@ -333,14 +333,14 @@
   </footer>
 
   <!-- Load products database -->
-  <script src="products.js?v=2817"></script>
+  <script src="products.js"></script>
 
   <script>
     const WHATSAPP_NUMBER = "8801885092595";
     const MESSENGER_URL = "https://m.me/ruchitasareeaura";
     const SITE_URL = "https://ruchitasaree.com/";
 
-    const SLOT_LABELS = ["Model Cover", "Anchal", "Paar / Border", "Blouse"];
+    const SLOT_LABELS = ["Model Cover", "Anchal", "Paar / Border", "Fabric Close-up"];
 
     function formatPrice(n) {
       return "৳ " + Number(n || 0).toLocaleString("en-IN");
@@ -406,7 +406,6 @@
         activeIndex = ((index % imgs.length) + imgs.length) % imgs.length;
         const label = SLOT_LABELS[activeIndex] || 'Photo';
         mainImg.src = imgs[activeIndex];
-        mainImg.parentElement.style.setProperty('--gallery-bg', `url("${imgs[activeIndex]}")`); mainImg.onload=()=>mainImg.classList.toggle('fill', mainImg.naturalWidth>=mainImg.naturalHeight); if(mainImg.complete&&mainImg.naturalWidth)mainImg.onload();
         mainBadge.textContent = label;
         mainImg.alt = `${p.nameBn} (${p.nameEn}) — ${label} — Ruchita Saree Aura`;
         thumbsWrap.querySelectorAll('.gallery-thumb').forEach((button, i) => button.classList.toggle('active', i === activeIndex));
@@ -663,8 +662,6 @@
       document.getElementById('spBlouse').textContent = p.blousePiece || '—';
       document.getElementById('spLength').textContent = p.length || '—';
       document.getElementById('spColor').textContent = p.color || '—';
-      document.getElementById('spOrigin').textContent = p.origin || '';
-      document.getElementById('spOriginRow').style.display = p.origin ? '' : 'none';
 
       // Usage + Care
       document.getElementById('pdpUsage').textContent = p.usageBn || 'সব অনুষ্ঠানে মানানসই।';
