@@ -63,7 +63,7 @@ const PRODUCTS = [
     offerPrice: 2565,
     stock: "Available",
     category: "Soft Silk & Katan",
-    tags: ["Party", "Puja Collection"],
+    tags: ["Indian / Overseas", "Kashmiri Kani Katan", "Party", "Puja Collection"],
     color: "Magenta / Deep Purple",
     fabric: "Pure Katan material",
     weave: "Meenakari work",
@@ -112,7 +112,7 @@ const PRODUCTS = [
     offerPrice: null,
     stock: "Available",
     category: "Assam Silk",
-    tags: ["Party", "Eid Collection", "Puja Collection"],
+    tags: ["Indian / Overseas", "Party", "Eid Collection", "Puja Collection"],
     color: "Rose Pink",
     fabric: "Assam Silk",
     weave: "Woven",
@@ -138,7 +138,7 @@ const PRODUCTS = [
     offerPrice: null,
     stock: "Available",
     category: "Assam Silk",
-    tags: ["Party", "Eid Collection"],
+    tags: ["Indian / Overseas", "Party", "Eid Collection"],
     color: "Lavender Blue",
     fabric: "Assam Silk",
     weave: "Woven",
@@ -164,7 +164,7 @@ const PRODUCTS = [
     offerPrice: null,
     stock: "Sold Out",
     category: "Assam Silk",
-    tags: ["Party", "Eid Collection"],
+    tags: ["Indian / Overseas", "Party", "Eid Collection"],
     color: "Mint",
     fabric: "Assam Silk",
     weave: "Woven",
@@ -179,6 +179,32 @@ const PRODUCTS = [
       "assam-silk-mint-pallu.webp",
       "assam-silk-mint-border.webp",
       "assam-silk-mint-blouse.webp"
+    ]
+  },
+  {
+    id: 14,
+    sku: "RUC-014",
+    nameBn: "কানি কাতান বর্ফি প্যাটার্ন – ইয়োলো টোন",
+    nameEn: "Kani Katan Barfi Pattern – Yellow Tone",
+    regPrice: 3200,
+    offerPrice: null,
+    stock: "Available",
+    category: "Soft Silk & Katan",
+    tags: ["Indian / Overseas", "Kashmiri Kani Katan", "Party", "Eid Collection", "Puja Collection"],
+    color: "Yellow Tone",
+    fabric: "Kani Katan",
+    weave: "Woven Kani — Barfi pattern",
+    blousePiece: "Included",
+    length: "—",
+    descBn: "কানি কাতান শাড়ি — বর্ফি প্যাটার্ন, ইয়োলো টোন। ব্লাউজ পিসসহ।",
+    descEn: "Kani Katan saree in yellow tone with Barfi pattern, with blouse piece.",
+    usageBn: "উৎসব, পার্টি ও দাওয়াতে মানানসই।",
+    careBn: "ড্রাই ক্লিন করানোই নিরাপদ। উল্টোদিকে লো আয়রন করুন।",
+    images: [
+      "Meta_AI_kani-katan-barfi-yellow-cover-final5_20261228_032936.webp",
+      "Meta_AI_kani-katan-barfi-yellow-pallu-final5_20261228_032939.webp",
+      "Meta_AI_kani-katan-barfi-yellow-border-final5_20261228_032942.webp",
+      "Meta_AI_kani-katan-barfi-yellow-blouse-final5_20261228_032945.webp"
     ]
   },
   {
@@ -292,7 +318,10 @@ const PRODUCTS = [
     usageBn: "দৈনন্দিন, অফিস ও পারিবারিক আয়োজনে।",
     careBn: "ড্রাই ক্লিন বা ঠান্ডা পানিতে নরম হাতে ধোয়া।",
     images: [
-      "https://cdn.shopify.com/s/files/1/0769/7088/5257/files/rn-image_picker_lib_temp_5489f30b-e95d-4b6f-a24d-12e7c4a52a7f.png?v=1792501228&width=1200"
+      "monipuri-brown-cover.jpg",
+      "monipuri-brown-pallu.jpg",
+      "monipuri-brown-border.jpg",
+      "monipuri-brown-blouse.jpg"
     ]
   },
   {
