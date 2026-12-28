@@ -291,6 +291,7 @@
             <tr><td>Blouse Piece</td><td id="spBlouse"></td></tr>
             <tr><td>Length</td><td id="spLength"></td></tr>
             <tr><td>Color</td><td id="spColor"></td></tr>
+            <tr id="spOriginRow" style="display:none"><td>Origin</td><td id="spOrigin"></td></tr>
           </table>
         </div>
 
@@ -332,7 +333,7 @@
   </footer>
 
   <!-- Load products database -->
-  <script src="products.js?v=2812"></script>
+  <script src="products.js?v=2817"></script>
 
   <script>
     const WHATSAPP_NUMBER = "8801885092595";
@@ -662,6 +663,8 @@
       document.getElementById('spBlouse').textContent = p.blousePiece || '—';
       document.getElementById('spLength').textContent = p.length || '—';
       document.getElementById('spColor').textContent = p.color || '—';
+      document.getElementById('spOrigin').textContent = p.origin || '';
+      document.getElementById('spOriginRow').style.display = p.origin ? '' : 'none';
 
       // Usage + Care
       document.getElementById('pdpUsage').textContent = p.usageBn || 'সব অনুষ্ঠানে মানানসই।';

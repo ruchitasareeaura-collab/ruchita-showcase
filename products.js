@@ -100,13 +100,13 @@ const PRODUCTS = [
   },
   {
     id: 14, sku: "RUC-014",
-    nameBn: "কানি কাতান বর্ফি প্যাটার্ন – ইয়োলো টোন", nameEn: "Kani Katan Barfi Pattern – Yellow Tone",
+    nameBn: "কাশ্মীরী কানি কাতান, ইয়েলো বেজ", nameEn: "Kashmiri Kani Katan, Yellow Base",
     regPrice: 3200, offerPrice: null, stock: "Available", category: "Soft Silk & Katan",
     tags: ["Indian / Overseas", "Kashmiri Kani Katan", "Party", "Eid Collection", "Puja Collection"],
-    color: "Yellow Tone", fabric: "Kani Katan", weave: "Woven Kani — Barfi pattern",
+    origin: "Indian", color: "Yellow Base", fabric: "Kani Katan", weave: "Woven Kani — Barfi pattern",
     blousePiece: "Included", length: "—",
-    descBn: "কানি কাতান শাড়ি — বর্ফি প্যাটার্ন, ইয়োলো টোন। ব্লাউজ পিসসহ।",
-    descEn: "Kani Katan saree in yellow tone with Barfi pattern, with blouse piece.",
+    descBn: "কাশ্মীরী কানি কাতান শাড়ি — ইয়েলো বেজ, বর্ফি প্যাটার্ন। অরিজিন: ইন্ডিয়ান। ব্লাউজ পিসসহ।",
+    descEn: "Indian Kashmiri Kani Katan saree with yellow base and Barfi pattern, with blouse piece.",
     usageBn: "উৎসব, পার্টি ও দাওয়াতে মানানসই।",
     careBn: "ড্রাই ক্লিন করানোই নিরাপদ। উল্টোদিকে লো আয়রন করুন।",
     images: [
